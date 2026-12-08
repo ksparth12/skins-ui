@@ -22,6 +22,10 @@ export async function fetchStars(signal?: AbortSignal): Promise<number | null> {
 export const SITE_DOMAIN = "skinsui.dev";
 export const SITE_URL = `https://${SITE_DOMAIN}`;
 export const SITE_NAME = "Skins UI";
+/** The home page's title in search results and browser tabs. */
+export const SITE_TITLE = "Skins UI: React components in many skins";
+/** The site in one line, wherever it has to introduce itself. */
+export const SITE_DESCRIPTION = "Every skin of a component shares the same props, so changing its look is a one-line edit.";
 
 /** The default Hue in sRGB, for places that take one fixed colour: the browser bar and link previews. */
 export const BRAND_COLOUR = "#146bff";

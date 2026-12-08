@@ -2,7 +2,8 @@ import { motion } from "motion/react";
 
 /**
  * The pill behind the chosen tab. It lives inside the chosen tab, so it is right from the first paint,
- * and glides to a newly chosen tab without bouncing. Tabs that share a `group` share one pill.
+ * and glides to a newly chosen tab without bouncing. Tabs that share a `group` share one pill, so
+ * each tab list passes its own id from `useId`: two lists with one group would trade pills across the page.
  */
 export function TabPill({ group, round }: { group: string; round?: boolean }) {
   return (

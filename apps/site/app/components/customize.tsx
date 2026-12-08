@@ -24,6 +24,7 @@ function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; ch
 const display = (o: string) => (o.length > 2 ? o.charAt(0).toUpperCase() + o.slice(1) : o);
 
 export function ChoiceControl({ label, value, options, onChange }: { label: string; value: string; options: readonly string[]; onChange: (v: string) => void }) {
+  const id = useId();
   return (
     <Row label={label}>
       <ToggleGroup
@@ -36,11 +37,12 @@ export function ChoiceControl({ label, value, options, onChange }: { label: stri
           <Toggle
             key={o}
             value={o}
-            className={`relative h-7 shrink-0 rounded-md px-2.5 text-xs font-medium text-neutral-500 transition-colors duration-150 ease-sk-out hover:text-neutral-900 data-pressed:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-pressed:text-white ${focus}`}
+            className={`relative h-7 shrink-0 rounded-md px-2.5 text-xs font-medium text-neutral-600 transition-colors duration-150 ease-sk-out hover:text-neutral-900 data-pressed:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-pressed:text-white ${focus}`}
           >
             {value === o && (
               <motion.span
-                layoutId={`choice-${label}`}
+                layoutId={`choice-${id}`}
+                initial={false}
                 transition={{ type: "spring", duration: 0.25, bounce: 0 }}
                 className="absolute inset-0 rounded-md bg-white shadow-xs ring-1 ring-black/5 dark:bg-neutral-800 dark:ring-white/[0.06]"
               />
@@ -85,7 +87,7 @@ export function NumberControl({ label, value, min = 0, max = 100, step = 1, onCh
             </Slider.Track>
           </Slider.Control>
         </Slider.Root>
-        <span className="w-10 shrink-0 text-right font-sk-mono text-xs text-neutral-500 tabular-nums dark:text-neutral-400">{value}</span>
+        <span className="w-10 shrink-0 text-right font-sk-mono text-xs text-neutral-600 tabular-nums dark:text-neutral-400">{value}</span>
       </div>
     </Row>
   );

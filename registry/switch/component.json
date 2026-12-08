@@ -2,6 +2,7 @@
   "name": "switch",
   "title": "Switch",
   "description": "Turns one setting on or off, and takes effect right away.",
+  "aliases": ["toggle"],
   "export": "Switch",
   "children": {
     "control": "none",

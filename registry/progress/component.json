@@ -2,6 +2,7 @@
   "name": "progress",
   "title": "Progress",
   "description": "Shows how far a task has come when you know how long it will take.",
+  "aliases": ["progress bar"],
   "export": "Progress",
   "children": {
     "control": "none",

@@ -2,6 +2,7 @@
   "name": "modal",
   "title": "Modal",
   "description": "Asks for a decision on top of the page. Focus stays inside until it closes.",
+  "aliases": ["dialog"],
   "export": "Modal",
   "children": {
     "control": "none",

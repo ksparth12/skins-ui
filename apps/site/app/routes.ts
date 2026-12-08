@@ -6,8 +6,8 @@ export default [
   route("docs/installation", "routes/docs/installation.tsx"),
   route("docs/theming", "routes/docs/theming.tsx"),
   route("docs/tokens", "routes/docs/tokens.tsx"),
-  route("components", "routes/components.tsx", { id: "components-index" }),
-  route("components/:component", "routes/components.tsx", { id: "component-index" }),
+  route("components", "routes/components.tsx"),
+  route("components/:component", "routes/component.tsx"),
   route("components/:component/:skin", "routes/skin.tsx"),
   route("sitemap.xml", "routes/sitemap.ts"),
   // Tools for working on the site, served by the dev server only.

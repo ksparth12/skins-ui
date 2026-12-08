@@ -163,3 +163,26 @@
   animation: scroll-fade-b linear both;
   animation-timeline: scroll(self);
 }
+
+/* The same for a long list you move through in both directions: the top edge fades too once
+   there is something above. */
+@property --scroll-fade-t {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes scroll-fade-y {
+  from { --scroll-fade-t: 0px; --scroll-fade-b: 48px; }
+  5% { --scroll-fade-t: 32px; --scroll-fade-b: 48px; }
+  95% { --scroll-fade-t: 32px; --scroll-fade-b: 48px; }
+  to { --scroll-fade-t: 32px; --scroll-fade-b: 0px; }
+}
+
+@utility scroll-fade-y {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  mask-image: linear-gradient(to bottom, transparent, black var(--scroll-fade-t), black calc(100% - var(--scroll-fade-b)), transparent);
+  animation: scroll-fade-y linear both;
+  animation-timeline: scroll(self);
+}

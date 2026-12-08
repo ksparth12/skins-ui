@@ -2,6 +2,7 @@
   "name": "background",
   "title": "Background",
   "description": "A full-frame field of your colour behind a hero or a whole page.",
+  "aliases": ["animated background"],
   "export": "Background",
   "children": {
     "control": "text",

@@ -8,10 +8,12 @@
 import { useEffect } from "react";
 import { data, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { OG_HEIGHT, OG_WIDTH, OgImage, ogPageFor } from "~/components/og-image";
+import { loadAllSkins } from "~/lib/registry";
 
-export function loader({ request }: LoaderFunctionArgs) {
+export async function loader({ request }: LoaderFunctionArgs) {
   const path = new URL(request.url).searchParams.get("page") ?? "/";
   if (!ogPageFor(path)) throw data(null, { status: 404 });
+  await loadAllSkins();
   return { path };
 }
 

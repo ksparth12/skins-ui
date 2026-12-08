@@ -6,14 +6,21 @@ import calSansText from "./fonts/cal-sans-text-ui.woff2?url";
 import { AppShell } from "~/components/app-shell";
 import { ErrorPage } from "~/components/error-pages";
 import { HueScript, ThemeScript } from "~/components/theme";
-import { BRAND_COLOUR, fetchStars } from "~/lib/site";
+import { hiddenMeta } from "~/lib/seo";
+import { BRAND_COLOUR, SITE_NAME, fetchStars } from "~/lib/site";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
   { rel: "preload", href: calSansText, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
   { rel: "preload", href: calSans, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
 ];
+
+/** Used only when no page matched or one failed: every real page brings its own tags. */
+export const meta: Route.MetaFunction = ({ error }) =>
+  hiddenMeta(`${isRouteErrorResponse(error) && error.status === 404 ? "Page not found" : "Something went wrong"} · ${SITE_NAME}`);
 
 /** The GitHub star count rides along with every page. A slow or failed answer never holds the page up. */
 export async function loader() {

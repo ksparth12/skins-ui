@@ -1,5 +1,6 @@
 import { Dialog } from "@base-ui/react/dialog";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { motion } from "motion/react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { GithubStar } from "~/components/github-star";
 import { HuePicker } from "~/components/hue-picker";
@@ -42,11 +43,13 @@ function Logo() {
  */
 function ComponentTree({ component, skin, nested, onNavigate }: { component: string; skin: string; nested?: boolean; onNavigate?: () => void }) {
   const { pathname } = useLocation();
+  // The group names label their lists without being headings, so the page's own h1 stays the first heading.
+  const id = useId();
   return (
     <nav aria-label="Docs" className="grid gap-6">
       <div className="grid gap-1">
-        <h2 className="px-2.5 font-sk-sans text-[13px] font-medium text-sk-ink">Getting started</h2>
-        <ul className="grid gap-0.5">
+        <p id={`${id}-docs`} className="px-2.5 text-[13px] font-medium text-sk-ink">Getting started</p>
+        <ul aria-labelledby={`${id}-docs`} className="grid gap-0.5">
           {docs.map((d) => {
             const on = pathname.replace(/\/$/, "") === d.path;
             return (
@@ -61,8 +64,8 @@ function ComponentTree({ component, skin, nested, onNavigate }: { component: str
       </div>
       {registry.length > 0 && (
         <div className="grid gap-1">
-          <h2 className="px-2.5 font-sk-sans text-[13px] font-medium text-sk-ink">Components</h2>
-          <ul className="grid gap-0.5">
+          <p id={`${id}-components`} className="px-2.5 text-[13px] font-medium text-sk-ink">Components</p>
+          <ul aria-labelledby={`${id}-components`} className="grid gap-0.5">
             {registry.map((e) => {
               const open = e.spec.name === component;
               return (
@@ -123,7 +126,7 @@ function SkinList({ component, skin }: { component: string; skin: string }) {
     <section aria-label={`${entry.spec.title} skins`} className="flex h-full min-h-0 flex-col">
       <div className="grid shrink-0 gap-3 px-4 pt-4 pb-3">
         <div className="flex items-baseline justify-between px-1">
-          <h2 className="text-[15px] font-medium text-sk-ink">{entry.spec.title}</h2>
+          <p className="font-sk-display text-[15px] font-medium text-sk-ink">{entry.spec.title}</p>
           <span className="text-xs text-sk-muted tabular-nums">{entry.skins.length} skins</span>
         </div>
         <label className="flex h-8 items-center gap-2 rounded-[10px] bg-black/[0.04] px-2.5 text-sk-muted ring-1 ring-transparent transition-[background-color,box-shadow] duration-150 ease-sk-out focus-within:bg-transparent focus-within:ring-sk-border-strong hover:bg-black/[0.06] dark:bg-white/[0.05] dark:hover:bg-white/[0.07] dark:focus-within:bg-transparent">
@@ -141,7 +144,7 @@ function SkinList({ component, skin }: { component: string; skin: string }) {
           />
         </label>
       </div>
-      <ul className="grid min-h-0 flex-1 content-start gap-0.5 overflow-y-auto overscroll-contain px-2 pb-2 scroll-fade-b">
+      <ul className="grid min-h-0 flex-1 content-start gap-0.5 overflow-y-auto overscroll-contain px-2 pb-2 scroll-fade-y">
         {shown.map((s) => {
           const on = s.slug === skin;
           return (
@@ -211,11 +214,13 @@ export function AppShell({ component = "", skin = "", children }: { component?: 
 
   return (
     <div className={`min-h-dvh bg-site-floor lg:grid lg:h-dvh lg:gap-2 lg:overflow-hidden lg:pr-2 ${component ? "lg:grid-cols-[224px_272px_minmax(0,1fr)]" : "lg:grid-cols-[224px_minmax(0,1fr)]"}`}>
-      <aside className="hidden h-dvh flex-col overflow-y-auto overscroll-contain px-2.5 pb-3 [scrollbar-width:thin] lg:flex">
-        <div className="flex h-14 shrink-0 items-center px-2.5">
+      <aside className="hidden h-dvh flex-col lg:flex">
+        <div className="flex h-14 shrink-0 items-center px-5">
           <Logo />
         </div>
-        <ComponentTree component={component} skin={skin} />
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pb-3 scroll-fade-y">
+          <ComponentTree component={component} skin={skin} />
+        </div>
       </aside>
       {component && (
         <div className="hidden min-h-0 py-2 lg:block">
@@ -225,7 +230,9 @@ export function AppShell({ component = "", skin = "", children }: { component?: 
         </div>
       )}
       <div className="min-w-0 lg:h-dvh lg:py-2">
-        <div
+        {/* layoutScroll: sliding pills inside measure against this scroller, not the window. */}
+        <motion.div
+          layoutScroll
           ref={panel}
           className={`min-h-dvh lg:h-full lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:rounded-[18px] lg:[scrollbar-width:thin] ${surface}`}
         >
@@ -240,7 +247,7 @@ export function AppShell({ component = "", skin = "", children }: { component?: 
             <HeaderActions />
           </header>
           {children}
-        </div>
+        </motion.div>
       </div>
     </div>
   );
