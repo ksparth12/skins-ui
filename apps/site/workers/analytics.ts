@@ -45,8 +45,8 @@ async function event(request: Request) {
   if (request.method !== "POST") return empty(405, { Allow: "POST" });
   // Set by Cloudflare on every request from outside, and not something a visitor can fake.
   const ip = request.headers.get("CF-Connecting-IP");
-  // No address means this is not the live site (local work), so there is nothing true to report.
-  if (!ip) return empty(202);
+  // Anywhere but the live site (local work, a preview) there is no real visitor to report.
+  if (!ip || new URL(request.url).hostname !== SITE_DOMAIN) return empty(202);
 
   const body = await request.text();
   if (!body || body.length > MAX_EVENT_BYTES) return empty(400);
