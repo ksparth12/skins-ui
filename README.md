@@ -27,7 +27,7 @@
 
 Pick a colour and every skin follows it, in light and dark, with readable text guaranteed. The same four skins, through seven colours:
 
-<img src=".github/assets/hue.webp" alt="A glass card, a plasma background, gradient text and a progress bar change colour together through seven colours." width="100%">
+<img src=".github/assets/hue.webp" alt="A glass card, a silk background, gradient text and a progress bar change colour together through seven colours." width="100%">
 
 ## Why Skins UI
 
