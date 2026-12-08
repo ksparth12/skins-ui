@@ -184,7 +184,7 @@ function Swatch({ mode, name }: { mode: "light" | "dark"; name: string }) {
 }
 
 const cell = "px-4 py-3 align-middle text-[13px]";
-const mono = "font-sk-mono text-xs text-neutral-500 dark:text-neutral-400";
+const mono = "font-sk-mono text-xs text-neutral-600 dark:text-neutral-400";
 
 function Value({ mode, name, kind, value }: { mode: "light" | "dark"; name: string; kind: Kind; value: string }) {
   return (
@@ -273,7 +273,7 @@ function TokenTable({ group }: { group: Group }) {
                   <Value mode="dark" name={t.name} kind={group.kind} value={valueOf("dark", t.name)} />
                 </td>
               )}
-              <td className={`${cell} text-neutral-500 dark:text-neutral-400`}>{t.use}</td>
+              <td className={`${cell} text-neutral-600 dark:text-neutral-400`}>{t.use}</td>
             </tr>
           ))}
         </tbody>
@@ -289,7 +289,7 @@ function TokenTable({ group }: { group: Group }) {
                 {both && <Value mode="dark" name={t.name} kind={group.kind} value={valueOf("dark", t.name)} />}
               </div>
             )}
-            <p className="text-[13px] text-neutral-500 dark:text-neutral-400">{t.use}</p>
+            <p className="text-[13px] text-neutral-600 dark:text-neutral-400">{t.use}</p>
           </li>
         ))}
       </ul>

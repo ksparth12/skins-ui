@@ -2,6 +2,7 @@
   "name": "loader",
   "title": "Loader",
   "description": "Shows that work is under way when you can't tell how long it will take.",
+  "aliases": ["spinner"],
   "export": "Loader",
   "children": {
     "control": "none",

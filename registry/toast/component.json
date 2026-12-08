@@ -2,6 +2,7 @@
   "name": "toast",
   "title": "Toast",
   "description": "A short message in a corner of the screen that leaves on its own.",
+  "aliases": ["notification"],
   "export": "ToastProvider",
   "children": {
     "control": "none",

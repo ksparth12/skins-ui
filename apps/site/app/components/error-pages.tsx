@@ -1,7 +1,8 @@
 import { useId } from "react";
 import { Link } from "react-router";
 import { SEAM } from "~/components/logo";
-import { registry, skinPath } from "~/lib/registry";
+import { COMPONENTS_PATH } from "~/lib/pages";
+import { registry } from "~/lib/registry";
 
 export type ErrorKind = "404" | "500";
 
@@ -15,11 +16,8 @@ const copy = {
   "500": { title: "Something went wrong", text: "This page couldn't load. Try again, or start from the home page." },
 } as const;
 
-/** The first component's first skin, when there is one. */
-const firstSkin = () => {
-  const entry = registry.find((e) => e.skins.length > 0);
-  return entry ? skinPath(entry.spec.name, entry.skins[0]!.slug) : null;
-};
+/** The list of components, once there is one to show. */
+const firstSkin = () => (registry.some((e) => e.skins.length > 0) ? COMPONENTS_PATH : null);
 
 /** The Skins UI mark with its two halves pulled apart along the seam. */
 function SplitMark({ size }: { size: number }) {

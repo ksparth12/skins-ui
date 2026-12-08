@@ -15,7 +15,7 @@ function defaultOf(p: PropSpec): string | null {
 }
 
 const cell = "px-4 py-3 align-top text-[13px] font-medium break-words text-neutral-950/90 dark:text-white/90";
-const muted = "font-normal text-neutral-500 dark:text-neutral-400";
+const muted = "font-normal text-neutral-600 dark:text-neutral-400";
 /** One column layout shared by the header strip and the rows, so they always line up. */
 const COLUMNS = ["Prop", "Type", "Default", "Description"] as const;
 const WIDTHS = ["w-[20%]", "w-[26%]", "w-[18%]", ""];
@@ -28,7 +28,7 @@ export function PropsTable({ spec }: { spec: ComponentSpec }) {
       header={
         <div aria-hidden="true" className="-mx-1.5 hidden w-[calc(100%+0.75rem)] sm:flex">
           {COLUMNS.map((c, i) => (
-            <span key={c} className={`${WIDTHS[i] || "flex-1"} px-4 py-1.5 font-sk-mono text-xs text-neutral-500 dark:text-neutral-400`}>{c}</span>
+            <span key={c} className={`${WIDTHS[i] || "flex-1"} px-4 py-1.5 font-sk-mono text-xs text-neutral-600 dark:text-neutral-400`}>{c}</span>
           ))}
         </div>
       }
@@ -59,10 +59,10 @@ export function PropsTable({ spec }: { spec: ComponentSpec }) {
           <li key={p.name} className="grid gap-1.5 border-b border-neutral-200/70 px-4 py-3.5 last:border-0 dark:border-neutral-800/70">
             <div className="flex items-baseline justify-between gap-3">
               <span className="text-[13px] font-medium">{p.name}</span>
-              <span className="font-sk-mono text-xs text-neutral-500 dark:text-neutral-400">{defaultOf(p) ?? "None"}</span>
+              <span className="font-sk-mono text-xs text-neutral-600 dark:text-neutral-400">{defaultOf(p) ?? "None"}</span>
             </div>
-            <code className="font-sk-mono text-xs break-words text-neutral-500 dark:text-neutral-400">{typeOf(p)}</code>
-            {p.description && <p className="text-[13px] text-neutral-500 dark:text-neutral-400">{p.description}</p>}
+            <code className="font-sk-mono text-xs break-words text-neutral-600 dark:text-neutral-400">{typeOf(p)}</code>
+            {p.description && <p className="text-[13px] text-neutral-600 dark:text-neutral-400">{p.description}</p>}
           </li>
         ))}
       </ul>
@@ -78,7 +78,7 @@ export function PartsTable({ parts }: { parts: NonNullable<ComponentSpec["parts"
       header={
         <div aria-hidden="true" className="-mx-1.5 hidden w-[calc(100%+0.75rem)] sm:flex">
           {["Part", "Renders", "Description"].map((c, i) => (
-            <span key={c} className={`${widths[i] || "flex-1"} px-4 py-1.5 font-sk-mono text-xs text-neutral-500 dark:text-neutral-400`}>{c}</span>
+            <span key={c} className={`${widths[i] || "flex-1"} px-4 py-1.5 font-sk-mono text-xs text-neutral-600 dark:text-neutral-400`}>{c}</span>
           ))}
         </div>
       }
@@ -109,9 +109,9 @@ export function PartsTable({ parts }: { parts: NonNullable<ComponentSpec["parts"
           <li key={p.name} className="grid gap-1.5 border-b border-neutral-200/70 px-4 py-3.5 last:border-0 dark:border-neutral-800/70">
             <div className="flex items-baseline justify-between gap-3">
               <span className="text-[13px] font-medium">{p.name}</span>
-              <span className="font-sk-mono text-xs text-neutral-500 dark:text-neutral-400">{`<${p.element}>`}</span>
+              <span className="font-sk-mono text-xs text-neutral-600 dark:text-neutral-400">{`<${p.element}>`}</span>
             </div>
-            <p className="text-[13px] text-neutral-500 dark:text-neutral-400">{p.description}</p>
+            <p className="text-[13px] text-neutral-600 dark:text-neutral-400">{p.description}</p>
           </li>
         ))}
       </ul>

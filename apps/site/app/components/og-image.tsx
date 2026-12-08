@@ -7,10 +7,12 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Folds } from "~/components/folds";
 import { Mark } from "~/components/logo";
-import { DemoTrigger, pairedButton, startOf } from "~/components/playground";
+import { startOf } from "~/components/playground";
+import { SkinPreview } from "~/components/skin-preview";
 import { demos } from "~/demos";
 import { docs } from "~/lib/docs";
-import { findEntry, registry, skinPath, type Entry, type Skin } from "~/lib/registry";
+import { findEntry, loaded, registry, skinPath, type Entry, type Skin } from "~/lib/registry";
+import { COMPONENTS_PATH, componentPath, componentsPage } from "~/lib/pages";
 import { SITE_DOMAIN } from "~/lib/site";
 
 export const OG_WIDTH = 1200;
@@ -25,6 +27,9 @@ export function ogPageFor(path: string): OgPage | null {
   if (path === "/") return { kind: "home" };
   const doc = docs.find((d) => d.path === path);
   if (doc) return { kind: "doc", title: doc.title, description: doc.description };
+  if (path === COMPONENTS_PATH) return { kind: "doc", title: componentsPage().name, description: componentsPage().description };
+  const listed = registry.find((e) => componentPath(e.spec.name) === path);
+  if (listed) return { kind: "doc", title: listed.spec.title, description: listed.spec.description };
   for (const entry of registry) {
     const skin = entry.skins.find((s) => skinPath(entry.spec.name, s.slug) === path);
     if (skin) return { kind: "skin", entry, skin };
@@ -76,19 +81,6 @@ function Fit({ width, height, pad, max, wide, children }: { width: number; heigh
   );
 }
 
-/** The skin with its starting values. */
-function SkinContent({ entry, skin }: { entry: Entry; skin: Skin }) {
-  const spec = entry.spec;
-  const values = startOf(spec);
-  const demo = demos[spec.name];
-  const button = demo ? pairedButton(spec, skin) : undefined;
-  const control = spec.children?.control ?? "none";
-  const label = spec.children?.default ?? "";
-  const { Component } = skin;
-  if (demo && button) return <>{demo.render({ parts: skin.parts, values, skin: skin.slug, Button: button.Component })}</>;
-  return <Component {...values}>{control === "none" ? undefined : control === "trigger" ? <DemoTrigger>{label}</DemoTrigger> : label}</Component>;
-}
-
 /**
  * A skin on its own stage. Backgrounds are laid out smaller and scaled up to fill the stage. Everything
  * else is fitted, wide things (bars, cards, toasts) at a set layout width.
@@ -105,11 +97,11 @@ function Stage({ entry, skin, width, height }: { entry: Entry; skin: Skin; width
       {folds && <Folds />}
       {fill ? (
         <div className="absolute top-0 left-0 origin-top-left" style={{ width: base, height: height / k, transform: `scale(${k})` }}>
-          <SkinContent entry={entry} skin={skin} />
+          <SkinPreview entry={entry} skin={skin} />
         </div>
       ) : (
         <Fit width={width} height={height} pad={36} max={2.6} wide={wide}>
-          <SkinContent entry={entry} skin={skin} />
+          <SkinPreview entry={entry} skin={skin} />
         </Fit>
       )}
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-white/[0.07] ring-inset" />
@@ -121,7 +113,7 @@ const HOME_BUTTONS = ["flat", "chrome", "brutal", "clay", "pixel"];
 
 function HomeButtons() {
   const all = findEntry("button")?.skins ?? [];
-  const buttons = HOME_BUTTONS.map((s) => all.find((b) => b.slug === s)).filter((b): b is Skin => Boolean(b));
+  const buttons = HOME_BUTTONS.map((s) => all.find((b) => b.slug === s)).filter((b): b is Skin => Boolean(b)).map(loaded);
   return (
     <div className="flex origin-top-left items-center" style={{ gap: 18, transform: "scale(1.55)" }}>
       {buttons.map((b) => (

@@ -45,6 +45,8 @@ const settle = (path: string) => (path.startsWith("/components/background/") ? 2
 
 async function shoot(browser: Browser, queue: string[], done: { n: number }) {
   const context = await browser.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, colorScheme: "dark" });
+  // The site opens light unless dark was chosen, and layers such as modals follow the page's theme.
+  await context.addInitScript(() => localStorage.setItem("sk-theme", "dark"));
   const page = await context.newPage();
   for (let path = queue.shift(); path; path = queue.shift()) {
     await page.goto(`${ORIGIN}/dev/og?page=${encodeURIComponent(path)}`, { waitUntil: "networkidle" });

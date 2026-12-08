@@ -5,12 +5,10 @@ const THEME_KEY = "sk-theme";
 export const HUE_CSS_KEY = "sk-hue-css";
 export const HUE_ID_KEY = "sk-hue";
 
-/** Runs before the first paint: applies the saved or system theme, so a page never flashes the wrong one. */
+/** Runs before the first paint: applies the saved theme, light until one is chosen, so a page never flashes the wrong one. */
 const script = `(() => {
   try {
-    const saved = localStorage.getItem("${THEME_KEY}");
-    const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.classList.toggle("dark", localStorage.getItem("${THEME_KEY}") === "dark");
   } catch {}
 })();`;
 
@@ -39,8 +37,6 @@ export function HueScript() {
   return <script dangerouslySetInnerHTML={{ __html: hueScript }} />;
 }
 
-const media = "(prefers-color-scheme: dark)";
-
 /** Sets the theme in one frame: transitions are paused so every surface switches together. */
 function apply(dark: boolean) {
   const root = document.documentElement;
@@ -53,21 +49,20 @@ function apply(dark: boolean) {
   requestAnimationFrame(() => pause.remove());
 }
 
-/** The class on <html> is the source of truth. A saved choice wins, otherwise the system theme. */
+/**
+ * The class on <html> is the source of truth. The site is light until someone picks dark, and the
+ * pick is saved, so later visits and other open tabs show the same theme.
+ */
 function subscribe(notify: () => void) {
-  const system = matchMedia(media);
-  const follow = () => {
-    const saved = localStorage.getItem(THEME_KEY);
-    apply(saved ? saved === "dark" : system.matches);
+  // Fires when another tab saves a choice. A null key means the storage was cleared.
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === THEME_KEY || e.key === null) apply(localStorage.getItem(THEME_KEY) === "dark");
   };
-  const onStorage = (e: StorageEvent) => e.key === THEME_KEY && follow();
   const watch = new MutationObserver(notify);
   watch.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  system.addEventListener("change", follow);
   window.addEventListener("storage", onStorage);
   return () => {
     watch.disconnect();
-    system.removeEventListener("change", follow);
     window.removeEventListener("storage", onStorage);
   };
 }
@@ -76,10 +71,12 @@ export function useTheme() {
   const dark = useSyncExternalStore(subscribe, () => document.documentElement.classList.contains("dark"), () => false);
   const toggle = () => {
     const next = !document.documentElement.classList.contains("dark");
-    // Choosing the system's own theme clears the saved choice, so the site keeps following the system.
-    if (next === matchMedia(media).matches) localStorage.removeItem(THEME_KEY);
-    else localStorage.setItem(THEME_KEY, next ? "dark" : "light");
     apply(next);
+    try {
+      localStorage.setItem(THEME_KEY, next ? "dark" : "light");
+    } catch {
+      // Storage can be blocked (private modes): the theme still switches for this visit.
+    }
   };
   return { dark, toggle };
 }

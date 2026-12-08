@@ -2,7 +2,7 @@ import { Tabs } from "@base-ui/react/tabs";
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { Tooltip } from "@base-ui/react/tooltip";
-import { useEffect, useMemo, useRef, useState, type ComponentPropsWithRef, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ComponentPropsWithRef, type ReactNode } from "react";
 import { CodeBlock, CommandBlock, addCommand, runCommand } from "~/components/code-block";
 import { Panel, PanelLabel } from "~/components/panel";
 import { TabPill } from "~/components/tab-pill";
@@ -11,8 +11,11 @@ import { ArrowRightIcon as ArrowIcon, DesktopIcon, ExpandIcon, EyeIcon, PhoneIco
 import { Folds } from "~/components/folds";
 import { PartsTable, PropsTable } from "~/components/props-table";
 import { Section, Step } from "~/components/section";
-import { demos } from "~/demos/index";
-import { findEntry, type ComponentSpec, type PropSpec, type Skin } from "~/lib/registry";
+import { demos, pairedButton } from "~/demos/index";
+import { loaded, type ComponentSpec, type PropSpec, type Skin } from "~/lib/registry";
+
+/** A panel being left stays in the page for one more frame. Hiding it at once stops the page growing by its height for that frame. */
+const leave = "data-ending-style:hidden";
 
 type Values = Record<string, unknown>;
 type IconPlace = "none" | "before" | "after" | "only";
@@ -34,13 +37,6 @@ export const startOf = (spec: ComponentSpec): Values =>
   Object.fromEntries(
     [...spec.props, ...(demos[spec.name]?.controls ?? [])].filter((p) => (p.demo ?? p.default) !== undefined).map((p) => [p.name, p.demo ?? p.default]),
   );
-
-/** The button skin a demo pairs with: the one of the same style, or Flat when there is none. */
-export function pairedButton(spec: ComponentSpec, skin: Skin) {
-  const buttons = findEntry("button")?.skins ?? [];
-  const wanted = demos[spec.name]?.buttons?.[skin.slug] ?? skin.slug;
-  return buttons.find((b) => b.slug === wanted) ?? buttons.find((b) => b.slug === "flat") ?? buttons[0];
-}
 
 /** The component's own defaults, which usage code leaves out. */
 const realDefaultsOf = (spec: ComponentSpec): Values =>
@@ -96,7 +92,7 @@ function ToolButton({ label, onClick, children }: { label: string; onClick: () =
     <Tooltip.Root>
       <Tooltip.Trigger
         render={<button type="button" aria-label={label} onClick={onClick} />}
-        className={`grid size-7 place-items-center rounded-md text-neutral-500 transition-colors duration-100 hover:bg-neutral-200/70 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800/70 dark:hover:text-white ${focus}`}
+        className={`grid size-7 place-items-center rounded-md text-neutral-600 transition-colors duration-100 hover:bg-neutral-200/70 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800/70 dark:hover:text-white ${focus}`}
       >
         {children}
       </Tooltip.Trigger>
@@ -119,7 +115,7 @@ function IconChoice<T extends string>({ label, value, options, onChange }: { lab
         <Tooltip.Root key={o.value}>
           <Tooltip.Trigger
             render={<Toggle value={o.value} aria-label={o.label} />}
-            className={`grid size-7 place-items-center rounded-md text-neutral-500 transition-[background-color,color] duration-150 hover:text-neutral-900 data-pressed:bg-neutral-200/70 data-pressed:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-pressed:bg-neutral-800/70 dark:data-pressed:text-white ${focus}`}
+            className={`grid size-7 place-items-center rounded-md text-neutral-600 transition-[background-color,color] duration-150 hover:text-neutral-900 data-pressed:bg-neutral-200/70 data-pressed:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-pressed:bg-neutral-800/70 dark:data-pressed:text-white ${focus}`}
           >
             {o.icon}
           </Tooltip.Trigger>
@@ -213,7 +209,8 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
   const stage = useRef<HTMLDivElement>(null);
 
   const set = (name: string, v: unknown) => setValues((prev) => ({ ...prev, [name]: v }));
-  const { Component } = skin;
+  const full = loaded(skin);
+  const { Component } = full;
   const folds = skin.preview?.backdrop === "folds";
   const hasIcons = spec.props.some((p) => p.name === "icon") && spec.props.some((p) => p.name === "iconRight");
   const fill = spec.preview?.layout === "fill";
@@ -253,7 +250,8 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
   };
 
   const stageHeight = spec.preview?.height ?? 352;
-  const tab = `relative inline-flex h-[30px] items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-neutral-500 transition-colors duration-150 hover:text-neutral-900 data-active:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-active:text-white ${focus}`;
+  const viewId = useId();
+  const tab = `relative inline-flex h-[30px] items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-neutral-600 transition-colors duration-150 hover:text-neutral-900 data-active:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-active:text-white ${focus}`;
 
   return (
     <Tooltip.Provider delay={400}>
@@ -262,14 +260,14 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
           <div className="flex items-center justify-between gap-3 pb-3">
                 <Tabs.List aria-label="View" className="relative flex items-center gap-0.5 rounded-full bg-black/[0.04] p-[3px] dark:bg-white/5">
                   <Tabs.Tab value="preview" className={tab}>
-                    {view === "preview" && <TabPill group="view" round />}
+                    {view === "preview" && <TabPill group={viewId} round />}
                     <span className="relative inline-flex items-center gap-1.5">
                       <EyeIcon className="size-3.5" />
                       Preview
                     </span>
                   </Tabs.Tab>
                   <Tabs.Tab value="code" className={tab}>
-                    {view === "code" && <TabPill group="view" round />}
+                    {view === "code" && <TabPill group={viewId} round />}
                     <span className="relative inline-flex items-center gap-1.5">
                       <TerminalIcon className="size-3.5" />
                       Code
@@ -299,7 +297,9 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
                   </ToolButton>
                 </div>
           </div>
-            <Tabs.Panel value="preview" className="outline-none">
+            <Tabs.Panel value="preview" className={`outline-none ${leave}`}>
+              {/* A heading for the stage, so a skin that draws its own headings sits under one. */}
+              <h2 className="sr-only">Preview</h2>
               <ResizableFrame width={width} onWidth={(w) => { setWidth(w); setPreset(w === null ? "full" : w === 768 ? "tablet" : w === 390 ? "phone" : preset); }}>
                 <div
                   ref={stage}
@@ -311,7 +311,7 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
                   <div className={fill ? "absolute inset-0" : demo ? "relative flex w-full justify-center" : `relative ${values.fullWidth ? "w-full max-w-sm" : "max-w-full"}`}>
                     {demo && button ? (
                       <div key={replay} className="flex w-full justify-center">
-                        {demo.render({ parts: skin.parts, values, skin: skin.slug, Button: button.Component })}
+                        {demo.render({ parts: full.parts, values, skin: skin.slug, Button: loaded(button).Component })}
                       </div>
                     ) : (
                       <Component key={`${replay}:${JSON.stringify(values)}`} {...live}>
@@ -324,8 +324,8 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
             </Tabs.Panel>
             {/* The skin's source, at the stage's height and scrolling inside, so nothing below moves
                 when you switch. Usage has its own section further down. */}
-            <Tabs.Panel value="code" className="flex flex-col outline-none" style={{ height: stageHeight }}>
-              <CodeBlock title={`${skin.name}.tsx`} code={skin.source} scroll className="flex min-h-0 flex-1 flex-col" innerClassName="min-h-0 flex-1" />
+            <Tabs.Panel value="code" className={`flex flex-col outline-none ${leave}`} style={{ height: stageHeight }}>
+              <CodeBlock title={`${skin.name}.tsx`} code={full.source} scroll className="flex min-h-0 flex-1 flex-col" innerClassName="min-h-0 flex-1" />
             </Tabs.Panel>
         </Tabs.Root>
 
@@ -335,7 +335,7 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
               <>
                 <PanelLabel>Props</PanelLabel>
                 {changed && (
-                  <button type="button" onClick={reset} className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-neutral-500 transition-colors duration-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white ${focus}`}>
+                  <button type="button" onClick={reset} className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-neutral-600 transition-colors duration-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white ${focus}`}>
                     <ResetIcon className="size-3.5" />
                     Reset
                   </button>
@@ -388,32 +388,33 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
 function Install({ skin }: { skin: Skin }) {
   const deps = skin.dependencies;
   const [method, setMethod] = useState<"cli" | "manual">("cli");
-  const underline = `relative inline-flex h-7 items-center rounded-md px-3 text-[13px] font-medium text-neutral-500 transition-colors duration-150 hover:text-neutral-900 data-active:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-active:text-white ${focus}`;
+  const installId = useId();
+  const underline = `relative inline-flex h-7 items-center rounded-md px-3 text-[13px] font-medium text-neutral-600 transition-colors duration-150 hover:text-neutral-900 data-active:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-active:text-white ${focus}`;
   return (
     <Tabs.Root value={method} onValueChange={(v) => setMethod(v as "cli" | "manual")} className="grid grid-cols-1 gap-3">
       <Tabs.List aria-label="Installation method" className="relative flex w-fit items-center gap-0.5 rounded-lg bg-neutral-100 p-0.5 ring-1 ring-neutral-200/70 ring-inset dark:bg-neutral-900 dark:ring-white/[0.06]">
         <Tabs.Tab value="cli" className={underline}>
-          {method === "cli" && <TabPill group="install" />}
+          {method === "cli" && <TabPill group={installId} />}
           <span className="relative">CLI</span>
         </Tabs.Tab>
         <Tabs.Tab value="manual" className={underline}>
-          {method === "manual" && <TabPill group="install" />}
+          {method === "manual" && <TabPill group={installId} />}
           <span className="relative">Manual</span>
         </Tabs.Tab>
       </Tabs.List>
-      <Tabs.Panel value="cli" className="outline-none">
+      <Tabs.Panel value="cli" className={`outline-none ${leave}`}>
         <CommandBlock commands={runCommand(`shadcn@latest add ${REGISTRY_URL}/${skin.name}.json`)} />
       </Tabs.Panel>
-      <Tabs.Panel value="manual" className="outline-none">
+      <Tabs.Panel value="manual" className={`outline-none ${leave}`}>
         <ol className="grid grid-cols-1">
           <Step n={1} title="Install the packages">
-            {deps.length ? <CommandBlock commands={addCommand(deps)} /> : <p className="text-sm text-neutral-500 dark:text-neutral-400">Nothing beyond React and Tailwind CSS.</p>}
+            {deps.length ? <CommandBlock commands={addCommand(deps)} /> : <p className="text-sm text-neutral-600 dark:text-neutral-400">Nothing beyond React and Tailwind CSS.</p>}
           </Step>
           <Step n={2} title="Add the tokens once, after Tailwind">
             <CodeBlock title="app.css" code={`@import "tailwindcss";\n@import "./skins.css";\n`} />
           </Step>
           <Step n={3} title="Copy and paste the following code into your project">
-            <CodeBlock title={`${skin.name}.tsx`} code={skin.source} collapseAfter={14} />
+            <CodeBlock title={`${skin.name}.tsx`} code={loaded(skin).source} collapseAfter={14} />
           </Step>
           <Step n={4} title="Update the import paths to match your project setup" last />
         </ol>

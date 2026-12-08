@@ -1,12 +1,15 @@
 import { Link } from "react-router";
 import { AppShell } from "~/components/app-shell";
-import { registry, skinPath } from "~/lib/registry";
+import { COMPONENTS_PATH } from "~/lib/pages";
+import { registry } from "~/lib/registry";
 import { pageMeta } from "~/lib/seo";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "~/lib/site";
 
 export function meta() {
   return pageMeta({
-    title: "Skins UI",
-    description: "Every skin of a component shares the same props, so changing its look is a one-line edit.",
+    title: SITE_TITLE,
+    name: SITE_NAME,
+    description: SITE_DESCRIPTION,
     path: "/",
     imageAlt: "Swap the skin, keep the code. One button drawn in five skins.",
   });
@@ -24,11 +27,11 @@ export default function Home() {
     <AppShell>
       <main className="mx-auto grid min-h-[calc(100dvh-7.5rem)] max-w-4xl place-content-center justify-items-center px-5 py-16 text-center lg:px-8">
         <h1 className="text-4xl/tight font-semibold tracking-tight text-balance sm:text-5xl/tight">Swap the skin, keep the code.</h1>
-        <p className="mt-3 text-base text-pretty text-sk-muted sm:text-lg">Every skin of a component shares the same props, so changing its look is a one-line edit.</p>
+        <p className="mt-3 text-base text-pretty text-sk-muted sm:text-lg">{SITE_DESCRIPTION}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           {/* Shown once there is a component to open. */}
           {first && (
-            <Link to={skinPath(first.spec.name, first.skins[0]!.slug)} className={primary}>
+            <Link to={COMPONENTS_PATH} className={primary}>
               Browse components
             </Link>
           )}

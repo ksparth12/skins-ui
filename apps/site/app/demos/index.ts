@@ -1,9 +1,9 @@
 import type { ComponentType, ReactNode } from "react";
-import type { PropSpec, Skin } from "~/lib/registry";
+import { findEntry, loadSkin, type ComponentSpec, type Entry, type LoadedSkin, type PropSpec, type Skin } from "~/lib/registry";
 import { card } from "~/demos/card";
 import { toast } from "~/demos/toast";
 
-type Parts = Skin["parts"];
+type Parts = LoadedSkin["parts"];
 export type Values = Record<string, unknown>;
 
 /**
@@ -19,3 +19,19 @@ export interface Demo {
 }
 
 export const demos: Record<string, Demo> = { card, toast };
+
+/** The button skin a demo pairs with: the one of the same style, or Flat when there is none. */
+export function pairedButton(spec: ComponentSpec, skin: Skin) {
+  const buttons = findEntry("button")?.skins ?? [];
+  const wanted = demos[spec.name]?.buttons?.[skin.slug] ?? skin.slug;
+  return buttons.find((b) => b.slug === wanted) ?? buttons.find((b) => b.slug === "flat") ?? buttons[0];
+}
+
+/** Fetches everything a skin's page draws: the skin, and the button its demo pairs it with. */
+export async function loadSkinPage(spec: ComponentSpec, skin: Skin) {
+  const button = demos[spec.name] ? pairedButton(spec, skin) : undefined;
+  await Promise.all([loadSkin(skin), button && loadSkin(button)]);
+}
+
+/** Fetches every skin of a component, for the page that shows them side by side. */
+export const loadComponentPage = (entry: Entry) => Promise.all(entry.skins.map((skin) => loadSkinPage(entry.spec, skin)));

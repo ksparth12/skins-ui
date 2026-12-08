@@ -30,7 +30,7 @@ Each component has a folder in `registry`, and each of its skins is a folder ins
 ```
 registry/
   switch/
-    component.json          the shared API: props, defaults, how the preview shows it
+    component.json          the shared API: name, description, props, defaults, how the preview shows it
     glass/
       switch-glass.tsx      the skin
       meta.json             its name, description, tags and modes
