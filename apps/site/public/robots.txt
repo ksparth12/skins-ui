@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /stats/event
 
 Sitemap: https://skinsui.dev/sitemap.xml
