@@ -1,5 +1,3 @@
-import { PlusIcon } from "~/components/icons";
-
 interface Sponsor {
   name: string;
   url: string;
@@ -12,12 +10,15 @@ interface Sponsor {
 const SPONSORS: Sponsor[] = [
   { name: "Wensity UI", url: "https://ui.wensity.com", mark: "/sponsors/wensity.svg" },
   { name: "Skimbly", url: "https://skimbly.com", icon: "/sponsors/skimbly.png" },
+  { name: "Ranky", url: "https://ranky.dev", mark: "/sponsors/ranky.svg" },
+  { name: "Layro", url: "https://layro.dev", icon: "/sponsors/layro.svg" },
+  { name: "Rune", url: "https://rune.codes", mark: "/sponsors/rune.svg" },
 ];
 
 /** Every sponsor tile is the same rounded square, sitting on a thin grey edge so dark icons stay visible. */
 const tile = "grid size-8 shrink-0 place-items-center rounded-lg";
 
-/** The sponsors, in the top bar beside the page's own controls: each one's icon, then the open slot. */
+/** The sponsors, in the top bar beside the page's own controls: each one's icon. */
 export function Sponsors() {
   return (
     <nav aria-label="Sponsors" className="flex items-center gap-1.5">
@@ -41,10 +42,6 @@ export function Sponsors() {
           ) : null}
         </a>
       ))}
-      {/* The open slot. Sponsoring opens later, so for now it only marks the space. */}
-      <span role="img" aria-label="Open sponsor slot" title="Open sponsor slot" className={`${tile} border border-dashed border-sk-ink/25 text-sk-ink/55`}>
-        <PlusIcon className="size-3" />
-      </span>
     </nav>
   );
 }
