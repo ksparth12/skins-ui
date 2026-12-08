@@ -1,6 +1,6 @@
 import { Tabs } from "@base-ui/react/tabs";
 import { AnimatePresence, motion } from "motion/react";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useId, useMemo, useState, useSyncExternalStore } from "react";
 import { highlight } from "sugar-high";
 import { CheckIcon, CopyIcon, FileTypeIcon } from "~/components/icons";
 import { ManagerIcon } from "~/components/manager-icons";
@@ -131,6 +131,7 @@ function useManager(): [Manager, (m: Manager) => void] {
 /** One command, written for each package manager, with tabs to switch between them. */
 export function CommandBlock({ commands }: { commands: Record<Manager, string> }) {
   const [manager, setManager] = useManager();
+  const id = useId();
   return (
     <Tabs.Root value={manager} onValueChange={(v) => setManager(v as Manager)}>
       <Panel
@@ -143,10 +144,16 @@ export function CommandBlock({ commands }: { commands: Record<Manager, string> }
                   value={m}
                   className={`relative inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs text-neutral-500 transition-colors duration-150 hover:text-neutral-900 data-active:font-medium data-active:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-active:text-white ${focus}`}
                 >
-                  {m === manager && <TabPill group="manager" />}
+                  {m === manager && <TabPill group={id} />}
                   <span className="relative inline-flex items-center gap-1.5">
                     <ManagerIcon manager={m} active={m === manager} className="size-3.5 shrink-0 transition-colors duration-150" />
-                    {m}
+                    {/* The chosen name is heavier. An unseen copy at that weight holds the width, so no tab moves. */}
+                    <span className="grid">
+                      <span aria-hidden="true" className="invisible col-start-1 row-start-1 font-medium">
+                        {m}
+                      </span>
+                      <span className="col-start-1 row-start-1">{m}</span>
+                    </span>
                   </span>
                 </Tabs.Tab>
               ))}
@@ -155,13 +162,12 @@ export function CommandBlock({ commands }: { commands: Record<Manager, string> }
           </>
         }
       >
-        {MANAGERS.map((m) => (
-          <Tabs.Panel key={m} value={m}>
-            <pre className="overflow-x-auto px-4 py-3.5 font-sk-mono text-[13px]/6 text-neutral-900 dark:text-neutral-100">
-              <code>{commands[m]}</code>
-            </pre>
-          </Tabs.Panel>
-        ))}
+        {/* One panel that follows the chosen tab. A panel per manager leaves the old one in place for a frame, which makes the block jump. */}
+        <Tabs.Panel value={manager}>
+          <pre className="overflow-x-auto px-4 py-3.5 font-sk-mono text-[13px]/6 text-neutral-900 dark:text-neutral-100">
+            <code>{commands[manager]}</code>
+          </pre>
+        </Tabs.Panel>
       </Panel>
     </Tabs.Root>
   );

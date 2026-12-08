@@ -24,6 +24,7 @@ function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; ch
 const display = (o: string) => (o.length > 2 ? o.charAt(0).toUpperCase() + o.slice(1) : o);
 
 export function ChoiceControl({ label, value, options, onChange }: { label: string; value: string; options: readonly string[]; onChange: (v: string) => void }) {
+  const id = useId();
   return (
     <Row label={label}>
       <ToggleGroup
@@ -40,7 +41,8 @@ export function ChoiceControl({ label, value, options, onChange }: { label: stri
           >
             {value === o && (
               <motion.span
-                layoutId={`choice-${label}`}
+                layoutId={`choice-${id}`}
+                initial={false}
                 transition={{ type: "spring", duration: 0.25, bounce: 0 }}
                 className="absolute inset-0 rounded-md bg-white shadow-xs ring-1 ring-black/5 dark:bg-neutral-800 dark:ring-white/[0.06]"
               />

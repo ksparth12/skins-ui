@@ -1,4 +1,5 @@
 import { Dialog } from "@base-ui/react/dialog";
+import { motion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { GithubStar } from "~/components/github-star";
@@ -141,7 +142,7 @@ function SkinList({ component, skin }: { component: string; skin: string }) {
           />
         </label>
       </div>
-      <ul className="grid min-h-0 flex-1 content-start gap-0.5 overflow-y-auto overscroll-contain px-2 pb-2 scroll-fade-b">
+      <ul className="grid min-h-0 flex-1 content-start gap-0.5 overflow-y-auto overscroll-contain px-2 pb-2 scroll-fade-y">
         {shown.map((s) => {
           const on = s.slug === skin;
           return (
@@ -211,11 +212,13 @@ export function AppShell({ component = "", skin = "", children }: { component?: 
 
   return (
     <div className={`min-h-dvh bg-site-floor lg:grid lg:h-dvh lg:gap-2 lg:overflow-hidden lg:pr-2 ${component ? "lg:grid-cols-[224px_272px_minmax(0,1fr)]" : "lg:grid-cols-[224px_minmax(0,1fr)]"}`}>
-      <aside className="hidden h-dvh flex-col overflow-y-auto overscroll-contain px-2.5 pb-3 [scrollbar-width:thin] lg:flex">
-        <div className="flex h-14 shrink-0 items-center px-2.5">
+      <aside className="hidden h-dvh flex-col lg:flex">
+        <div className="flex h-14 shrink-0 items-center px-5">
           <Logo />
         </div>
-        <ComponentTree component={component} skin={skin} />
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pb-3 scroll-fade-y">
+          <ComponentTree component={component} skin={skin} />
+        </div>
       </aside>
       {component && (
         <div className="hidden min-h-0 py-2 lg:block">
@@ -225,7 +228,9 @@ export function AppShell({ component = "", skin = "", children }: { component?: 
         </div>
       )}
       <div className="min-w-0 lg:h-dvh lg:py-2">
-        <div
+        {/* layoutScroll: sliding pills inside measure against this scroller, not the window. */}
+        <motion.div
+          layoutScroll
           ref={panel}
           className={`min-h-dvh lg:h-full lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:rounded-[18px] lg:[scrollbar-width:thin] ${surface}`}
         >
@@ -240,7 +245,7 @@ export function AppShell({ component = "", skin = "", children }: { component?: 
             <HeaderActions />
           </header>
           {children}
-        </div>
+        </motion.div>
       </div>
     </div>
   );

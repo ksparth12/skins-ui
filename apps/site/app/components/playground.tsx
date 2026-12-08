@@ -2,7 +2,7 @@ import { Tabs } from "@base-ui/react/tabs";
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { Tooltip } from "@base-ui/react/tooltip";
-import { useEffect, useMemo, useRef, useState, type ComponentPropsWithRef, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ComponentPropsWithRef, type ReactNode } from "react";
 import { CodeBlock, CommandBlock, addCommand, runCommand } from "~/components/code-block";
 import { Panel, PanelLabel } from "~/components/panel";
 import { TabPill } from "~/components/tab-pill";
@@ -13,6 +13,9 @@ import { PartsTable, PropsTable } from "~/components/props-table";
 import { Section, Step } from "~/components/section";
 import { demos } from "~/demos/index";
 import { findEntry, type ComponentSpec, type PropSpec, type Skin } from "~/lib/registry";
+
+/** A panel being left stays in the page for one more frame. Hiding it at once stops the page growing by its height for that frame. */
+const leave = "data-ending-style:hidden";
 
 type Values = Record<string, unknown>;
 type IconPlace = "none" | "before" | "after" | "only";
@@ -253,6 +256,7 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
   };
 
   const stageHeight = spec.preview?.height ?? 352;
+  const viewId = useId();
   const tab = `relative inline-flex h-[30px] items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-neutral-500 transition-colors duration-150 hover:text-neutral-900 data-active:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-active:text-white ${focus}`;
 
   return (
@@ -262,14 +266,14 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
           <div className="flex items-center justify-between gap-3 pb-3">
                 <Tabs.List aria-label="View" className="relative flex items-center gap-0.5 rounded-full bg-black/[0.04] p-[3px] dark:bg-white/5">
                   <Tabs.Tab value="preview" className={tab}>
-                    {view === "preview" && <TabPill group="view" round />}
+                    {view === "preview" && <TabPill group={viewId} round />}
                     <span className="relative inline-flex items-center gap-1.5">
                       <EyeIcon className="size-3.5" />
                       Preview
                     </span>
                   </Tabs.Tab>
                   <Tabs.Tab value="code" className={tab}>
-                    {view === "code" && <TabPill group="view" round />}
+                    {view === "code" && <TabPill group={viewId} round />}
                     <span className="relative inline-flex items-center gap-1.5">
                       <TerminalIcon className="size-3.5" />
                       Code
@@ -299,7 +303,7 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
                   </ToolButton>
                 </div>
           </div>
-            <Tabs.Panel value="preview" className="outline-none">
+            <Tabs.Panel value="preview" className={`outline-none ${leave}`}>
               <ResizableFrame width={width} onWidth={(w) => { setWidth(w); setPreset(w === null ? "full" : w === 768 ? "tablet" : w === 390 ? "phone" : preset); }}>
                 <div
                   ref={stage}
@@ -324,7 +328,7 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
             </Tabs.Panel>
             {/* The skin's source, at the stage's height and scrolling inside, so nothing below moves
                 when you switch. Usage has its own section further down. */}
-            <Tabs.Panel value="code" className="flex flex-col outline-none" style={{ height: stageHeight }}>
+            <Tabs.Panel value="code" className={`flex flex-col outline-none ${leave}`} style={{ height: stageHeight }}>
               <CodeBlock title={`${skin.name}.tsx`} code={skin.source} scroll className="flex min-h-0 flex-1 flex-col" innerClassName="min-h-0 flex-1" />
             </Tabs.Panel>
         </Tabs.Root>
@@ -388,23 +392,24 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
 function Install({ skin }: { skin: Skin }) {
   const deps = skin.dependencies;
   const [method, setMethod] = useState<"cli" | "manual">("cli");
+  const installId = useId();
   const underline = `relative inline-flex h-7 items-center rounded-md px-3 text-[13px] font-medium text-neutral-500 transition-colors duration-150 hover:text-neutral-900 data-active:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-active:text-white ${focus}`;
   return (
     <Tabs.Root value={method} onValueChange={(v) => setMethod(v as "cli" | "manual")} className="grid grid-cols-1 gap-3">
       <Tabs.List aria-label="Installation method" className="relative flex w-fit items-center gap-0.5 rounded-lg bg-neutral-100 p-0.5 ring-1 ring-neutral-200/70 ring-inset dark:bg-neutral-900 dark:ring-white/[0.06]">
         <Tabs.Tab value="cli" className={underline}>
-          {method === "cli" && <TabPill group="install" />}
+          {method === "cli" && <TabPill group={installId} />}
           <span className="relative">CLI</span>
         </Tabs.Tab>
         <Tabs.Tab value="manual" className={underline}>
-          {method === "manual" && <TabPill group="install" />}
+          {method === "manual" && <TabPill group={installId} />}
           <span className="relative">Manual</span>
         </Tabs.Tab>
       </Tabs.List>
-      <Tabs.Panel value="cli" className="outline-none">
+      <Tabs.Panel value="cli" className={`outline-none ${leave}`}>
         <CommandBlock commands={runCommand(`shadcn@latest add ${REGISTRY_URL}/${skin.name}.json`)} />
       </Tabs.Panel>
-      <Tabs.Panel value="manual" className="outline-none">
+      <Tabs.Panel value="manual" className={`outline-none ${leave}`}>
         <ol className="grid grid-cols-1">
           <Step n={1} title="Install the packages">
             {deps.length ? <CommandBlock commands={addCommand(deps)} /> : <p className="text-sm text-neutral-500 dark:text-neutral-400">Nothing beyond React and Tailwind CSS.</p>}
