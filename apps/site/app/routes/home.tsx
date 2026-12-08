@@ -11,7 +11,7 @@ export function meta() {
     name: SITE_NAME,
     description: SITE_DESCRIPTION,
     path: "/",
-    imageAlt: "Swap the skin, keep the code. One button drawn in five skins.",
+    imageAlt: "Swap the skin, keep the code. One button with its skins lifting off it.",
   });
 }
 

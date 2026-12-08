@@ -1,9 +1,11 @@
 /**
  * The image a page shows when its link is shared, at 1200 x 630.
  * Skin pages put the skin itself on a dark stage that fills the frame, with its name underneath.
- * The home and docs pages set their words on a field of the Hue that falls into its deepest shade.
+ * The home page shows one button with its skins lifting off it, a finished picture kept in app/assets.
+ * Docs pages set their words on a field of the Hue that falls into its deepest shade.
  * Skins are drawn live with their starting values, the same way the preview stage draws them.
  */
+import shareHome from "~/assets/share-home.webp";
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Folds } from "~/components/folds";
 import { Mark } from "~/components/logo";
@@ -11,14 +13,12 @@ import { startOf } from "~/components/playground";
 import { SkinPreview } from "~/components/skin-preview";
 import { demos } from "~/demos";
 import { docs } from "~/lib/docs";
-import { findEntry, loaded, registry, skinPath, type Entry, type Skin } from "~/lib/registry";
+import { registry, skinPath, type Entry, type Skin } from "~/lib/registry";
 import { COMPONENTS_PATH, componentPath, componentsPage } from "~/lib/pages";
 import { SITE_DOMAIN } from "~/lib/site";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
-
-export const HOME_TITLE = "Swap the skin, keep the code.";
 
 type OgPage = { kind: "home" } | { kind: "doc"; title: string; description: string } | { kind: "skin"; entry: Entry; skin: Skin };
 
@@ -109,22 +109,6 @@ function Stage({ entry, skin, width, height }: { entry: Entry; skin: Skin; width
   );
 }
 
-const HOME_BUTTONS = ["flat", "chrome", "brutal", "clay", "pixel"];
-
-function HomeButtons() {
-  const all = findEntry("button")?.skins ?? [];
-  const buttons = HOME_BUTTONS.map((s) => all.find((b) => b.slug === s)).filter((b): b is Skin => Boolean(b)).map(loaded);
-  return (
-    <div className="flex origin-top-left items-center" style={{ gap: 18, transform: "scale(1.55)" }}>
-      {buttons.map((b) => (
-        <b.Component key={b.slug} variant="primary" size="md">
-          {b.title}
-        </b.Component>
-      ))}
-    </div>
-  );
-}
-
 /** One hue in OKLCH, from its middle shade down to the near-black of itself, lit softly from above. */
 const DEEP_FIELD =
   "radial-gradient(110% 70% at 30% -10%, color-mix(in oklch, var(--sk-hue-400) 45%, transparent), transparent 65%), linear-gradient(170deg, var(--sk-hue-600) 0%, var(--sk-hue-800) 32%, var(--sk-hue-950) 66%, var(--sk-hue-deep) 100%)";
@@ -147,7 +131,8 @@ export function OgImage({ page }: { page: OgPage }) {
     );
   }
 
-  const home = page.kind === "home";
+  if (page.kind === "home") return <img src={shareHome} alt="" className="block object-cover" style={size} />;
+
   return (
     <div className="dark relative flex flex-col overflow-hidden text-white" style={{ ...size, padding: 72 }}>
       <div className="absolute inset-0" style={{ background: DEEP_FIELD }} />
@@ -157,18 +142,12 @@ export function OgImage({ page }: { page: OgPage }) {
           {SITE_DOMAIN}
         </span>
       </div>
-      <h1 className="relative mt-auto tracking-tight text-balance" style={{ ...display, fontSize: home ? 84 : 112, lineHeight: home ? 1.04 : 1, maxWidth: 960 }}>
-        {home ? HOME_TITLE : page.title}
+      <h1 className="relative mt-auto tracking-tight text-balance" style={{ ...display, fontSize: 112, lineHeight: 1, maxWidth: 960 }}>
+        {page.title}
       </h1>
-      {home ? (
-        <div className="relative mt-14" style={{ height: 76 }}>
-          <HomeButtons />
-        </div>
-      ) : (
-        <p className="relative mt-6 text-pretty text-white/70" style={{ fontSize: 34, lineHeight: 1.3, maxWidth: 900 }}>
-          {page.description}
-        </p>
-      )}
+      <p className="relative mt-6 text-pretty text-white/70" style={{ fontSize: 34, lineHeight: 1.3, maxWidth: 900 }}>
+        {page.description}
+      </p>
     </div>
   );
 }

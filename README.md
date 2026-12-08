@@ -1,4 +1,4 @@
-<a href="https://skinsui.dev"><img src="https://skinsui.dev/og/home.jpg" alt="Skins UI: swap the skin, keep the code. One button drawn in five skins." width="100%"></a>
+<a href="https://skinsui.dev"><img src="https://skinsui.dev/og/home.jpg" alt="Skins UI: swap the skin, keep the code. One button with its skins lifting off it." width="100%"></a>
 
 <h1 align="center">Skins UI</h1>
 
