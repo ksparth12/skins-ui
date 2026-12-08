@@ -2,6 +2,7 @@
   "name": "navbar",
   "title": "Navbar",
   "description": "The bar at the top of a site: its name, the main pages and one action.",
+  "aliases": ["navigation bar"],
   "export": "Navbar",
   "children": {
     "control": "none",

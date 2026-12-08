@@ -1,6 +1,6 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { motion } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { GithubStar } from "~/components/github-star";
 import { HuePicker } from "~/components/hue-picker";
@@ -43,11 +43,13 @@ function Logo() {
  */
 function ComponentTree({ component, skin, nested, onNavigate }: { component: string; skin: string; nested?: boolean; onNavigate?: () => void }) {
   const { pathname } = useLocation();
+  // The group names label their lists without being headings, so the page's own h1 stays the first heading.
+  const id = useId();
   return (
     <nav aria-label="Docs" className="grid gap-6">
       <div className="grid gap-1">
-        <h2 className="px-2.5 font-sk-sans text-[13px] font-medium text-sk-ink">Getting started</h2>
-        <ul className="grid gap-0.5">
+        <p id={`${id}-docs`} className="px-2.5 text-[13px] font-medium text-sk-ink">Getting started</p>
+        <ul aria-labelledby={`${id}-docs`} className="grid gap-0.5">
           {docs.map((d) => {
             const on = pathname.replace(/\/$/, "") === d.path;
             return (
@@ -62,8 +64,8 @@ function ComponentTree({ component, skin, nested, onNavigate }: { component: str
       </div>
       {registry.length > 0 && (
         <div className="grid gap-1">
-          <h2 className="px-2.5 font-sk-sans text-[13px] font-medium text-sk-ink">Components</h2>
-          <ul className="grid gap-0.5">
+          <p id={`${id}-components`} className="px-2.5 text-[13px] font-medium text-sk-ink">Components</p>
+          <ul aria-labelledby={`${id}-components`} className="grid gap-0.5">
             {registry.map((e) => {
               const open = e.spec.name === component;
               return (
@@ -124,7 +126,7 @@ function SkinList({ component, skin }: { component: string; skin: string }) {
     <section aria-label={`${entry.spec.title} skins`} className="flex h-full min-h-0 flex-col">
       <div className="grid shrink-0 gap-3 px-4 pt-4 pb-3">
         <div className="flex items-baseline justify-between px-1">
-          <h2 className="text-[15px] font-medium text-sk-ink">{entry.spec.title}</h2>
+          <p className="font-sk-display text-[15px] font-medium text-sk-ink">{entry.spec.title}</p>
           <span className="text-xs text-sk-muted tabular-nums">{entry.skins.length} skins</span>
         </div>
         <label className="flex h-8 items-center gap-2 rounded-[10px] bg-black/[0.04] px-2.5 text-sk-muted ring-1 ring-transparent transition-[background-color,box-shadow] duration-150 ease-sk-out focus-within:bg-transparent focus-within:ring-sk-border-strong hover:bg-black/[0.06] dark:bg-white/[0.05] dark:hover:bg-white/[0.07] dark:focus-within:bg-transparent">

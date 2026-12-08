@@ -30,14 +30,13 @@ export function Sponsors() {
           target="_blank"
           rel="sponsored noopener"
           title={s.name}
-          aria-label={`${s.name}, sponsor`}
           className={`${tile} bg-black/[0.08] transition-colors duration-100 hover:bg-black/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sk-ring dark:bg-white/[0.14] dark:hover:bg-white/[0.22]`}
         >
           {s.icon ? (
-            <img src={s.icon} alt="" width={30} height={30} decoding="async" className="size-[30px] rounded-[7px]" />
+            <img src={s.icon} alt={s.name} width={30} height={30} decoding="async" className="size-[30px] rounded-[7px]" />
           ) : s.mark ? (
             <span className="grid size-[30px] place-items-center rounded-[7px] bg-black">
-              <img src={s.mark} alt="" width={20} height={20} decoding="async" className="size-5" />
+              <img src={s.mark} alt={s.name} width={20} height={20} decoding="async" className="size-5" />
             </span>
           ) : null}
         </a>

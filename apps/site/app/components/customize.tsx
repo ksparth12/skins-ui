@@ -37,7 +37,7 @@ export function ChoiceControl({ label, value, options, onChange }: { label: stri
           <Toggle
             key={o}
             value={o}
-            className={`relative h-7 shrink-0 rounded-md px-2.5 text-xs font-medium text-neutral-500 transition-colors duration-150 ease-sk-out hover:text-neutral-900 data-pressed:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-pressed:text-white ${focus}`}
+            className={`relative h-7 shrink-0 rounded-md px-2.5 text-xs font-medium text-neutral-600 transition-colors duration-150 ease-sk-out hover:text-neutral-900 data-pressed:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-pressed:text-white ${focus}`}
           >
             {value === o && (
               <motion.span
@@ -87,7 +87,7 @@ export function NumberControl({ label, value, min = 0, max = 100, step = 1, onCh
             </Slider.Track>
           </Slider.Control>
         </Slider.Root>
-        <span className="w-10 shrink-0 text-right font-sk-mono text-xs text-neutral-500 tabular-nums dark:text-neutral-400">{value}</span>
+        <span className="w-10 shrink-0 text-right font-sk-mono text-xs text-neutral-600 tabular-nums dark:text-neutral-400">{value}</span>
       </div>
     </Row>
   );

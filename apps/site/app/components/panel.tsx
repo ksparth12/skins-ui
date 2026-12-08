@@ -20,7 +20,7 @@ export function Panel({ header, children, className = "", innerClassName = "" }:
 /** A label in a panel header: small, quiet, with an optional icon. */
 export function PanelLabel({ icon, children }: { icon?: ReactNode; children: ReactNode }) {
   return (
-    <span className="flex h-7 min-w-0 items-center gap-2 px-1.5 text-neutral-500 dark:text-neutral-400">
+    <span className="flex h-7 min-w-0 items-center gap-2 px-1.5 text-neutral-600 dark:text-neutral-400">
       {icon}
       <span className="truncate font-sk-mono text-xs">{children}</span>
     </span>
