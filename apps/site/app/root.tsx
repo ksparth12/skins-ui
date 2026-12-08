@@ -6,6 +6,7 @@ import calSansText from "./fonts/cal-sans-text-ui.woff2?url";
 import { AppShell } from "~/components/app-shell";
 import { ErrorPage } from "~/components/error-pages";
 import { HueScript, ThemeScript } from "~/components/theme";
+import { ANALYTICS_INIT, ANALYTICS_SCRIPT_PATH } from "~/lib/analytics";
 import { hiddenMeta } from "~/lib/seo";
 import { BRAND_COLOUR, SITE_NAME, fetchStars } from "~/lib/site";
 import "./app.css";
@@ -38,6 +39,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
         <HueScript />
+        {/* Visits are counted on the live site only, never while developing. */}
+        {import.meta.env.PROD && (
+          <>
+            <script dangerouslySetInnerHTML={{ __html: ANALYTICS_INIT }} />
+            <script async src={ANALYTICS_SCRIPT_PATH} />
+          </>
+        )}
       </head>
       <body>
         {children}
