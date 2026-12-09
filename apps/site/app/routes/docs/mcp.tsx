@@ -1,4 +1,5 @@
 import { AskAgent } from "~/components/ask-agent";
+import { ClientIcon, type Client } from "~/components/client-icons";
 import { CodeBlock } from "~/components/code-block";
 import { A, C, DocPage, List, P, docMeta } from "~/components/docs";
 import { Section } from "~/components/section";
@@ -8,11 +9,11 @@ export const meta = () => docMeta("/docs/mcp");
 
 const URL = `${SITE_URL}/mcp`;
 
-const clients = [
-  { title: "Claude Code", file: "terminal", code: `claude mcp add --transport http skins-ui ${URL}\n` },
-  { title: "Cursor", file: ".cursor/mcp.json", code: JSON.stringify({ mcpServers: { "skins-ui": { url: URL } } }, null, 2) + "\n" },
-  { title: "VS Code", file: ".vscode/mcp.json", code: JSON.stringify({ servers: { "skins-ui": { type: "http", url: URL } } }, null, 2) + "\n" },
-  { title: "Codex", file: "~/.codex/config.toml", code: `[mcp_servers.skins-ui]\nurl = "${URL}"\n` },
+const clients: Array<{ title: string; icon: Client; file: string; code: string }> = [
+  { title: "Claude Code", icon: "claude", file: "terminal", code: `claude mcp add --transport http skins-ui ${URL}\n` },
+  { title: "Cursor", icon: "cursor", file: ".cursor/mcp.json", code: JSON.stringify({ mcpServers: { "skins-ui": { url: URL } } }, null, 2) + "\n" },
+  { title: "VS Code", icon: "vscode", file: ".vscode/mcp.json", code: JSON.stringify({ servers: { "skins-ui": { type: "http", url: URL } } }, null, 2) + "\n" },
+  { title: "Codex", icon: "codex", file: "~/.codex/config.toml", code: `[mcp_servers.skins-ui]\nurl = "${URL}"\n` },
 ];
 
 const registries = JSON.stringify({ registries: { "@skins": `${SITE_URL}/r/{name}.json` } }, null, 2) + "\n";
@@ -32,7 +33,10 @@ export default function Mcp() {
         <div className="grid grid-cols-1 gap-4">
           {clients.map((c) => (
             <div key={c.title} className="grid grid-cols-1 gap-2">
-              <h3 className="text-[15px] font-medium">{c.title}</h3>
+              <h3 className="flex items-center gap-2 text-[15px] font-medium">
+                <ClientIcon client={c.icon} className="shrink-0" />
+                {c.title}
+              </h3>
               <CodeBlock title={c.file} code={c.code} />
             </div>
           ))}
