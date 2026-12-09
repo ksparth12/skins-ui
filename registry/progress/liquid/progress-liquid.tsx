@@ -1,3 +1,5 @@
+"use client";
+
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { motion } from "motion/react";
 import type { ComponentPropsWithRef } from "react";

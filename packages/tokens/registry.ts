@@ -8,6 +8,7 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, w
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEFAULT_PRESET, colorTokens, createHue, neutrals } from "../hue/src/index.ts";
+import { fontImport, fontPackage } from "./fonts.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const registry = join(root, "registry");
@@ -76,6 +77,7 @@ interface Meta {
   title: string;
   description: string;
   dependencies: string[];
+  fonts?: string[];
   author: string;
 }
 
@@ -90,6 +92,7 @@ const skins = dirs(registry).flatMap((component) => {
   return dirs(join(registry, component)).map((slug) => {
     const meta = json(join(registry, component, slug, "meta.json")) as Meta;
     const file = `${meta.name}.tsx`;
+    const fonts = meta.fonts ?? [];
     return {
       $schema: SCHEMA,
       name: meta.name,
@@ -97,7 +100,9 @@ const skins = dirs(registry).flatMap((component) => {
       title: `${meta.title} ${spec.title.toLowerCase()}`,
       description: meta.description,
       author: meta.author,
-      dependencies: meta.dependencies,
+      // A skin's font comes as a package whose stylesheet is imported once, so it loads without the site.
+      dependencies: [...meta.dependencies, ...fonts.map(fontPackage)],
+      ...(fonts.length ? { css: Object.fromEntries(fonts.map((f) => [fontImport(f), {}])) } : {}),
       registryDependencies: [`${BASE}/${THEME}.json`],
       files: [
         {

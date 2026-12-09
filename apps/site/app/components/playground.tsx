@@ -12,6 +12,7 @@ import { Folds } from "~/components/folds";
 import { PartsTable, PropsTable } from "~/components/props-table";
 import { Section, Step } from "~/components/section";
 import { demos, pairedButton } from "~/demos/index";
+import { fontImport, fontPackage } from "@skins/tokens/fonts";
 import { loaded, type ComponentSpec, type PropSpec, type Skin } from "~/lib/registry";
 
 /** A panel being left stays in the page for one more frame. Hiding it at once stops the page growing by its height for that frame. */
@@ -386,7 +387,9 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
 
 /** Installation: one command, or the manual steps. */
 function Install({ skin }: { skin: Skin }) {
-  const deps = skin.dependencies;
+  const fonts = skin.fonts ?? [];
+  const deps = [...skin.dependencies, ...fonts.map(fontPackage)];
+  const css = ['@import "tailwindcss";', '@import "./skins.css";', ...fonts.map((f) => `${fontImport(f)};`)].join("\n") + "\n";
   const [method, setMethod] = useState<"cli" | "manual">("cli");
   const installId = useId();
   const underline = `relative inline-flex h-7 items-center rounded-md px-3 text-[13px] font-medium text-neutral-600 transition-colors duration-150 hover:text-neutral-900 data-active:text-neutral-950 dark:text-neutral-400 dark:hover:text-white dark:data-active:text-white ${focus}`;
@@ -410,8 +413,8 @@ function Install({ skin }: { skin: Skin }) {
           <Step n={1} title="Install the packages">
             {deps.length ? <CommandBlock commands={addCommand(deps)} /> : <p className="text-sm text-neutral-600 dark:text-neutral-400">Nothing beyond React and Tailwind CSS.</p>}
           </Step>
-          <Step n={2} title="Add the tokens once, after Tailwind">
-            <CodeBlock title="app.css" code={`@import "tailwindcss";\n@import "./skins.css";\n`} />
+          <Step n={2} title={fonts.length ? "Add the tokens once, after Tailwind, and the font" : "Add the tokens once, after Tailwind"}>
+            <CodeBlock title="app.css" code={css} />
           </Step>
           <Step n={3} title="Copy and paste the following code into your project">
             <CodeBlock title={`${skin.name}.tsx`} code={loaded(skin).source} collapseAfter={14} />
