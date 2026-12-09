@@ -120,7 +120,16 @@ describe("get_skin", () => {
   test("names the skins of a component when the style is wrong", async () => {
     const res = await call("get_skin", { name: "glass counter" });
     expect(res.error).toBe(true);
-    expect(res.text).toMatch(/Counter has no skin called "glass counter"/);
+    expect(res.text).toMatch(/Counter has no "glass" skin\. Its skins are .*"glass" exists for .*button/);
+    expect((await call("get_skin", { name: "counter-zzz" })).text).toMatch(/Counter has no skin called "counter-zzz"/);
+  });
+
+  test("never reads a real style on the wrong component as another look", async () => {
+    for (const name of ["modal-clay", "loader-flat", "counter-flat", "frame-flat"]) {
+      const res = await call("get_skin", { name });
+      expect(res.error, name).toBe(true);
+      expect(res.text, name).toMatch(/has no "(clay|flat)" skin/);
+    }
   });
 });
 
@@ -145,6 +154,13 @@ describe("swap_skin", () => {
     expect((await call("swap_skin", { from: "button-glass", to: "card-brutal" })).text).toMatch(/is a card, not a button/);
     expect((await call("swap_skin", { from: "counter-flip", to: "glass" })).text).toMatch(/has no "glass" skin.*exists for/);
     expect((await call("swap_skin", { from: "button-glass", to: "glass" })).text).toMatch(/already button-glass/);
+    expect((await call("swap_skin", { from: "loader-ring", to: "loader-flat" })).text).toMatch(/Loader has no "flat" skin.*exists for/);
+  });
+
+  test("says when it read a near miss", async () => {
+    const { data } = await call("swap_skin", { from: "modal-flat", to: "modal-glas" });
+    expect(data.to.name).toBe("modal-glass");
+    expect(data.notes[0]).toMatch(/Read "modal-glas" as modal-glass/);
   });
 });
 
@@ -169,6 +185,10 @@ describe("create_theme", () => {
     expect((await call("create_theme", { colour: "teal" })).data.notes[0]).toMatch(/Teal preset/);
     expect((await call("create_theme", { colour: "grey" })).data.notes.join(" ")).toMatch(/mono preset/);
     expect((await call("create_theme", { colour: "not a colour" })).text).toMatch(/Could not read.*preset/);
+    expect((await call("create_theme", { colour: "hsl(1e400 100% 50%)" })).text).toMatch(/Could not read.*preset/);
+    const wide = await call("create_theme", { colour: "oklch(0.6 1e300 250)" });
+    expect(wide.data.notes.join(" ")).toMatch(/out of range/);
+    expect(wide.data.checks.every((c: Data) => c.pass)).toBe(true);
   });
 });
 
@@ -176,12 +196,16 @@ describe("http", () => {
   test("leaves every other path to the site", () => {
     expect(mcp(new Request("https://skinsui.dev/components"))).toBeUndefined();
     expect(mcp(new Request("https://skinsui.dev/mcp/extra"))).toBeUndefined();
+    expect(mcp(new Request("https://skinsui.dev/mcp/", { method: "OPTIONS" }))).toBeDefined();
   });
 
   test("answers a browser preflight", async () => {
     const res = await send(URL_, { method: "OPTIONS" });
     expect(res.status).toBe(204);
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
+    expect(res.headers.get("Access-Control-Allow-Headers")).toMatch(/Mcp-Method, Mcp-Name/);
+    const asked = await send(URL_, { method: "OPTIONS", headers: { "Access-Control-Request-Headers": "content-type,mcp-method,mcp-name,x-future" } });
+    expect(asked.headers.get("Access-Control-Allow-Headers")).toBe("content-type,mcp-method,mcp-name,x-future");
   });
 
   test("refuses an oversized body and keeps answers out of caches", async () => {

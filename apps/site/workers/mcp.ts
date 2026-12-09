@@ -13,7 +13,7 @@ const MAX_BODY_BYTES = 64 * 1024;
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization, Mcp-Protocol-Version, Mcp-Session-Id, Last-Event-ID",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization, Mcp-Protocol-Version, Mcp-Session-Id, Mcp-Method, Mcp-Name, Last-Event-ID",
   "Access-Control-Expose-Headers": "Mcp-Protocol-Version, Mcp-Session-Id",
   "Access-Control-Max-Age": "86400",
 };
@@ -34,19 +34,30 @@ function load(): Promise<McpHttpHandler> {
   return loading;
 }
 
-function withHeaders(response: Response): Response {
+function withHeaders(response: Response, request: Request): Response {
   const headers = new Headers(response.headers);
   for (const [key, value] of Object.entries(CORS)) headers.set(key, value);
+  // A preflight gets back the headers it asks for, so headers a later protocol adds are never blocked.
+  const asked = request.headers.get("Access-Control-Request-Headers");
+  if (request.method === "OPTIONS" && asked) {
+    headers.set("Access-Control-Allow-Headers", asked);
+    headers.set("Vary", "Access-Control-Request-Headers");
+  }
   headers.set("Cache-Control", "no-store");
   headers.set("X-Robots-Tag", "noindex");
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
-/** Answers the MCP path, or returns nothing so the page handler takes the request. */
+/** A JSON-RPC error for when the server itself could not answer, so a client sees why instead of a bare 500. */
+const failed = () =>
+  Response.json({ jsonrpc: "2.0", id: null, error: { code: -32603, message: "The Skins UI MCP server could not start. Try again." } }, { status: 500 });
+
+/** Answers the MCP path, with or without a trailing slash, or returns nothing so the page handler takes the request. */
 export function mcp(request: Request): Promise<Response> | undefined {
-  if (new URL(request.url).pathname !== MCP_PATH) return undefined;
-  if (request.method === "OPTIONS") return Promise.resolve(withHeaders(new Response(null, { status: 204 })));
+  if (new URL(request.url).pathname.replace(/\/+$/, "") !== MCP_PATH) return undefined;
+  if (request.method === "OPTIONS") return Promise.resolve(withHeaders(new Response(null, { status: 204 }), request));
   return load()
     .then((handler) => handler.fetch(request))
-    .then(withHeaders);
+    .catch(failed)
+    .then((response) => withHeaders(response, request));
 }

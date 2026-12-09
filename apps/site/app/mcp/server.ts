@@ -283,8 +283,13 @@ export function createSkinsServer(entries: Entry[], readSource: (skin: Skin) => 
       if ("error" in current) return failure(`${current.error} Closest: ${current.suggestions.join(", ")}.`);
       const { entry } = current;
       const named = findSkin(entries, to);
-      const next = findStyle(entry, to) ?? ("skin" in named && named.entry === entry ? named.skin : undefined);
+      const byStyle = findStyle(entry, to);
+      const next = byStyle ?? ("skin" in named && named.entry === entry ? named.skin : undefined);
+      // A near miss is read, never quietly: the note says which skin the answer is for.
+      const guessed = !byStyle && "skin" in named ? named.note : undefined;
       if (!next) {
+        // "modal-clay" while swapping a modal: findSkin already explains what the modal has instead.
+        if ("error" in named && named.entry === entry) return failure(named.error);
         if ("skin" in named && !named.note) return failure(`${named.skin.name} is a ${named.entry.spec.title.toLowerCase()}, not a ${entry.spec.title.toLowerCase()}. Props are shared within one component only.`);
         const elsewhere = componentsWithStyle(entries, to);
         return failure(
@@ -293,7 +298,7 @@ export function createSkinsServer(entries: Entry[], readSource: (skin: Skin) => 
       }
       if (next === current.skin) return failure(`${from} is already ${next.name}.`);
       const before = packagesOf(current.skin);
-      const notes = [...notesOf(next), "Every prop, ref and className carries over. Remove the old file from components/skins once nothing imports it."];
+      const notes = [...(guessed ? [guessed] : []), ...notesOf(next), "Every prop, ref and className carries over. Remove the old file from components/skins once nothing imports it."];
       const lost = current.skin.modes.filter((m) => !next.modes.includes(m));
       if (lost.length) notes.unshift(`${next.name} is not drawn for ${lost.join(" or ")} mode, which ${current.skin.name} supports.`);
       return result({

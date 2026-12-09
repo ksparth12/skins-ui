@@ -50,7 +50,8 @@ function distance(a: string, b: string): number {
   return row[b.length]!;
 }
 
-export type Found = { skin: Skin; entry: Entry; note?: string } | { error: string; suggestions: string[] };
+/** A skin, or why there is none: `entry` is the component the input named, when it named one. */
+export type Found = { skin: Skin; entry: Entry; note?: string } | { error: string; suggestions: string[]; entry?: Entry };
 
 /** A skin from any of the ways it is named, or the closest names when there is no clear match. */
 export function findSkin(entries: Entry[], input: string): Found {
@@ -61,12 +62,26 @@ export function findSkin(entries: Entry[], input: string): Found {
 
   // "glass button", "button glass", "segmented control pixel": the component on one side, the style on the other.
   const parts = words(input);
+  let missing: { entry: Entry; style: string; elsewhere: string[] } | undefined;
   for (let cut = 1; cut < parts.length; cut++) {
     for (const [a, b] of [[parts.slice(0, cut), parts.slice(cut)], [parts.slice(cut), parts.slice(0, cut)]] as const) {
       const entry = findComponent(entries, a.join(" "));
-      const skin = entry && findStyle(entry, b.join(" "));
-      if (entry && skin) return { skin, entry };
+      if (!entry) continue;
+      const style = b.join(" ");
+      const skin = findStyle(entry, style);
+      if (skin) return { skin, entry };
+      const elsewhere = componentsWithStyle(entries, style);
+      if (elsewhere.length) missing ??= { entry, style, elsewhere };
     }
+  }
+  // A real style on a component that lacks it is not a typo, so it is never read as a different look.
+  if (missing) {
+    const { entry, style, elsewhere } = missing;
+    return {
+      error: `${entry.spec.title} has no "${style}" skin. Its skins are ${entry.skins.map((s) => s.slug).join(", ")}. "${style}" exists for ${elsewhere.join(", ")}.`,
+      suggestions: entry.skins.map((s) => s.name),
+      entry,
+    };
   }
 
   const ranked = all.map((x) => ({ ...x, d: distance(wanted.replace(/ /g, "-"), x.skin.name) })).sort((a, b) => a.d - b.d);
@@ -78,7 +93,7 @@ export function findSkin(entries: Entry[], input: string): Found {
   const error = entry
     ? `${entry.spec.title} has no skin called "${input}". Its skins are ${entry.skins.map((s) => s.slug).join(", ")}.`
     : `No skin is called "${input}".`;
-  return { error, suggestions };
+  return { error, suggestions, ...(entry ? { entry } : {}) };
 }
 
 /** Every component that has a skin in this style, for when the one asked for does not. */

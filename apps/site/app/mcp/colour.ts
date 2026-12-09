@@ -69,6 +69,7 @@ function amount(token: string, whole: number): number | null {
   const m = new RegExp(`^(${NUMBER})(%?)$`).exec(token);
   if (!m) return null;
   const n = Number(m[1]);
+  if (!Number.isFinite(n)) return null;
   return m[2] ? (n / 100) * whole : n;
 }
 
@@ -78,6 +79,7 @@ function angle(token: string): number | null {
   const m = new RegExp(`^(${NUMBER})(deg|grad|rad|turn)?$`).exec(token);
   if (!m) return null;
   const n = Number(m[1]);
+  if (!Number.isFinite(n)) return null;
   const deg = m[2] === "turn" ? n * 360 : m[2] === "rad" ? (n * 180) / Math.PI : m[2] === "grad" ? n * 0.9 : n;
   return ((deg % 360) + 360) % 360;
 }
@@ -138,7 +140,8 @@ export function readColour(input: string): ReadColour | { error: string } {
         if (l !== null && ch !== null && h !== null) {
           opaque(parsed.alpha, notes);
           const L = clamp(l, 0, 1);
-          const C = Math.max(0, ch);
+          // 0.4 is 100% chroma in CSS, already past every screen's gamut.
+          const C = clamp(ch, 0, 0.4);
           if (L !== l || C !== ch) notes.push("The lightness or chroma was out of range and was brought back into it.");
           return { colour: `oklch(${+L.toFixed(4)} ${+C.toFixed(4)} ${+h.toFixed(2)})`, kind: "oklch", notes };
         }
