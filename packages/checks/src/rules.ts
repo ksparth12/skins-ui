@@ -30,6 +30,16 @@ const RAW_COLOUR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|col
 const PALETTE_CLASS =
   /\b(?:bg|text|border|ring|outline|fill|stroke|from|via|to|shadow|decoration|caret|accent|divide|placeholder)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/;
 
+/**
+ * What only runs in the browser: hooks, Base UI, Motion, React DOM, event handlers, context and the page itself.
+ * A skin that uses any of it must say so, or importing it into a React Server Component (Next.js) fails.
+ */
+const CLIENT_ONLY =
+  /\buse(?:[A-Z]\w*)?[(<]|from\s+["'](?:@base-ui\/react|motion|react-dom)[/"']|\bon[A-Z]\w*=\{|\bcreateContext\s*[(<]|\b(?:window|document)\./;
+const USE_CLIENT = /^\s*["']use client["'];?\s*$/;
+/** Code without its comments: a word in a comment neither asks for the directive nor stands in for it. */
+const withoutComments = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");
+
 const BINARY = /\.(png|jpe?g|webp|avif|gif|ico|woff2?|ttf|otf|mp4|webm)$/;
 const SECRET_FILE = /(^|\/)(\.env(\.[^/]*)?|\.dev\.vars(\.[^/]*)?|[^/]+\.(pem|key|p12|pfx))$/;
 const SECRETS: [RegExp, string][] = [
@@ -78,6 +88,16 @@ export const rules: Rule[] = [
       eachLine(p, t, "skin-imports", (l) =>
         /from\s+["'](?:react-router|@react-router\/|~\/|@skins\/site|\.\.\/)/.test(l) ? "A skin imports nothing from the site, the router or other skins." : null,
       ),
+  },
+  {
+    id: "use-client",
+    applies: (p) => /^registry\/[^/]+\/[^/]+\/[^/]+\.tsx$/.test(p),
+    check: (p, t) => {
+      const code = withoutComments(t);
+      const first = code.split("\n").find((l) => l.trim() !== "") ?? "";
+      if (USE_CLIENT.test(first) || !CLIENT_ONLY.test(code)) return [];
+      return [{ file: p, line: 1, rule: "use-client", message: 'This skin runs in the browser. Start the file with "use client";' }];
+    },
   },
   {
     id: "description-one-line",

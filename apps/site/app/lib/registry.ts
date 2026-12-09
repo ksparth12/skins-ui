@@ -41,6 +41,8 @@ export interface SkinMeta {
   tags: string[];
   modes: Array<"light" | "dark">;
   dependencies: string[];
+  /** Fonts the skin draws with, by family name. Each one comes from the package `packages/tokens/fonts.ts` names. */
+  fonts?: string[];
   author: string;
   featured?: boolean;
   /** What the site draws behind the preview: Folds gives glass real edges to bend. */

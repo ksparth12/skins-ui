@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./skins.css": "./skins.css"
+    "./skins.css": "./skins.css",
+    "./fonts": "./fonts.ts"
   },
   "dependencies": {
     "@skins/hue": "workspace:*"

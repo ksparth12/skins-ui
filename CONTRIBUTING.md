@@ -42,6 +42,8 @@ registry/
 
 It is one self-contained file. It may import React, Motion, Base UI and the packages listed in its `meta.json`. It never imports from the site, the router or another skin.
 
+A skin that uses hooks, Base UI, Motion or event handlers starts with `"use client";`, so it works in React Server Components. A skin that only renders markup leaves it out.
+
 ### meta.json
 
 ```json
@@ -66,6 +68,7 @@ It is one self-contained file. It may import React, Motion, Base UI and the pack
 | `tags` | Styles people can filter by, such as `glass`, `brutalist` or `retro` |
 | `modes` | `light`, `dark`, or both. Each mode is drawn on its own, never made by inverting the other. |
 | `dependencies` | Every package the skin imports, apart from React |
+| `fonts` | Optional. Fonts the skin draws with, by family name, such as `["Geist Pixel"]`. Each one needs a package in `packages/tokens/fonts.ts`, which installs with the skin. |
 | `author` | Your GitHub username |
 
 A new skin folder shows up on the running site straight away. A new component folder needs one restart of `pnpm dev`.
@@ -82,7 +85,7 @@ The full standard is the Skin Contract in [DESIGN.md](DESIGN.md). In short:
 - **Effects earn their place.** Glow, grids, noise and similar effects are fine when they are the point of the skin and made with care.
 - **Icons, fonts and images are yours to share:** open licensed icons and fonts, and images you have the rights to.
 
-`pnpm check` enforces the parts a machine can check: colours from tokens, no imports from the site or other skins, the description length, no credentials in the repository, and no long dashes in any text (use a comma, a colon or a full stop instead).
+`pnpm check` enforces the parts a machine can check: colours from tokens, no imports from the site or other skins, `"use client"` where a skin needs it, the description length, no credentials in the repository, and no long dashes in any text (use a comma, a colon or a full stop instead).
 
 ## Before you open a pull request
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, type ComponentPropsWithRef } from "react";
 
 type Speed = "still" | "slow" | "medium";
