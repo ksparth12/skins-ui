@@ -78,6 +78,16 @@ To change the look, add another skin and change the import. To set your colour, 
 
 Prefer to copy files by hand? [Installation](https://skinsui.dev/docs/installation) covers that too.
 
+## Use it from your coding agent
+
+Skins UI has an MCP server at `https://skinsui.dev/mcp`. Your agent can find skins, read a component's props, install a skin, swap it for another look and turn any colour into a theme. It needs no key and only reads.
+
+```bash
+claude mcp add --transport http skins-ui https://skinsui.dev/mcp
+```
+
+[MCP server](https://skinsui.dev/docs/mcp) has the setup for Cursor, VS Code, Codex and the shadcn CLI.
+
 ## Components
 
 13 components, 78 skins, and growing.

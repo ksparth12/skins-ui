@@ -126,6 +126,9 @@ export function loadSkin(skin: Skin): Promise<LoadedSkin> {
   return loading;
 }
 
+/** A skin's source code on its own, without running it, for the tools that only show code. */
+export const skinSource = (skin: Skin): Promise<string> => sources[modulePaths.get(skin.name)!]!();
+
 /** A skin whose code was fetched before the page drew: by the page's loader, or on first load by the browser entry. */
 export function loaded(skin: Skin): LoadedSkin {
   const full = ready.get(skin.name);
