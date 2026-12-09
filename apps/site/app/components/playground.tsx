@@ -4,6 +4,7 @@ import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { Tooltip } from "@base-ui/react/tooltip";
 import { useEffect, useId, useMemo, useRef, useState, type ComponentPropsWithRef, type ReactNode } from "react";
 import { CodeBlock, CommandBlock, addCommand, runCommand } from "~/components/code-block";
+import { A } from "~/components/docs";
 import { Panel, PanelLabel } from "~/components/panel";
 import { TabPill } from "~/components/tab-pill";
 import { ChoiceControl, Customize, NumberControl, SwitchControl, TextControl } from "~/components/customize";
@@ -381,6 +382,9 @@ function Install({ skin }: { skin: Skin }) {
           <Step n={4} title="Update the import paths to match your project setup" last />
         </ol>
       </Tabs.Panel>
+      <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        Using a coding agent? Connect the <A to="/docs/mcp">MCP server</A> and it can install and swap skins for you.
+      </p>
     </Tabs.Root>
   );
 }
