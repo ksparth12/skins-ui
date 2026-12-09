@@ -50,7 +50,8 @@ const Prop = z.object({
   name: z.string(),
   type: z.enum(["enum", "boolean", "node", "string", "data", "function", "number"]),
   options: z.array(z.string()).optional(),
-  default: z.unknown().optional(),
+  // Written as code, so one string type carries "md", false and 5000 alike: every client reads a single-type schema.
+  default: z.string().optional().describe('The default as written in code, such as "md", false or 5000'),
   description: z.string().optional(),
   min: z.number().optional(),
   max: z.number().optional(),
@@ -161,7 +162,11 @@ export function createSkinsServer(entries: Entry[], readSource: (skin: Skin) => 
         limit: z.number().int().min(1).max(50).default(20),
         offset: z.number().int().min(0).default(0),
       }),
-      outputSchema: z.object({ total: z.number(), skins: z.array(SkinSummary), nextOffset: z.number().nullable() }),
+      outputSchema: z.object({
+        total: z.number(),
+        skins: z.array(SkinSummary),
+        nextOffset: z.number().optional().describe("The offset of the next page. Left out on the last page."),
+      }),
       annotations: READ_ONLY,
     },
     ({ query, component, style, mode, limit, offset }) => {
@@ -173,7 +178,7 @@ export function createSkinsServer(entries: Entry[], readSource: (skin: Skin) => 
         return failure(elsewhere.length ? `No ${entry ? entry.spec.title.toLowerCase() : "skin"} comes in "${style}". That style exists for ${elsewhere.join(", ")}.` : `No skin comes in "${style}".`);
       }
       const page = found.slice(offset, offset + limit).map((f) => summary(f.skin));
-      return result({ total: found.length, skins: page, nextOffset: offset + limit < found.length ? offset + limit : null });
+      return result({ total: found.length, skins: page, ...(offset + limit < found.length ? { nextOffset: offset + limit } : {}) });
     },
   );
 
@@ -190,7 +195,7 @@ export function createSkinsServer(entries: Entry[], readSource: (skin: Skin) => 
         aliases: z.array(z.string()),
         export: z.string().describe("The name every skin exports"),
         parts: z.array(z.object({ name: z.string(), element: z.string(), description: z.string() })).describe("For components built from parts: each part, in the order you use them"),
-        children: z.string().nullable().describe("What goes between the tags, when anything does"),
+        children: z.string().optional().describe("What goes between the tags. Left out when nothing does."),
         props: z.array(Prop),
         states: z.array(z.string()),
         skins: z.array(SkinSummary),
@@ -211,8 +216,8 @@ export function createSkinsServer(entries: Entry[], readSource: (skin: Skin) => 
         aliases: spec.aliases ?? [],
         export: spec.export,
         parts: spec.parts ?? [],
-        children: control === "none" ? null : control === "trigger" ? "The element that opens it" : (spec.children?.label ?? "Text"),
-        props: spec.props.map(({ hidden: _, demo: __, ...p }) => p),
+        ...(control === "none" ? {} : { children: control === "trigger" ? "The element that opens it" : (spec.children?.label ?? "Text") }),
+        props: spec.props.map(({ hidden: _, demo: __, default: value, ...p }) => (value === undefined ? p : { ...p, default: JSON.stringify(value) })),
         states: spec.states,
         skins: entry.skins.map(summary),
         usage: usageOf(entry, first).code,
@@ -324,7 +329,7 @@ export function createSkinsServer(entries: Entry[], readSource: (skin: Skin) => 
       outputSchema: z.object({
         colour: z.string().describe("The colour Hue built from"),
         readAs: z.enum(["preset", "hex", "rgb", "hsl", "oklch", "name"]),
-        preset: z.string().nullable(),
+        preset: z.string().optional().describe("The preset the colour named. Left out for any other colour."),
         css: z.string(),
         checks: z.array(z.object({ mode: z.enum(["light", "dark"]), pair: z.string(), ratio: z.number(), need: z.number(), pass: z.boolean() })),
         notes: z.array(z.string()),
@@ -342,7 +347,7 @@ export function createSkinsServer(entries: Entry[], readSource: (skin: Skin) => 
       return result({
         colour: read.colour,
         readAs: read.kind,
-        preset: read.preset?.id ?? null,
+        ...(read.preset ? { preset: read.preset.id } : {}),
         css: colourCss(read.colour) + "\n",
         checks: [hue.light, hue.dark].flatMap((roles) => roles.checks.map((c) => ({ mode: roles.mode, pair: c.pair, ratio: round(c.ratio), need: c.need, pass: c.pass }))),
         notes,

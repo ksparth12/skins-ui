@@ -30,6 +30,29 @@ describe("tools", () => {
     }
   });
 
+  test("every schema uses one type per field, so any client can read it", async () => {
+    const { tools } = await client.listTools();
+    const loose: string[] = [];
+    const walk = (node: unknown, path: string) => {
+      if (!node || typeof node !== "object") return;
+      const schema = node as Record<string, unknown>;
+      if (Array.isArray(schema.type)) loose.push(`${path} has types ${schema.type.join(", ")}`);
+      for (const [key, value] of Object.entries(schema)) {
+        if (key === "properties" && value && typeof value === "object") {
+          for (const [name, field] of Object.entries(value)) {
+            if (field && typeof field === "object" && Object.keys(field).every((k) => k === "description")) loose.push(`${path}.${name} has no type`);
+            walk(field, `${path}.${name}`);
+          }
+        } else walk(value, `${path}.${key}`);
+      }
+    };
+    for (const t of tools) {
+      walk(t.inputSchema, `${t.name} input`);
+      walk(t.outputSchema, `${t.name} output`);
+    }
+    expect(loose).toEqual([]);
+  });
+
   test("list_components covers the whole registry", async () => {
     const { data } = await call("list_components");
     expect(data.components).toHaveLength(registry.length);
@@ -52,7 +75,7 @@ describe("search_skins", () => {
     expect(page.data.skins).toHaveLength(5);
     expect(page.data.nextOffset).toBe(5);
     const last = await call("search_skins", { limit: 50, offset: 50 });
-    expect(last.data.nextOffset).toBeNull();
+    expect(last.data).not.toHaveProperty("nextOffset");
   });
 
   test("explains a missing component or style", async () => {
