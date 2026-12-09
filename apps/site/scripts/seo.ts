@@ -3,7 +3,7 @@
  * It runs after `pnpm build`, so a new skin or page is held to the same rules as the rest without anyone listing it.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SITE_URL = "https://skinsui.dev";
@@ -23,12 +23,15 @@ const walk = (dir: string): string[] =>
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
 
-const files = walk(root);
-const served = new Set(files.map((f) => `/${relative(root, f)}`));
+/** The address a built file is served at, with forward slashes on every system: `/docs/index.html`. */
+const servedAt = (file: string) => `/${relative(root, file).split(sep).join("/")}`;
 
-/** The address a prerendered file is served at: `/docs/index.html` is `/docs`. */
-const pagePath = (file: string) => `/${relative(root, file)}`.replace(/\/index\.html$/, "") || "/";
-const pages = files.filter((f) => f.endsWith("/index.html") && !relative(root, f).startsWith("r/")).map((file) => ({ path: pagePath(file), html: readFileSync(file, "utf8") }));
+const files = walk(root);
+const served = new Set(files.map(servedAt));
+
+/** The address a prerendered page is served at: `/docs/index.html` is `/docs`. */
+const pagePath = (file: string) => servedAt(file).replace(/\/index\.html$/, "") || "/";
+const pages = files.filter((f) => servedAt(f).endsWith("/index.html") && !servedAt(f).startsWith("/r/")).map((file) => ({ path: pagePath(file), html: readFileSync(file, "utf8") }));
 const pagePaths = new Set(pages.map((p) => p.path));
 
 const decode = (s: string) => s.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#x27;", "'").replaceAll("&lt;", "<").replaceAll("&gt;", ">");
