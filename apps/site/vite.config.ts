@@ -40,11 +40,12 @@ function pageDates(): Plugin {
   const id = "virtual:page-dates";
   const read = (): Record<string, string> => {
     try {
-      const git = (args: string[]) => execFileSync("git", args, { cwd: repo, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
+      // Days are read in UTC, so a change made after midnight in a later time zone is never dated a day ahead.
+      const git = (args: string[]) => execFileSync("git", args, { cwd: repo, encoding: "utf8", maxBuffer: 256 * 1024 * 1024, env: { ...process.env, TZ: "UTC" } });
       if (git(["rev-parse", "--is-shallow-repository"]).trim() === "true") return {};
       const newest = new Map<string, string>();
       let day = "";
-      for (const line of git(["log", "--format=@%cs", "--name-only", "--", "registry", "apps/site/app/routes"]).split("\n")) {
+      for (const line of git(["log", "--format=@%cd", "--date=format-local:%Y-%m-%d", "--name-only", "--", "registry", "apps/site/app/routes"]).split("\n")) {
         if (line.startsWith("@")) day = line.slice(1);
         else if (line && !newest.has(line)) newest.set(line, day);
       }
