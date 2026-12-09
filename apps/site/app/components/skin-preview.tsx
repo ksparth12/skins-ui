@@ -1,8 +1,9 @@
 import { Link } from "react-router";
 import { Folds } from "~/components/folds";
-import { DemoTrigger, startOf } from "~/components/playground";
+import { DemoTrigger } from "~/components/playground";
 import { demos, pairedButton } from "~/demos";
 import { loaded, skinPath, type Entry, type Skin } from "~/lib/registry";
+import { startOf } from "~/lib/usage";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sk-ring";
 const edge = "pointer-events-none absolute inset-0 z-10 rounded-[inherit] ring-1 ring-black/10 ring-inset transition-shadow duration-100 group-hover:ring-black/20 dark:ring-white/[0.07] dark:group-hover:ring-white/15";

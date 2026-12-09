@@ -13,13 +13,13 @@ import { PartsTable, PropsTable } from "~/components/props-table";
 import { Section, Step } from "~/components/section";
 import { demos, pairedButton } from "~/demos/index";
 import { fontImport, fontPackage } from "@skins/tokens/fonts";
-import { loaded, type ComponentSpec, type PropSpec, type Skin } from "~/lib/registry";
+import { loaded, type ComponentSpec, type Skin } from "~/lib/registry";
+import { startOf, usage, type IconPlace } from "~/lib/usage";
 
 /** A panel being left stays in the page for one more frame. Hiding it at once stops the page growing by its height for that frame. */
 const leave = "data-ending-style:hidden";
 
 type Values = Record<string, unknown>;
-type IconPlace = "none" | "before" | "after" | "only";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sk-ring";
 const REGISTRY_URL = "https://skinsui.dev/r";
@@ -33,16 +33,6 @@ const titleCase = (s: string) => {
   return words.charAt(0).toUpperCase() + words.slice(1);
 };
 
-/** The values the playground starts with: the demo value when there is one, otherwise the default. */
-export const startOf = (spec: ComponentSpec): Values =>
-  Object.fromEntries(
-    [...spec.props, ...(demos[spec.name]?.controls ?? [])].filter((p) => (p.demo ?? p.default) !== undefined).map((p) => [p.name, p.demo ?? p.default]),
-  );
-
-/** The component's own defaults, which usage code leaves out. */
-const realDefaultsOf = (spec: ComponentSpec): Values =>
-  Object.fromEntries(spec.props.filter((p) => p.default !== undefined).map((p) => [p.name, p.default]));
-
 /** A neutral element the playground hands to components that wrap a trigger. */
 export function DemoTrigger({ children, ...props }: ComponentPropsWithRef<"button">) {
   return (
@@ -54,37 +44,6 @@ export function DemoTrigger({ children, ...props }: ComponentPropsWithRef<"butto
       {children}
     </button>
   );
-}
-
-function jsxValue(p: PropSpec, v: unknown): string | null {
-  if (p.type === "boolean") return v === true ? p.name : `${p.name}={false}`;
-  if (p.type === "enum" || p.type === "string") return `${p.name}="${String(v)}"`;
-  if (p.type === "number") return `${p.name}={${String(v)}}`;
-  if (p.type === "data" && Array.isArray(v)) {
-    const rows = v.map((row) => `    ${JSON.stringify(row).replace(/"(\w+)":/g, "$1: ").replace(/,(?=\w+:)/g, ", ")},`);
-    return `${p.name}={[\n${rows.join("\n")}\n  ]}`;
-  }
-  return null;
-}
-
-function usage(spec: ComponentSpec, values: Values, text: string, icon: IconPlace): string {
-  const defaults = realDefaultsOf(spec);
-  const attrs: string[] = [];
-  for (const p of spec.props) {
-    const v = values[p.name];
-    if (v === undefined || v === defaults[p.name] || p.type === "node" || p.type === "function") continue;
-    const a = jsxValue(p, v);
-    if (a) attrs.push(a);
-  }
-  if (icon === "before" || icon === "only") attrs.push("icon={<PlusIcon />}");
-  if (icon === "after") attrs.push("iconRight={<ArrowIcon />}");
-  if (icon === "only") attrs.push(`aria-label="${text || "Add"}"`);
-  const tag = spec.export;
-  const control = spec.children?.control ?? "none";
-  const open = attrs.length > 2 ? `<${tag}\n  ${attrs.join("\n  ")}\n` : `<${tag}${attrs.length ? " " + attrs.join(" ") : ""}`;
-  if (control === "none" || icon === "only" || !text) return `${open}${attrs.length > 2 ? "" : " "}/>`;
-  const child = control === "trigger" ? `<button>${text}</button>` : text;
-  return `${open}>${child}</${tag}>`;
 }
 
 /** An icon button with a tooltip, for the stage toolbar. */
