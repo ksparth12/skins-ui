@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /stats/event
+Disallow: /mcp
 
 Sitemap: https://skinsui.dev/sitemap.xml

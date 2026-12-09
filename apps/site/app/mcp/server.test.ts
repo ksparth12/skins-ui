@@ -1,0 +1,192 @@
+import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { registry } from "~/lib/registry";
+import { mcp } from "../../workers/mcp";
+
+const URL_ = new URL("https://skinsui.dev/mcp");
+const send = (input: string | URL | Request, init?: RequestInit) => mcp(new Request(input, init)) ?? Promise.reject(new Error("not the MCP path"));
+
+let client: Client;
+beforeAll(async () => {
+  client = new Client({ name: "test", version: "1.0.0" });
+  await client.connect(new StreamableHTTPClientTransport(URL_, { fetch: send }));
+});
+afterAll(() => client.close());
+
+type Data = Record<string, any>;
+async function call(name: string, args: Record<string, unknown> = {}) {
+  const res = await client.callTool({ name, arguments: args });
+  const text = (res.content as Array<{ type: string; text: string }>)[0]?.text ?? "";
+  return { error: res.isError === true, data: (res.structuredContent ?? {}) as Data, text };
+}
+
+describe("tools", () => {
+  test("six read-only tools, each with an output schema", async () => {
+    const { tools } = await client.listTools();
+    expect(tools.map((t) => t.name).sort()).toEqual(["create_theme", "get_component", "get_skin", "list_components", "search_skins", "swap_skin"]);
+    for (const t of tools) {
+      expect(t.annotations?.readOnlyHint).toBe(true);
+      expect(t.outputSchema).toBeDefined();
+    }
+  });
+
+  test("list_components covers the whole registry", async () => {
+    const { data } = await call("list_components");
+    expect(data.components).toHaveLength(registry.length);
+    expect(data.components.flatMap((c: Data) => c.skins)).toHaveLength(registry.reduce((n, e) => n + e.skins.length, 0));
+  });
+});
+
+describe("search_skins", () => {
+  test("ranks the skin a phrase names first, by tag as well as style", async () => {
+    expect((await call("search_skins", { query: "brutalist button" })).data.skins[0].name).toBe("button-brutal");
+    expect((await call("search_skins", { query: "glass modal" })).data.skins[0].name).toBe("modal-glass");
+  });
+
+  test("filters by component alias, style and mode, and pages", async () => {
+    const dialog = await call("search_skins", { component: "dialog" });
+    expect(dialog.data.skins.every((s: Data) => s.component === "modal")).toBe(true);
+    const dark = await call("search_skins", { mode: "dark", component: "background" });
+    expect(dark.data.skins.every((s: Data) => s.modes.includes("dark"))).toBe(true);
+    const page = await call("search_skins", { limit: 5 });
+    expect(page.data.skins).toHaveLength(5);
+    expect(page.data.nextOffset).toBe(5);
+    const last = await call("search_skins", { limit: 50, offset: 50 });
+    expect(last.data.nextOffset).toBeNull();
+  });
+
+  test("explains a missing component or style", async () => {
+    expect((await call("search_skins", { component: "carousel" })).text).toMatch(/No component is called "carousel"/);
+    const glass = await call("search_skins", { component: "counter", style: "glass" });
+    expect(glass.error).toBe(true);
+    expect(glass.text).toMatch(/exists for .*button/);
+  });
+
+  test("returns an empty page, not an error, when words match nothing", async () => {
+    const none = await call("search_skins", { query: "zebra stripes" });
+    expect(none.error).toBe(false);
+    expect(none.data.total).toBe(0);
+  });
+});
+
+describe("get_component", () => {
+  test("finds a component by alias and keeps props the playground hides", async () => {
+    expect((await call("get_component", { component: "toggle" })).data.name).toBe("switch");
+    const button = await call("get_component", { component: "Buttons" });
+    expect(button.data.props.map((p: Data) => p.name)).toEqual(expect.arrayContaining(["icon", "iconRight", "href"]));
+    expect(button.data.usage).toMatch(/^import \{ Button \} from "@\/components\/skins\/button-/);
+  });
+
+  test("imports every part of a component built from parts", async () => {
+    const toast = await call("get_component", { component: "notification" });
+    expect(toast.data.parts.map((p: Data) => p.name)).toEqual(["ToastProvider", "useToast"]);
+    expect(toast.data.usage).toContain("useToast()");
+  });
+});
+
+describe("get_skin", () => {
+  test.each(["button-glass", "glass button", "Button Glass", "@skins/button-glass", "@/components/skins/button-glass", "src/components/skins/button-glass.tsx"])(
+    "reads %s",
+    async (name) => {
+      const { data } = await call("get_skin", { name });
+      expect(data.name).toBe("button-glass");
+      expect(data.install).toBe("npx shadcn@latest add https://skinsui.dev/r/button-glass.json");
+      expect(data.import).toBe('import { Button } from "@/components/skins/button-glass";');
+      expect(data.source).toBeUndefined();
+    },
+  );
+
+  test("reads a near miss and says so", async () => {
+    const { data } = await call("get_skin", { name: "button-glas" });
+    expect(data.name).toBe("button-glass");
+    expect(data.notes[0]).toMatch(/Read "button-glas" as button-glass/);
+  });
+
+  test("gives the source only when asked", async () => {
+    const { data } = await call("get_skin", { name: "switch-glass", includeSource: true });
+    expect(data.source).toMatch(/^"use client";/);
+  });
+
+  test("notes fonts, single modes and the button a demo pairs with", async () => {
+    const pixel = await call("get_skin", { name: "pixel button" });
+    expect(pixel.data.packages).toContain("@fontsource/geist-pixel");
+    expect(pixel.data.notes.join(" ")).toMatch(/@fontsource\/geist-pixel/);
+    const silk = await call("get_skin", { name: "background-silk" });
+    expect(silk.data.notes.join(" ")).toMatch(/dark mode only/);
+    const card = await call("get_skin", { name: "card-glass" });
+    expect(card.data.notes.join(" ")).toMatch(/also uses button-/);
+  });
+
+  test("names the skins of a component when the style is wrong", async () => {
+    const res = await call("get_skin", { name: "glass counter" });
+    expect(res.error).toBe(true);
+    expect(res.text).toMatch(/Counter has no skin called "glass counter"/);
+  });
+});
+
+describe("swap_skin", () => {
+  test("swaps by style and shows the one import that changes", async () => {
+    const { data } = await call("swap_skin", { from: "@/components/skins/button-glass", to: "brutal" });
+    expect(data.importBefore).toBe('import { Button } from "@/components/skins/button-glass";');
+    expect(data.importAfter).toBe('import { Button } from "@/components/skins/button-brutal";');
+    expect(data.install).toContain("/r/button-brutal.json");
+  });
+
+  test("lists what the new skin adds or loses", async () => {
+    expect((await call("swap_skin", { from: "button-glass", to: "pixel" })).data.packagesAdded).toEqual(["@fontsource/geist-pixel"]);
+    const light = registry.flatMap((e) => e.skins).find((s) => s.modes.length === 2 && registry.find((e) => e.spec.name === s.component)!.skins.some((o) => o.modes.length === 1));
+    if (light) {
+      const single = registry.find((e) => e.spec.name === light.component)!.skins.find((o) => o.modes.length === 1)!;
+      expect((await call("swap_skin", { from: light.name, to: single.slug })).data.notes[0]).toMatch(/is not drawn for/);
+    }
+  });
+
+  test("refuses another component, a missing style and the same skin", async () => {
+    expect((await call("swap_skin", { from: "button-glass", to: "card-brutal" })).text).toMatch(/is a card, not a button/);
+    expect((await call("swap_skin", { from: "counter-flip", to: "glass" })).text).toMatch(/has no "glass" skin.*exists for/);
+    expect((await call("swap_skin", { from: "button-glass", to: "glass" })).text).toMatch(/already button-glass/);
+  });
+});
+
+describe("create_theme", () => {
+  test.each([
+    ["emerald", "preset"],
+    ["#0f766e", "hex"],
+    ["rgb(15 118 110 / 50%)", "rgb"],
+    ["hsl(200, 80%, 40%)", "hsl"],
+    ["oklch(62% 0.2 30deg)", "oklch"],
+    ["tomato", "name"],
+  ])("builds a passing theme from %s", async (colour, kind) => {
+    const { data } = await call("create_theme", { colour });
+    expect(data.readAs).toBe(kind);
+    expect(data.css).toMatch(/--sk-accent: #[0-9a-f]{6};/);
+    expect(data.checks.length).toBeGreaterThan(10);
+    expect(data.checks.every((c: Data) => c.pass)).toBe(true);
+  });
+
+  test("explains its readings", async () => {
+    expect((await call("create_theme", { colour: "rgba(15, 118, 110, 0.5)" })).data.notes[0]).toMatch(/alpha was dropped/);
+    expect((await call("create_theme", { colour: "teal" })).data.notes[0]).toMatch(/Teal preset/);
+    expect((await call("create_theme", { colour: "grey" })).data.notes.join(" ")).toMatch(/mono preset/);
+    expect((await call("create_theme", { colour: "not a colour" })).text).toMatch(/Could not read.*preset/);
+  });
+});
+
+describe("http", () => {
+  test("leaves every other path to the site", () => {
+    expect(mcp(new Request("https://skinsui.dev/components"))).toBeUndefined();
+    expect(mcp(new Request("https://skinsui.dev/mcp/extra"))).toBeUndefined();
+  });
+
+  test("answers a browser preflight", async () => {
+    const res = await send(URL_, { method: "OPTIONS" });
+    expect(res.status).toBe(204);
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
+  });
+
+  test("refuses an oversized body and keeps answers out of caches", async () => {
+    const big = await send(URL_, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" }, body: "x".repeat(70 * 1024) });
+    expect(big.status).toBe(413);
+    expect(big.headers.get("Cache-Control")).toBe("no-store");
+  });
+});

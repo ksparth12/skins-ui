@@ -1,0 +1,123 @@
+/**
+ * Finds components and skins from the words people and agents use for them: `button-glass`,
+ * `glass button`, `@skins/button-glass`, an import path, an alias such as `dialog`, or a near miss.
+ */
+import type { Entry, Skin } from "~/lib/registry";
+
+/** Lower case, words split on spaces, hyphens and underscores, without a path, extension or namespace. */
+export function normalise(input: string): string {
+  const last = input.trim().toLowerCase().split(/[\\/]/).pop() ?? "";
+  return last
+    .replace(/^@skins[/:]/, "")
+    .replace(/\.(tsx|ts|jsx|js|json)$/, "")
+    .replace(/[\s_-]+/g, " ")
+    .trim();
+}
+
+const words = (input: string) => normalise(input).split(" ").filter(Boolean);
+const plain = (input: string) => normalise(input).replace(/ /g, "");
+
+/** A component by its name, title or one of its aliases, singular or plural. */
+export function findComponent(entries: Entry[], input: string): Entry | undefined {
+  const wanted = plain(input);
+  const names = (e: Entry) => [e.spec.name, e.spec.title, ...(e.spec.aliases ?? [])].map(plain);
+  return (
+    entries.find((e) => names(e).includes(wanted)) ??
+    entries.find((e) => names(e).some((n) => `${n}s` === wanted || `${n}es` === wanted))
+  );
+}
+
+/** A skin of one component by its style: the folder name, the title, or a tag only it carries. */
+export function findStyle(entry: Entry, input: string): Skin | undefined {
+  const wanted = plain(input);
+  const exact = entry.skins.find((s) => plain(s.slug) === wanted || plain(s.title) === wanted);
+  if (exact) return exact;
+  const tagged = entry.skins.filter((s) => s.tags.some((t) => plain(t) === wanted));
+  return tagged.length === 1 ? tagged[0] : undefined;
+}
+
+function distance(a: string, b: string): number {
+  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0]!;
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const next = Math.min(row[j]! + 1, row[j - 1]! + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = row[j]!;
+      row[j] = next;
+    }
+  }
+  return row[b.length]!;
+}
+
+export type Found = { skin: Skin; entry: Entry; note?: string } | { error: string; suggestions: string[] };
+
+/** A skin from any of the ways it is named, or the closest names when there is no clear match. */
+export function findSkin(entries: Entry[], input: string): Found {
+  const all = entries.flatMap((entry) => entry.skins.map((skin) => ({ skin, entry })));
+  const wanted = normalise(input);
+  const byName = all.find(({ skin }) => normalise(skin.name) === wanted);
+  if (byName) return byName;
+
+  // "glass button", "button glass", "segmented control pixel": the component on one side, the style on the other.
+  const parts = words(input);
+  for (let cut = 1; cut < parts.length; cut++) {
+    for (const [a, b] of [[parts.slice(0, cut), parts.slice(cut)], [parts.slice(cut), parts.slice(0, cut)]] as const) {
+      const entry = findComponent(entries, a.join(" "));
+      const skin = entry && findStyle(entry, b.join(" "));
+      if (entry && skin) return { skin, entry };
+    }
+  }
+
+  const ranked = all.map((x) => ({ ...x, d: distance(wanted.replace(/ /g, "-"), x.skin.name) })).sort((a, b) => a.d - b.d);
+  const [best, second] = ranked;
+  if (best && best.d <= 2 && (!second || second.d > best.d)) return { skin: best.skin, entry: best.entry, note: `Read "${input}" as ${best.skin.name}.` };
+
+  const entry = parts.map((_, i) => findComponent(entries, parts.slice(0, i + 1).join(" ")) ?? findComponent(entries, parts.slice(i).join(" "))).find(Boolean);
+  const suggestions = entry ? entry.skins.map((s) => s.name) : ranked.slice(0, 5).map((x) => x.skin.name);
+  const error = entry
+    ? `${entry.spec.title} has no skin called "${input}". Its skins are ${entry.skins.map((s) => s.slug).join(", ")}.`
+    : `No skin is called "${input}".`;
+  return { error, suggestions };
+}
+
+/** Every component that has a skin in this style, for when the one asked for does not. */
+export const componentsWithStyle = (entries: Entry[], style: string) =>
+  entries.filter((e) => findStyle(e, style)).map((e) => e.spec.name);
+
+export interface SearchOptions {
+  query?: string;
+  component?: Entry;
+  style?: string;
+  mode?: "light" | "dark";
+}
+
+/**
+ * Skins ranked by how well they match the query. Every word of the query has to match something:
+ * the skin's style or title, its component's name, title or aliases, its tags, or its description.
+ */
+export function searchSkins(entries: Entry[], { query = "", component, style, mode }: SearchOptions) {
+  const terms = words(query).filter((w) => !["a", "an", "the", "skin", "skins", "style", "with", "for", "and", "react", "component"].includes(w));
+  const scored = (component ? [component] : entries).flatMap((entry) =>
+    entry.skins
+      .filter((s) => (!style || findStyle(entry, style) === s) && (!mode || s.modes.includes(mode)))
+      .map((skin) => {
+        const componentWords = [entry.spec.name, ...words(entry.spec.title), ...(entry.spec.aliases ?? []).flatMap(words)];
+        const fields: Array<[string[], number]> = [
+          [[skin.slug, ...words(skin.title)], 10],
+          [componentWords.flatMap((w) => [w, `${w}s`]), 8],
+          [skin.tags.flatMap(words), 6],
+          [words(skin.description), 2],
+        ];
+        let score = 0;
+        for (const term of terms) {
+          const hit = fields.find(([list]) => list.some((w) => w === term || (term.length > 3 && w.startsWith(term))));
+          if (!hit) return null;
+          score += hit[1];
+        }
+        return { skin, entry, score: score + (skin.featured ? 1 : 0) };
+      })
+      .filter((x) => x !== null),
+  );
+  return scored.sort((a, b) => b.score - a.score || a.entry.spec.title.localeCompare(b.entry.spec.title) || a.skin.title.localeCompare(b.skin.title));
+}

@@ -6,6 +6,7 @@ Skins UI is a set of React components, each drawn in many skins that share one p
 
 - `registry/<component>/component.json` is a component's shared API. `registry/<component>/<skin>/` holds one skin: `<component>-<skin>.tsx` and `meta.json`.
 - `apps/site` is the docs site. Every public page is rendered to a static file at build time.
+- `apps/site/app/mcp` is the MCP server at `/mcp`, served by the same Worker as the site.
 - `packages/hue`, `packages/tokens` and `packages/checks` hold the colour maths, the token build and the repository rules.
 
 ## Commands
@@ -33,6 +34,7 @@ Pages are made from the registry folders. When a skin or a component is added, a
 - The sitemap entry and its date, which is read from the history of the files the page is made from.
 - The share image, drawn by `pnpm og` on deploy.
 - The install files under `/r`.
+- The MCP server's answers about it, and its entry in `/llms.txt`.
 
 Do not add a route, a sitemap line, a title or a meta tag for a new skin or component. If a page needs one of those by hand, the generator is what should change: `apps/site/app/lib/seo.ts` for tags, `apps/site/app/lib/pages.ts` for the list pages, `apps/site/react-router.config.ts` for which pages are built.
 

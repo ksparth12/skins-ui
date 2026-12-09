@@ -12,5 +12,5 @@ const componentPages = () => dirs(registry).flatMap((component) => [`/components
 export default {
   ssr: true,
   // Public pages are rendered once at build time and served as static files.
-  prerender: () => ["/", "/sitemap.xml", "/docs", "/docs/installation", "/docs/theming", "/docs/tokens", "/components", ...componentPages()],
+  prerender: () => ["/", "/sitemap.xml", "/docs", "/docs/installation", "/docs/theming", "/docs/tokens", "/docs/mcp", "/llms.txt", "/components", ...componentPages()],
 } satisfies Config;

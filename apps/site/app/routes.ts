@@ -6,6 +6,8 @@ export default [
   route("docs/installation", "routes/docs/installation.tsx"),
   route("docs/theming", "routes/docs/theming.tsx"),
   route("docs/tokens", "routes/docs/tokens.tsx"),
+  route("docs/mcp", "routes/docs/mcp.tsx"),
+  route("llms.txt", "routes/llms.ts"),
   route("components", "routes/components.tsx"),
   route("components/:component", "routes/component.tsx"),
   route("components/:component/:skin", "routes/skin.tsx"),
