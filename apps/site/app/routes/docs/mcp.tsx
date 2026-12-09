@@ -1,3 +1,4 @@
+import { AskAgent } from "~/components/ask-agent";
 import { ClientIcon, type Client } from "~/components/client-icons";
 import { CodeBlock } from "~/components/code-block";
 import { A, C, DocPage, List, P, docMeta } from "~/components/docs";
@@ -22,9 +23,13 @@ export default function Mcp() {
     <DocPage path="/docs/mcp">
       <Section id="connect" title="Connect">
         <P>
-          The server lives at <C>{URL}</C>. It needs no key or sign in, and it only reads, so it never changes your files on its own. Add it to
-          your editor or agent once:
+          The server lives at <C>{URL}</C>. It needs no key or sign in, and it only reads, so it never changes your files on its own. The
+          quickest way to add it is to ask your agent:
         </P>
+        <div>
+          <AskAgent url={URL} />
+        </div>
+        <P>Or add it to your editor or agent yourself, once:</P>
         <div className="grid grid-cols-1 gap-4">
           {clients.map((c) => (
             <div key={c.title} className="grid grid-cols-1 gap-2">

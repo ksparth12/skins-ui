@@ -18,6 +18,7 @@ import {
   MagnifyingGlass,
   Moon,
   Plus,
+  Sparkle,
   Sun,
   TerminalWindow,
   X,
@@ -50,6 +51,7 @@ export const GithubIcon = icon(GithubLogo);
 export const ChevronIcon = icon(CaretRight);
 export const MenuIcon = icon(List);
 export const SearchIcon = icon(MagnifyingGlass);
+export const SparkleIcon = icon(Sparkle);
 
 /** The icon for a file, from its name. */
 export function FileTypeIcon({ name, ...props }: IconProps & { name: string }) {
