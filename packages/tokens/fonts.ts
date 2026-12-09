@@ -15,3 +15,7 @@ export function fontPackage(family: string): string {
 
 /** The at-rule that loads a font's stylesheet, without its closing semicolon, as registry items write CSS. */
 export const fontImport = (family: string) => `@import "${fontPackage(family)}"`;
+
+/** The fonts with a package that a skin's source names, written with spaces or, as Tailwind classes write them, underscores. */
+export const fontsNamed = (source: string) =>
+  Object.keys(FONT_PACKAGES).filter((family) => source.includes(family) || source.includes(family.replaceAll(" ", "_")));
