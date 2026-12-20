@@ -114,6 +114,7 @@ describe("get_skin", () => {
       const { data } = await call("get_skin", { name });
       expect(data.name).toBe("button-glass");
       expect(data.install).toBe("npx shadcn@latest add @skins/button-glass");
+      expect(data.installFile).toBe("https://skinsui.dev/r/button-glass.json");
       expect(data.import).toBe('import { Button } from "@/components/skins/button-glass";');
       expect(data.source).toBeUndefined();
     },

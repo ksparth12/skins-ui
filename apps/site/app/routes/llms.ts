@@ -10,7 +10,7 @@ export function loader() {
     "",
     `> ${SITE_DESCRIPTION}`,
     "",
-    "React 19 components for Tailwind CSS v4. Each skin is one file, installed with the shadcn CLI from its registry item and imported from `@/components/skins/<skin>`. " +
+    "React 19 components for Tailwind CSS v4. Each skin is one file, installed with the shadcn CLI as `@skins/<skin>` and imported from `@/components/skins/<skin>`. " +
       `Coding agents can use the MCP server at ${SITE_URL}/mcp to find, install, swap and recolour skins.`,
     "",
     "## Docs",

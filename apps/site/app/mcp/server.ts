@@ -20,7 +20,7 @@ const SKINS_DIR = "@/components/skins";
 
 export const INSTRUCTIONS = `Skins UI is a set of React components, each drawn in many skins (glass, brutal, clay, pixel and more). Every skin of a component takes the same props, so changing a look is a one-line import change.
 
-Requirements: React 19 and Tailwind CSS v4. Skins install with the shadcn CLI into components/skins; a project without components.json runs \`npx shadcn@latest init\` first. The first skin also writes the design tokens into the main CSS file.
+Requirements: React 19 and Tailwind CSS v4. Skins install with the shadcn CLI into components/skins, named as \`@skins/<skin>\`, such as \`npx shadcn@latest add @skins/button-glass\`. A project without components.json runs \`npx shadcn@latest init\` first. The first skin also writes the design tokens into the main CSS file.
 
 How to use these tools:
 - search_skins finds skins by style, component or words; list_components shows everything at once.
