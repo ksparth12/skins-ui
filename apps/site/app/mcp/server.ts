@@ -5,7 +5,7 @@
  */
 import { createHue, presets } from "@skins/hue";
 import { fontPackage } from "@skins/tokens/fonts";
-import { McpServer, type CallToolResult } from "@modelcontextprotocol/server";
+import { McpServer, ResourceNotFoundError, ResourceTemplate, type CallToolResult } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { demos, pairedButton } from "~/demos/index";
 import { colourCss } from "~/lib/colour-css";
@@ -27,6 +27,7 @@ How to use these tools:
 - get_component gives the shared props, valid for every skin of that component.
 - get_skin gives the install command, import, usage and notes for one skin; ask for its source only when you need to read or edit it.
 - swap_skin changes a skin the project already uses for another look of the same component.
+- get_style gathers one look across every component, such as every brutal skin, with one command to install them all.
 - create_theme turns any colour into the CSS that recolours every skin, with its contrast checks.
 
 Dark mode: skins switch when a parent has the \`dark\` class. Skins drawn for one mode only say so in their notes.`;
@@ -316,6 +317,79 @@ export function createSkinsServer(entries: Entry[], readSource: (skin: Skin) => 
         notes,
       });
     },
+  );
+
+  server.registerTool(
+    "get_style",
+    {
+      title: "Get style",
+      description: "One look across every component, such as every brutal skin, with the components that lack it and one command to install them all.",
+      inputSchema: z.object({ style: z.string().max(60).describe("The look, such as 'brutal', 'glass' or 'pixel'") }),
+      outputSchema: z.object({
+        style: z.string(),
+        title: z.string(),
+        skins: z.array(SkinSummary),
+        missing: z.array(z.string()).describe("Components with no skin in this style"),
+        install: z.string().describe("Installs every skin of the style at once"),
+        packages: z.array(z.string()).describe("Every npm package the skins install, apart from React"),
+        notes: z.array(z.string()),
+      }),
+      annotations: READ_ONLY,
+    },
+    ({ style }) => {
+      const found = entries.map((entry) => ({ entry, skin: findStyle(entry, style) }));
+      const skins = found.flatMap(({ skin }) => (skin ? [skin] : []));
+      if (skins.length === 0) return failure(`No skin comes in "${style}". The styles are ${[...new Set(entries.flatMap((e) => e.skins.map((s) => s.slug)))].sort().join(", ")}.`);
+      const notes = skins.flatMap((s) => (s.modes.length === 1 ? [`${s.name} is drawn for ${s.modes[0]} mode only.`] : []));
+      return result({
+        style: skins[0]!.slug,
+        title: skins[0]!.title,
+        skins: skins.map(summary),
+        missing: found.filter((f) => !f.skin).map((f) => f.entry.spec.name),
+        install: installCommand(skins.map((s) => s.name)),
+        packages: [...new Set(skins.flatMap(packagesOf))],
+        notes,
+      });
+    },
+  );
+
+  const skinNames = entries.flatMap((e) => e.skins.map((s) => s.name));
+  server.registerResource(
+    "skin-source",
+    new ResourceTemplate("skins://skin/{name}", {
+      list: () => ({
+        resources: entries.flatMap((e) =>
+          e.skins.map((s) => ({ uri: `skins://skin/${s.name}`, name: s.name, title: `${s.title} ${e.spec.title.toLowerCase()}`, description: s.description, mimeType: "text/x-typescript" })),
+        ),
+      }),
+      complete: { name: (value) => skinNames.filter((n) => n.startsWith(value)) },
+    }),
+    { title: "Skin source", description: "The source of one skin, the file the CLI installs", mimeType: "text/x-typescript" },
+    async (uri, { name }) => {
+      const skin = entries.flatMap((e) => e.skins).find((s) => s.name === name);
+      if (!skin) throw new ResourceNotFoundError(uri.href, `No skin is called "${String(name)}".`);
+      return { contents: [{ uri: uri.href, mimeType: "text/x-typescript", text: await readSource(skin) }] };
+    },
+  );
+
+  server.registerPrompt(
+    "restyle",
+    {
+      title: "Restyle in one look",
+      description: "Move every Skins UI component in this project to one style, such as brutal or glass.",
+      argsSchema: z.object({ style: z.string().max(60).describe("The look, such as 'brutal', 'glass' or 'pixel'") }),
+    },
+    ({ style }) => ({
+      messages: [
+        {
+          role: "user",
+          content: {
+            type: "text",
+            text: `Restyle this project's Skins UI components in the "${style}" style. Find every import from components/skins, call get_style with "${style}", and for each skin in use call swap_skin to get its new import. Install the new skins with one command, change only the imports, and tell me which components have no "${style}" skin.`,
+          },
+        },
+      ],
+    }),
   );
 
   server.registerTool(

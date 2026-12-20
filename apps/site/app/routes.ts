@@ -13,5 +13,5 @@ export default [
   route("components/:component/:skin", "routes/skin.tsx"),
   route("sitemap.xml", "routes/sitemap.ts"),
   // Tools for working on the site, served by the dev server only.
-  ...((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.NODE_ENV === "production" ? [] : [route("dev/og", "routes/dev/og.tsx")]),
+  ...((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.NODE_ENV === "production" ? [] : [route("dev/og", "routes/dev/og.tsx"), route("dev/mcp", "routes/dev/mcp.tsx")]),
 ] satisfies RouteConfig;

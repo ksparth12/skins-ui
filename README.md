@@ -80,7 +80,7 @@ Prefer to copy files by hand? [Installation](https://skinsui.dev/docs/installati
 
 ## Use it from your coding agent
 
-Skins UI has an MCP server at `https://skinsui.dev/mcp`. Your agent can find skins, read a component's props, install a skin, swap it for another look and turn any colour into a theme. It needs no key and only reads.
+Skins UI has an MCP server at `https://skinsui.dev/mcp`. Your agent can find skins, read a component's props, install a skin, swap it for another look, gather one look across every component and turn any colour into a theme. It needs no key and only reads.
 
 ```bash
 claude mcp add --transport http skins-ui https://skinsui.dev/mcp
