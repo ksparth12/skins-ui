@@ -1,0 +1,49 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "Turns one option on or off, often in a list. Unlike a switch, it waits for you to save.",
+  "export": "Checkbox",
+  "children": {
+    "control": "none",
+    "label": "",
+    "default": ""
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "demo": "Send me product news",
+      "description": "The visible name of the option. Without one, pass aria-label."
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean",
+      "default": false,
+      "demo": true,
+      "description": "Checked when it first renders."
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a dash for a group that is only partly checked. You clear it in onCheckedChange."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Dims it and blocks interaction."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "options": ["sm", "md"],
+      "default": "md",
+      "description": "Small or medium. The label grows with it."
+    }
+  ],
+  "states": ["unchecked", "checked", "indeterminate", "focus", "disabled"],
+  "preview": {
+    "height": 280
+  }
+}
