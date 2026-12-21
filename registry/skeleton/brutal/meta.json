@@ -1,0 +1,16 @@
+{
+  "name": "skeleton-brutal",
+  "component": "skeleton",
+  "title": "Brutal",
+  "description": "Wireframe boxes in a thick ink outline, filled with hatching that breathes.",
+  "tags": [
+    "brutalist",
+    "bold"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "author": "samanx10"
+}

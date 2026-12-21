@@ -1,0 +1,17 @@
+{
+  "name": "skeleton-flat",
+  "component": "skeleton",
+  "title": "Flat",
+  "description": "Soft neutral shapes in a faint tint that breathe slowly while content loads.",
+  "tags": [
+    "minimal",
+    "solid"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "author": "samanx10",
+  "featured": true
+}
