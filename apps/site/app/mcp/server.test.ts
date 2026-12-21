@@ -113,7 +113,7 @@ describe("get_skin", () => {
     async (name) => {
       const { data } = await call("get_skin", { name });
       expect(data.name).toBe("button-glass");
-      expect(data.install).toBe("npx shadcn@latest add https://skinsui.dev/r/button-glass.json");
+      expect(data.install).toBe("npx shadcn@latest add @skins/button-glass");
       expect(data.import).toBe('import { Button } from "@/components/skins/button-glass";');
       expect(data.source).toBeUndefined();
     },
@@ -161,7 +161,7 @@ describe("swap_skin", () => {
     const { data } = await call("swap_skin", { from: "@/components/skins/button-glass", to: "brutal" });
     expect(data.importBefore).toBe('import { Button } from "@/components/skins/button-glass";');
     expect(data.importAfter).toBe('import { Button } from "@/components/skins/button-brutal";');
-    expect(data.install).toContain("/r/button-brutal.json");
+    expect(data.install).toBe("npx shadcn@latest add @skins/button-brutal");
   });
 
   test("lists what the new skin adds or loses", async () => {

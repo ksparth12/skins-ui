@@ -16,8 +16,6 @@ const clients: Array<{ title: string; icon: Client; file: string; code: string }
   { title: "Codex", icon: "codex", file: "~/.codex/config.toml", code: `[mcp_servers.skins-ui]\nurl = "${URL}"\n` },
 ];
 
-const registries = JSON.stringify({ registries: { "@skins": `${SITE_URL}/r/{name}.json` } }, null, 2) + "\n";
-
 export default function Mcp() {
   return (
     <DocPage path="/docs/mcp">
@@ -60,10 +58,9 @@ export default function Mcp() {
 
       <Section id="shadcn" title="With the shadcn CLI">
         <P>
-          To name skins as <C>@skins/button-glass</C> in the shadcn CLI and its MCP server, add the registry to <C>components.json</C>. Then{" "}
-          <C>npx shadcn@latest add @skins/button-glass</C> works like the full address in <A to="/docs/installation">Installation</A>.
+          Skins UI is listed in the shadcn registry directory, so the shadcn CLI and its MCP server know every skin by name, with nothing to
+          set up. <C>npx shadcn@latest add @skins/button-glass</C> installs one, as shown in <A to="/docs/installation">Installation</A>.
         </P>
-        <CodeBlock title="components.json" code={registries} />
       </Section>
     </DocPage>
   );

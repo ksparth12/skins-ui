@@ -40,7 +40,11 @@ export default function Installation() {
             <CommandBlock commands={runCommand("shadcn@latest init")} />
           </Step>
           <Step n={2} title="Add a skin">
-            <CommandBlock commands={runCommand(`shadcn@latest add ${REGISTRY}/button-flat.json`)} />
+            <CommandBlock commands={runCommand("shadcn@latest add @skins/button-flat")} />
+            <P>
+              Skins UI is listed in the shadcn registry directory, so the CLI finds a skin by its name. The full address,{" "}
+              <C>{REGISTRY}/button-flat.json</C>, works as well.
+            </P>
             <P>
               The skin is saved to <C>components/skins</C> and its packages are installed. The first skin you add also writes the tokens
               into your main CSS file, once.
