@@ -1,0 +1,19 @@
+{
+  "name": "checkbox-flat",
+  "component": "checkbox",
+  "title": "Flat",
+  "description": "A white box with a firm grey edge that fills with your colour when checked.",
+  "tags": [
+    "minimal",
+    "solid"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "featured": true
+}

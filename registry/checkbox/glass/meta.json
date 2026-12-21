@@ -1,0 +1,21 @@
+{
+  "name": "checkbox-glass",
+  "component": "checkbox",
+  "title": "Glass",
+  "description": "A small frosted pane with a bright rim that tints with your colour.",
+  "tags": [
+    "glass",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}
