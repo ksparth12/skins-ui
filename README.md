@@ -99,6 +99,7 @@ claude mcp add --transport http skins-ui https://skinsui.dev/mcp
 | Card | Brutal, Clay, Depth, Double border, Edge, Flat, Glass, Neumorph, Pixel |
 | Counter | Chrome, Flip, Odometer, Pixel, Roll |
 | Image frame | Brutal, Gallery mat, Glass, Neumorph, Polaroid |
+| Input | Brutal, Flat, Glass |
 | Loader | Clay, Liquid, Orbit, Pixel, Ring |
 | Modal | Brutal, Flat, Glass, Pixel |
 | Navbar | Brutal, Edge, Flat, Glass |
