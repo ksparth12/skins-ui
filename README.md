@@ -90,7 +90,7 @@ claude mcp add --transport http skins-ui https://skinsui.dev/mcp
 
 ## Components
 
-13 components, 78 skins, and growing.
+15 components, 88 skins, and growing.
 
 | Component | Skins |
 |---|---|
