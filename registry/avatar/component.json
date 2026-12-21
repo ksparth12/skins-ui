@@ -1,0 +1,52 @@
+{
+  "name": "avatar",
+  "title": "Avatar",
+  "description": "A small picture of a person or a team, with their initials when there is none.",
+  "aliases": ["profile picture"],
+  "export": "Avatar",
+  "children": {
+    "control": "none",
+    "label": "",
+    "default": ""
+  },
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "demo": "https://assets.wensity.com/photos/architecture-interiors/forest-glass-house.webp",
+      "description": "The picture. Clear it to see the initials."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "hidden": true,
+      "demo": "Redwoods team",
+      "description": "Who or what it shows, read out in place of the picture and the initials. Pass an empty string only when a name next to it already says."
+    },
+    {
+      "name": "fallback",
+      "type": "string",
+      "demo": "RT",
+      "description": "One or two initials, shown while the picture loads or when it fails. Without them, a plain person icon shows."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "options": ["sm", "md", "lg", "xl"],
+      "default": "md",
+      "demo": "xl",
+      "description": "32, 40, 48 or 64 pixels across. The first three match the heights of buttons and fields."
+    },
+    {
+      "name": "shape",
+      "type": "enum",
+      "options": ["circle", "square"],
+      "default": "circle",
+      "description": "Circle for people, square with soft corners for teams and projects."
+    }
+  ],
+  "states": ["image", "fallback"],
+  "preview": {
+    "height": 240
+  }
+}

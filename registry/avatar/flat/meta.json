@@ -1,0 +1,19 @@
+{
+  "name": "avatar-flat",
+  "component": "avatar",
+  "title": "Flat",
+  "description": "Initials on a soft tint of your colour, and photos edged by a hairline.",
+  "tags": [
+    "minimal",
+    "solid"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "featured": true
+}
