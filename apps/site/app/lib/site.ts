@@ -3,8 +3,12 @@ export const GITHUB_REPO = "ksparth12/skins-ui";
 export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
 const API_URL = `https://api.github.com/repos/${GITHUB_REPO}`;
 
-/** The repository's star count, or null when GitHub can't say (repo not public yet, offline, rate limited). */
-export async function fetchStars(signal?: AbortSignal): Promise<number | null> {
+/** How long the server trusts an answer: a count for ten minutes, a refusal for one. */
+const KEEP_COUNT = 10 * 60 * 1000;
+const KEEP_REFUSAL = 60 * 1000;
+let kept: { n: number | null; at: number } | null = null;
+
+async function askGitHub(signal?: AbortSignal): Promise<number | null> {
   try {
     // GitHub refuses server requests without a User-Agent; browsers send their own.
     const headers: Record<string, string> = { Accept: "application/vnd.github+json" };
@@ -16,6 +20,20 @@ export async function fetchStars(signal?: AbortSignal): Promise<number | null> {
   } catch {
     return null;
   }
+}
+
+/**
+ * The repository's star count, or null when GitHub can't say (offline, rate limited).
+ * The server keeps the answer, so building every page asks GitHub once, not once per page.
+ * A browser asks each time: the star button does its own remembering there.
+ */
+export async function fetchStars(signal?: AbortSignal): Promise<number | null> {
+  if (typeof window !== "undefined") return askGitHub(signal);
+  const now = Date.now();
+  if (kept && now - kept.at < (kept.n === null ? KEEP_REFUSAL : KEEP_COUNT)) return kept.n;
+  const n = await askGitHub(signal);
+  kept = { n, at: Date.now() };
+  return n;
 }
 
 /** Where the site is served. */
