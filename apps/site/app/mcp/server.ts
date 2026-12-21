@@ -293,7 +293,7 @@ export function createSkinsServer(entries: Entry[], readSource: (skin: Skin) => 
       // A near miss is read, never quietly: the note says which skin the answer is for.
       const guessed = !byStyle && "skin" in named ? named.note : undefined;
       if (!next) {
-        // "modal-clay" while swapping a modal: findSkin already explains what the modal has instead.
+        // "modal-neumorph" while swapping a modal: findSkin already explains what the modal has instead.
         if ("error" in named && named.entry === entry) return failure(named.error);
         if ("skin" in named && !named.note) return failure(`${named.skin.name} is a ${named.entry.spec.title.toLowerCase()}, not a ${entry.spec.title.toLowerCase()}. Props are shared within one component only.`);
         const elsewhere = componentsWithStyle(entries, to);

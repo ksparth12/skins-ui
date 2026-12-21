@@ -1,0 +1,21 @@
+{
+  "name": "modal-clay",
+  "component": "modal",
+  "title": "Clay",
+  "description": "A puffy sheet in a tint of your colour, with soft buttons that squeeze in.",
+  "tags": [
+    "clay",
+    "playful"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "fixed inset-0 z-50 bg-black/40 transition-opacity duration-(--sk-motion-slow) ease-sk-out data-ending-style:duration-(--sk-motion-slow-exit) data-starting-style:opacity-0 data-ending-style:opacity-0"
+  }
+}
