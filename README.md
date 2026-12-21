@@ -103,6 +103,7 @@ claude mcp add --transport http skins-ui https://skinsui.dev/mcp
 | Modal | Brutal, Flat, Glass, Pixel |
 | Navbar | Brutal, Edge, Flat, Glass |
 | Progress | Chrome, Depth, Flat, Liquid, Neumorph, Pixel |
+| Radio group | Brutal, Flat, Glass |
 | Segmented control | Brutal, Chrome, Flat, Glass, Neumorph, Pixel |
 | Switch | Brutal, Chrome, Clay, Flat, Glass, Neumorph, Pixel |
 | Text | Chrome, Depth, Letterpress, Pixel, Sheen |

@@ -1,0 +1,21 @@
+{
+  "name": "radio-glass",
+  "component": "radio",
+  "title": "Glass",
+  "description": "Frosted circles with a bright rim, and a glossy bead for the picked one.",
+  "tags": [
+    "glass",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}

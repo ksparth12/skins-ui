@@ -1,0 +1,19 @@
+{
+  "name": "radio-flat",
+  "component": "radio",
+  "title": "Flat",
+  "description": "White circles with a grey edge; the picked one fills with your colour.",
+  "tags": [
+    "minimal",
+    "solid"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "featured": true
+}
