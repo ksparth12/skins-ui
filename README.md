@@ -61,10 +61,10 @@ You need a React 19 project with Tailwind CSS v4. Next.js, Vite, React Router an
 Add a skin with the shadcn CLI:
 
 ```bash
-npx shadcn@latest add https://skinsui.dev/r/button-glass.json
+npx shadcn@latest add @skins/button-glass
 ```
 
-The skin is saved to `components/skins` and its packages are installed. The first skin you add also writes the design tokens into your main CSS file.
+Skins UI is listed in the shadcn registry directory, so the CLI finds a skin by its name. The skin is saved to `components/skins` and its packages are installed. The first skin you add also writes the design tokens into your main CSS file.
 
 ```tsx
 import { Button } from "@/components/skins/button-glass";

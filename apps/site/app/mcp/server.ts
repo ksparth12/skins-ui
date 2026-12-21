@@ -72,7 +72,7 @@ const summary = (skin: Skin): SkinSummary => ({
   page: `${SITE_URL}${skinPath(skin.component, skin.slug)}`,
 });
 
-const installCommand = (names: string[]) => `npx shadcn@latest add ${names.map((n) => `${REGISTRY_URL}/${n}.json`).join(" ")}`;
+const installCommand = (names: string[]) => `npx shadcn@latest add ${names.map((n) => `@skins/${n}`).join(" ")}`;
 
 /** The import line for a skin: its main export, and its other parts when the component has them. */
 function importLine(entry: Entry, skin: Skin) {

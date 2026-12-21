@@ -23,7 +23,6 @@ const leave = "data-ending-style:hidden";
 type Values = Record<string, unknown>;
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sk-ring";
-const REGISTRY_URL = "https://skinsui.dev/r";
 const MIN_WIDTH = 320;
 /** The stage's edge, drawn over its content so skins that fill the stage never hide it. */
 const frameEdge = "pointer-events-none absolute inset-0 z-10 rounded-[inherit] ring-1 ring-black/10 ring-inset dark:ring-white/[0.07]";
@@ -366,7 +365,7 @@ function Install({ skin }: { skin: Skin }) {
         </Tabs.Tab>
       </Tabs.List>
       <Tabs.Panel value="cli" className={`outline-none ${leave}`}>
-        <CommandBlock commands={runCommand(`shadcn@latest add ${REGISTRY_URL}/${skin.name}.json`)} />
+        <CommandBlock commands={runCommand(`shadcn@latest add @skins/${skin.name}`)} />
       </Tabs.Panel>
       <Tabs.Panel value="manual" className={`outline-none ${leave}`}>
         <ol className="grid grid-cols-1">
