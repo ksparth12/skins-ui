@@ -74,7 +74,7 @@ describe("search_skins", () => {
     const page = await call("search_skins", { limit: 5 });
     expect(page.data.skins).toHaveLength(5);
     expect(page.data.nextOffset).toBe(5);
-    const last = await call("search_skins", { limit: 50, offset: 50 });
+    const last = await call("search_skins", { limit: 50, offset: page.data.total - 1 });
     expect(last.data).not.toHaveProperty("nextOffset");
   });
 

@@ -1,0 +1,10 @@
+{
+  "name": "tabs-brutal",
+  "component": "tabs",
+  "title": "Brutal",
+  "description": "Ink-framed tabs over an ink-framed panel, with a solid block for the open tab.",
+  "tags": ["brutalist", "bold"],
+  "modes": ["light", "dark"],
+  "dependencies": ["@base-ui/react", "motion"],
+  "author": "samanx10"
+}

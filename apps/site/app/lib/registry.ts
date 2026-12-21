@@ -28,7 +28,11 @@ export interface ComponentSpec {
   children?: { control: "text" | "trigger" | "none"; label: string; default: string };
   props: PropSpec[];
   states: string[];
-  preview?: { layout?: "center" | "fill"; height?: number };
+  /**
+   * How the stage holds the component. `top` pins it under the stage's top edge, for components whose height
+   * changes as you use them (a tab panel, a row opening), so the stage stays still while they grow.
+   */
+  preview?: { layout?: "center" | "top" | "fill"; height?: number };
   /** For components built from parts: every part a skin exports, in the order you use them. */
   parts?: Array<{ name: string; element: string; description: string }>;
 }

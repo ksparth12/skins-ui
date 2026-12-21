@@ -1,0 +1,47 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Splits related content into panels on one page, and shows one panel at a time.",
+  "export": "Tabs",
+  "children": {
+    "control": "none",
+    "label": "",
+    "default": ""
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": "data",
+      "demo": [
+        { "label": "Overview", "content": "Traffic is up 12% this week, led by visits from search." },
+        { "label": "Activity", "content": "Three people edited this page today. The last change was an hour ago." },
+        { "label": "Settings", "content": "Choose who can see this page and who gets told about changes." }
+      ],
+      "description": "The tabs, in order. Each has a label and the content of its panel, and a value when two labels match."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "demo": "Overview",
+      "description": "The tab open when it first renders. The first one if you leave it out."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "options": ["sm", "md"],
+      "default": "md",
+      "description": "Tabs 32 or 40 pixels tall."
+    },
+    {
+      "name": "onValueChange",
+      "type": "function",
+      "hidden": true,
+      "description": "Called with the value of the newly opened tab."
+    }
+  ],
+  "states": ["rest", "hover", "active", "focus"],
+  "preview": {
+    "height": 256,
+    "layout": "top"
+  }
+}
