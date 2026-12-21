@@ -1,0 +1,10 @@
+{
+  "name": "accordion-brutal",
+  "component": "accordion",
+  "title": "Brutal",
+  "description": "Rows in one thick ink frame. An open heading fills with your colour.",
+  "tags": ["brutalist", "bold"],
+  "modes": ["light", "dark"],
+  "dependencies": ["@base-ui/react"],
+  "author": "samanx10"
+}

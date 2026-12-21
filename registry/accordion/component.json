@@ -1,0 +1,47 @@
+{
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "A stack of headings that each open to show more. Good for questions and long settings.",
+  "aliases": ["collapsible", "disclosure"],
+  "export": "Accordion",
+  "children": {
+    "control": "none",
+    "label": "",
+    "default": ""
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": "data",
+      "demo": [
+        { "title": "What is a skin?", "content": "A complete look for a component. Every skin takes the same props, so you can swap one for another." },
+        { "title": "Can I change the colour?", "content": "Yes. Pick one colour and every skin builds its accents from it, with readable text in light and dark." },
+        { "title": "Does it work with a keyboard?", "content": "Tab moves between headings, and Enter or Space opens and closes them." }
+      ],
+      "description": "The items, in order. Each has a title, the content it shows when open, and a value when two titles match."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": false,
+      "description": "Lets more than one item stay open. Otherwise opening one closes the rest."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "demo": "What is a skin?",
+      "description": "The item open when it first renders, or a list of them with multiple. All closed if you leave it out."
+    },
+    {
+      "name": "onValueChange",
+      "type": "function",
+      "hidden": true,
+      "description": "Called with the values of the open items whenever one opens or closes."
+    }
+  ],
+  "states": ["closed", "open", "hover", "focus"],
+  "preview": {
+    "height": 384,
+    "layout": "top"
+  }
+}
