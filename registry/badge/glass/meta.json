@@ -1,0 +1,19 @@
+{
+  "name": "badge-glass",
+  "component": "badge",
+  "title": "Glass",
+  "description": "A frosted pill that blurs what is behind it, with a bright rim along the top.",
+  "tags": [
+    "glass",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}

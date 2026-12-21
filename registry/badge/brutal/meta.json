@@ -1,0 +1,16 @@
+{
+  "name": "badge-brutal",
+  "component": "badge",
+  "title": "Brutal",
+  "description": "A square tag in a thick ink outline with a hard shadow and a bold capital label.",
+  "tags": [
+    "brutalist",
+    "bold"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "author": "samanx10"
+}

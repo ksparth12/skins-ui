@@ -1,0 +1,17 @@
+{
+  "name": "badge-flat",
+  "component": "badge",
+  "title": "Flat",
+  "description": "A small rounded label in a quiet tint. Reads as status without shouting.",
+  "tags": [
+    "minimal",
+    "solid"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "author": "samanx10",
+  "featured": true
+}
