@@ -48,6 +48,7 @@ export default function Mcp() {
           <li>Give a component's props, which are the same for every one of its skins, with example code.</li>
           <li>Install a skin: the command, the import, and what to know first, such as a font it brings or a mode it is drawn for.</li>
           <li>Swap a skin for another look of the same component. Only the import changes.</li>
+          <li>Gather one look across every component, such as every brutal skin, with one command to install them all.</li>
           <li>Turn any colour into the CSS that recolours every skin, with its contrast checked in light and dark.</li>
         </List>
         <P>

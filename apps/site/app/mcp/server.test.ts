@@ -21,9 +21,9 @@ async function call(name: string, args: Record<string, unknown> = {}) {
 }
 
 describe("tools", () => {
-  test("six read-only tools, each with an output schema", async () => {
+  test("seven read-only tools, each with an output schema", async () => {
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(["create_theme", "get_component", "get_skin", "list_components", "search_skins", "swap_skin"]);
+    expect(tools.map((t) => t.name).sort()).toEqual(["create_theme", "get_component", "get_skin", "get_style", "list_components", "search_skins", "swap_skin"]);
     for (const t of tools) {
       expect(t.annotations?.readOnlyHint).toBe(true);
       expect(t.outputSchema).toBeDefined();
@@ -114,6 +114,7 @@ describe("get_skin", () => {
       const { data } = await call("get_skin", { name });
       expect(data.name).toBe("button-glass");
       expect(data.install).toBe("npx shadcn@latest add @skins/button-glass");
+      expect(data.installFile).toBe("https://skinsui.dev/r/button-glass.json");
       expect(data.import).toBe('import { Button } from "@/components/skins/button-glass";');
       expect(data.source).toBeUndefined();
     },
@@ -184,6 +185,44 @@ describe("swap_skin", () => {
     const { data } = await call("swap_skin", { from: "modal-flat", to: "modal-glas" });
     expect(data.to.name).toBe("modal-glass");
     expect(data.notes[0]).toMatch(/Read "modal-glas" as modal-glass/);
+  });
+});
+
+describe("get_style", () => {
+  test("gathers one look across components, with one install command", async () => {
+    const { data } = await call("get_style", { style: "brutal" });
+    const brutal = registry.flatMap((e) => e.skins).filter((s) => s.slug === "brutal");
+    expect(data.skins.map((s: Data) => s.name).sort()).toEqual(brutal.map((s) => s.name).sort());
+    expect(data.install).toBe(`npx shadcn@latest add ${data.skins.map((s: Data) => `@skins/${s.name}`).join(" ")}`);
+    expect(data.missing).toEqual(registry.filter((e) => !e.skins.some((s) => s.slug === "brutal")).map((e) => e.spec.name));
+  });
+
+  test("reads a style by its tag and lists the packages it brings", async () => {
+    expect((await call("get_style", { style: "brutalist" })).data.style).toBe("brutal");
+    expect((await call("get_style", { style: "pixel" })).data.packages).toContain("@fontsource/geist-pixel");
+  });
+
+  test("names the styles there are when one does not exist", async () => {
+    const res = await call("get_style", { style: "zebra" });
+    expect(res.error).toBe(true);
+    expect(res.text).toMatch(/No skin comes in "zebra"\. The styles are .*glass/);
+  });
+});
+
+describe("resources and prompts", () => {
+  test("lists every skin's source and reads one", async () => {
+    const { resources } = await client.listResources();
+    expect(resources).toHaveLength(registry.reduce((n, e) => n + e.skins.length, 0));
+    const { contents } = await client.readResource({ uri: "skins://skin/switch-glass" });
+    expect((contents[0] as { text: string }).text).toMatch(/^"use client";/);
+    await expect(client.readResource({ uri: "skins://skin/switch-zzz" })).rejects.toThrow(/No skin is called/);
+  });
+
+  test("restyle asks for one look across the project", async () => {
+    const { prompts } = await client.listPrompts();
+    expect(prompts.map((p) => p.name)).toEqual(["restyle"]);
+    const { messages } = await client.getPrompt({ name: "restyle", arguments: { style: "glass" } });
+    expect((messages[0]!.content as { text: string }).text).toMatch(/get_style with "glass"/);
   });
 });
 
