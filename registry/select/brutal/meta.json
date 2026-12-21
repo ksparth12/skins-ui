@@ -1,0 +1,10 @@
+{
+  "name": "select-brutal",
+  "component": "select",
+  "title": "Brutal",
+  "description": "An ink-framed field that presses flat as its hard-shadowed list drops open.",
+  "tags": ["brutalist", "bold"],
+  "modes": ["light", "dark"],
+  "dependencies": ["@base-ui/react"],
+  "author": "samanx10"
+}

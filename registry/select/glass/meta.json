@@ -1,0 +1,13 @@
+{
+  "name": "select-glass",
+  "component": "select",
+  "title": "Glass",
+  "description": "A frosted pill of a field that opens a frosted list over whatever is behind it.",
+  "tags": ["glass", "material"],
+  "modes": ["light", "dark"],
+  "dependencies": ["@base-ui/react"],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}

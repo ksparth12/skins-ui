@@ -1,0 +1,11 @@
+{
+  "name": "select-flat",
+  "component": "select",
+  "title": "Flat",
+  "description": "A sunken field that opens a plain list, with a soft highlight and a small check.",
+  "tags": ["minimal", "solid"],
+  "modes": ["light", "dark"],
+  "dependencies": ["@base-ui/react"],
+  "author": "samanx10",
+  "featured": true
+}

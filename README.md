@@ -104,6 +104,7 @@ claude mcp add --transport http skins-ui https://skinsui.dev/mcp
 | Navbar | Brutal, Edge, Flat, Glass |
 | Progress | Chrome, Depth, Flat, Liquid, Neumorph, Pixel |
 | Segmented control | Brutal, Chrome, Flat, Glass, Neumorph, Pixel |
+| Select | Brutal, Flat, Glass |
 | Switch | Brutal, Chrome, Clay, Flat, Glass, Neumorph, Pixel |
 | Text | Chrome, Depth, Letterpress, Pixel, Sheen |
 | Toast | Brutal, Clay, Flat, Glass, Pixel |
