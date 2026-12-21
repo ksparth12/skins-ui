@@ -148,7 +148,7 @@ describe("get_skin", () => {
   });
 
   test("never reads a real style on the wrong component as another look", async () => {
-    for (const name of ["modal-clay", "loader-flat", "counter-flat", "frame-flat"]) {
+    for (const name of ["progress-clay", "loader-flat", "counter-flat", "frame-flat"]) {
       const res = await call("get_skin", { name });
       expect(res.error, name).toBe(true);
       expect(res.text, name).toMatch(/has no "(clay|flat)" skin/);

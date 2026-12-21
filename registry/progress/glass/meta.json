@@ -1,0 +1,21 @@
+{
+  "name": "progress-glass",
+  "component": "progress",
+  "title": "Glass",
+  "description": "A frosted tube that blurs what is behind it, filling with tinted glass.",
+  "tags": [
+    "glass",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}
