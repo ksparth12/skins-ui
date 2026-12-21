@@ -1,0 +1,18 @@
+{
+  "name": "switch-edge",
+  "component": "switch",
+  "title": "Edge",
+  "description": "A track set in a thin neutral plate that fills with your colour when on.",
+  "tags": [
+    "inset",
+    "minimal"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10"
+}

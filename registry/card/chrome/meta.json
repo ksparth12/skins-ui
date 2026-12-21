@@ -1,0 +1,16 @@
+{
+  "name": "card-chrome",
+  "component": "card",
+  "title": "Chrome",
+  "description": "A plate of polished metal: silver in light mode, gunmetal in dark.",
+  "tags": [
+    "metal",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "author": "samanx10"
+}
