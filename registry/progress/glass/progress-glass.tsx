@@ -34,7 +34,7 @@ const TRACK =
   "relative h-3.5 overflow-hidden rounded-full p-[3px] backdrop-blur-md backdrop-saturate-150 " +
   "bg-sk-hue-900/10 inset-ring inset-ring-sk-hue-950/15 inset-shadow-[0_1px_2px_0] inset-shadow-sk-hue-950/20 " +
   "shadow-[0_1px_0_0] shadow-white/70 " +
-  "dark:bg-black/30 dark:inset-ring-white/12 dark:inset-shadow-black/40 dark:shadow-white/8";
+  "dark:bg-black/45 dark:inset-ring-white/12 dark:inset-shadow-black/40 dark:shadow-white/8";
 
 // The bar's width follows the value; it is the one place a width is allowed to move. It never gets
 // shorter than a short round bar, so a low value never shrinks to a sliver.
@@ -45,8 +45,8 @@ const FILL =
   // The sheen: light on the upper half of the bar, fading out before the middle.
   "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-1/2 " +
   "before:bg-linear-to-b before:from-white/45 before:to-transparent " +
-  // In dark mode the backdrop is often deep in your colour, so the glass takes a lighter shade of it.
-  "dark:bg-sk-hue-300/90 dark:inset-ring-white/30 dark:shadow-sk-hue-300/40";
+  // In dark mode the backdrop is often deep in your colour, so the tube is smoked and the glass is one step brighter.
+  "dark:bg-sk-hue-500 dark:inset-ring-white/30 dark:shadow-sk-hue-500/40";
 
 const join = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(" ");
 

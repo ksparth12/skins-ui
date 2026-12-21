@@ -59,7 +59,7 @@ const THUMB =
 // The frosted pane around the panels, drawn like the glass card. It clips them while its height glides,
 // and shows the focus ring when the open panel has keyboard focus.
 const FRAME =
-  "relative isolate mt-3 overflow-hidden rounded-[22px] bg-white/45 backdrop-blur-xl backdrop-saturate-150 " +
+  "relative isolate mt-3 overflow-hidden rounded-2xl bg-white/45 backdrop-blur-xl backdrop-saturate-150 " +
   "inset-ring inset-ring-white/70 inset-shadow-[0_1px_0_0] inset-shadow-white " +
   "shadow-[0_1px_2px_0,0_12px_32px_-16px] shadow-black/25 before:pointer-events-none before:absolute " +
   "before:inset-x-px before:top-px before:-z-10 before:h-1/2 before:rounded-t-[inherit] before:bg-linear-to-b " +
