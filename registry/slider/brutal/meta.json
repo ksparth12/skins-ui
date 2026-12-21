@@ -1,0 +1,18 @@
+{
+  "name": "slider-brutal",
+  "component": "slider",
+  "title": "Brutal",
+  "description": "A chunky ink-outlined track with a hard shadow and a solid ink block thumb.",
+  "tags": [
+    "brutalist",
+    "bold"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10"
+}

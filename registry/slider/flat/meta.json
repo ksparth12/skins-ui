@@ -1,0 +1,19 @@
+{
+  "name": "slider-flat",
+  "component": "slider",
+  "title": "Flat",
+  "description": "A thin grey track that fills with your colour up to a soft white thumb.",
+  "tags": [
+    "minimal",
+    "solid"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "featured": true
+}

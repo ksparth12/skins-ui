@@ -1,0 +1,83 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "description": "Picks a number from a range by dragging a thumb along a track, or with the arrow keys.",
+  "aliases": ["range", "range slider"],
+  "export": "Slider",
+  "children": {
+    "control": "none",
+    "label": "",
+    "default": ""
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "demo": "Volume",
+      "description": "Says what the number is for. Without one, pass aria-label."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "default": 50,
+      "demo": 40,
+      "min": 0,
+      "max": 100,
+      "description": "The value when it first renders."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "description": "The lowest value."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "description": "The highest value."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": 1,
+      "min": 1,
+      "max": 25,
+      "description": "How far one arrow key press moves it."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": false,
+      "demo": true,
+      "description": "Shows the current value beside the label."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Dims it and blocks interaction."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "options": ["sm", "md"],
+      "default": "md",
+      "description": "Small or medium. The thumb and label grow with it."
+    },
+    {
+      "name": "onValueChange",
+      "type": "function",
+      "hidden": true,
+      "description": "Called with the new value while it moves."
+    }
+  ],
+  "states": ["rest", "dragging", "focus", "disabled"],
+  "preview": {
+    "height": 280
+  }
+}
