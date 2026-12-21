@@ -174,6 +174,7 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
   const folds = skin.preview?.backdrop === "folds";
   const hasIcons = spec.props.some((p) => p.name === "icon") && spec.props.some((p) => p.name === "iconRight");
   const fill = spec.preview?.layout === "fill";
+  const top = spec.preview?.layout === "top";
   const control = spec.children?.control ?? "none";
   // The stage follows the site theme. A skin drawn for one mode only always shows in that mode.
   const modeClass = skin.modes.length === 1 ? skin.modes[0] : "";
@@ -263,7 +264,7 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
               <ResizableFrame width={width} onWidth={(w) => { setWidth(w); setPreset(w === null ? "full" : w === 768 ? "tablet" : w === 390 ? "phone" : preset); }}>
                 <div
                   ref={stage}
-                  className={`relative grid overflow-hidden rounded-[18px] ${modeClass} ${fill ? "" : "place-items-center px-6 py-14 sm:px-12"} ${folds ? "" : "bg-site-stage"}`}
+                  className={`relative grid overflow-hidden rounded-[18px] ${modeClass} ${fill ? "" : `${top ? "items-start justify-items-center" : "place-items-center"} px-6 py-14 sm:px-12`} ${folds ? "" : "bg-site-stage"}`}
                   style={{ minHeight: stageHeight }}
                 >
                   <span aria-hidden="true" className={frameEdge} />

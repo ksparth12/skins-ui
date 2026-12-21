@@ -1,0 +1,11 @@
+{
+  "name": "tabs-flat",
+  "component": "tabs",
+  "title": "Flat",
+  "description": "Muted labels on a hairline, with a thin bar in your colour under the open tab.",
+  "tags": ["minimal", "solid"],
+  "modes": ["light", "dark"],
+  "dependencies": ["@base-ui/react", "motion"],
+  "author": "samanx10",
+  "featured": true
+}

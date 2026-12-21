@@ -1,0 +1,13 @@
+{
+  "name": "tabs-glass",
+  "component": "tabs",
+  "title": "Glass",
+  "description": "A frosted track with a glossy bead for the open tab, over a frosted panel.",
+  "tags": ["glass", "material"],
+  "modes": ["light", "dark"],
+  "dependencies": ["@base-ui/react", "motion"],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}
