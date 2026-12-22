@@ -1,0 +1,21 @@
+{
+  "name": "avatar-pixel",
+  "component": "avatar",
+  "title": "Pixel",
+  "description": "A stepped circle or notched square in ink, with pixel initials on your colour.",
+  "tags": [
+    "pixel",
+    "retro"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "fonts": [
+    "Geist Pixel"
+  ]
+}
