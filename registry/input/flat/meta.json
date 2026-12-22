@@ -1,0 +1,19 @@
+{
+  "name": "input-flat",
+  "component": "input",
+  "title": "Flat",
+  "description": "A quiet sunken well that lifts to the surface with a soft ring when you type.",
+  "tags": [
+    "minimal",
+    "solid"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "featured": true
+}

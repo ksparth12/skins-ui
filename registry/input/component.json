@@ -1,0 +1,63 @@
+{
+  "name": "input",
+  "title": "Input",
+  "description": "Takes a short line of text, such as a name or an email, with a label above it.",
+  "aliases": ["text field", "text input"],
+  "export": "Input",
+  "children": {
+    "control": "none",
+    "label": "",
+    "default": ""
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "demo": "Email",
+      "description": "The visible name of the field. Without one, pass aria-label."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "demo": "We only use it to send your receipts.",
+      "description": "A hint under the field. Leave it empty for none."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "demo": "you@example.com",
+      "description": "Faint text shown while the field is empty. Never a stand in for the label."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Marks the field invalid and shows this message under it. Leave it empty when the value is fine."
+    },
+    {
+      "name": "type",
+      "type": "enum",
+      "options": ["text", "email", "password", "search", "url", "tel"],
+      "default": "text",
+      "demo": "email",
+      "description": "The kind of text it takes, which sets the keyboard on phones."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "options": ["sm", "md", "lg"],
+      "default": "md",
+      "description": "32, 40 or 48 pixels tall."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Dims it and blocks typing."
+    }
+  ],
+  "states": ["rest", "hover", "focus", "invalid", "disabled"],
+  "preview": {
+    "height": 264,
+    "layout": "top"
+  }
+}

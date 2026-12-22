@@ -1,0 +1,21 @@
+{
+  "name": "input-glass",
+  "component": "input",
+  "title": "Glass",
+  "description": "A frosted pill of a field that blurs what is behind it and rings in your colour.",
+  "tags": [
+    "glass",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}
