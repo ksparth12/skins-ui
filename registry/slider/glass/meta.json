@@ -1,0 +1,21 @@
+{
+  "name": "slider-glass",
+  "component": "slider",
+  "title": "Glass",
+  "description": "A frosted track that tints with your colour, and a glossy bead to drag.",
+  "tags": [
+    "glass",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}
