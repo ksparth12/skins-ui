@@ -1,0 +1,52 @@
+{
+  "name": "badge",
+  "title": "Badge",
+  "description": "A small label that marks a status, a count or a category next to other content.",
+  "aliases": ["tag", "chip", "pill"],
+  "export": "Badge",
+  "children": {
+    "control": "text",
+    "label": "Label",
+    "default": "In review"
+  },
+  "props": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "options": ["soft", "solid", "outline"],
+      "default": "soft",
+      "description": "Soft is a tinted fill, solid a full one, outline an edge with no fill."
+    },
+    {
+      "name": "tone",
+      "type": "enum",
+      "options": ["neutral", "accent", "success", "warning", "danger", "info"],
+      "default": "neutral",
+      "demo": "accent",
+      "description": "Accent follows your colour. The status tones never change with it."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "options": ["sm", "md", "lg"],
+      "default": "md",
+      "description": "20, 24 or 28 pixels tall."
+    },
+    {
+      "name": "dot",
+      "type": "boolean",
+      "default": false,
+      "description": "A small dot before the label, in the colour of the tone."
+    },
+    {
+      "name": "icon",
+      "type": "node",
+      "description": "An icon before the label. Takes the place of the dot.",
+      "hidden": true
+    }
+  ],
+  "states": ["rest"],
+  "preview": {
+    "height": 240
+  }
+}
