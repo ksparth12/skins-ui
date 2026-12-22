@@ -1,0 +1,21 @@
+{
+  "name": "avatar-glass",
+  "component": "avatar",
+  "title": "Glass",
+  "description": "A frosted disc with a bright rim and a sheen that sits over the photo too.",
+  "tags": [
+    "glass",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}
