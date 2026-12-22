@@ -1,0 +1,21 @@
+{
+  "name": "skeleton-glass",
+  "component": "skeleton",
+  "title": "Glass",
+  "description": "Frosted panes that blur what is behind them, crossed now and then by light.",
+  "tags": [
+    "glass",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "Holds the place of content while it loads, in the rough shape of what is coming.",
+  "aliases": ["placeholder", "shimmer"],
+  "export": "Skeleton",
+  "children": {
+    "control": "none",
+    "label": "",
+    "default": ""
+  },
+  "props": [
+    {
+      "name": "shape",
+      "type": "enum",
+      "options": ["text", "rect", "circle"],
+      "default": "text",
+      "description": "Lines of text, a block for a picture or card, or a circle for an avatar. Set the size with className."
+    },
+    {
+      "name": "lines",
+      "type": "number",
+      "default": 1,
+      "demo": 3,
+      "min": 1,
+      "max": 6,
+      "description": "How many lines a text shape draws. The last one is shorter, like the end of a paragraph."
+    },
+    {
+      "name": "animated",
+      "type": "boolean",
+      "default": true,
+      "description": "Moves gently to show work is under way. Always still under reduced motion."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Loading",
+      "description": "Read by screen readers. Pass an empty string when something around it already says it is loading."
+    }
+  ],
+  "states": ["loading"],
+  "preview": {
+    "height": 280
+  }
+}
