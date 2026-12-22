@@ -11,6 +11,8 @@
     "light",
     "dark"
   ],
-  "dependencies": [],
+  "dependencies": [
+    "motion"
+  ],
   "author": "samanx10"
 }

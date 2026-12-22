@@ -11,7 +11,9 @@
     "light",
     "dark"
   ],
-  "dependencies": [],
+  "dependencies": [
+    "motion"
+  ],
   "author": "samanx10",
   "preview": {
     "backdrop": "folds"

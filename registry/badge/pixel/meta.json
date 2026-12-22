@@ -1,0 +1,21 @@
+{
+  "name": "badge-pixel",
+  "component": "badge",
+  "title": "Pixel",
+  "description": "A notched tag with a stepped bevel, a pixel font and a square dot.",
+  "tags": [
+    "pixel",
+    "retro"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "author": "samanx10",
+  "fonts": [
+    "Geist Pixel"
+  ]
+}
