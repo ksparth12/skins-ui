@@ -3,7 +3,7 @@
 import { Select as BaseSelect } from "@base-ui/react/select";
 import type { ComponentPropsWithRef } from "react";
 
-type Size = "sm" | "md";
+type Size = "sm" | "md" | "lg";
 
 export type SelectOption = string | { label: string; value: string };
 
@@ -20,7 +20,7 @@ export type SelectProps = Omit<ComponentPropsWithRef<"div">, "defaultValue" | "o
   defaultValue?: string;
   /** Called with the new choice whenever it changes. */
   onValueChange?: (value: string) => void;
-  /** A field 32 or 40 pixels tall. */
+  /** A field 32, 40 or 48 pixels tall. */
   size?: Size;
   /** Dims it and blocks interaction. */
   disabled?: boolean;
@@ -71,6 +71,7 @@ const CHECK =
 const SIZES: Record<Size, string> = {
   sm: "h-8 rounded-md px-2.5 text-[13px]",
   md: "h-10 rounded-lg px-3 text-sm",
+  lg: "h-12 rounded-lg px-3.5 text-[15px]",
 };
 
 const join = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(" ");
@@ -92,7 +93,7 @@ export function Select({
   ...rest
 }: SelectProps) {
   const items = options.map(toItem);
-  const field = SIZES[size === "sm" ? "sm" : "md"];
+  const field = SIZES[size === "sm" || size === "lg" ? size : "md"];
   return (
     <div {...rest} className={join("grid w-72 max-w-full gap-1.5 has-data-disabled:opacity-45", className)}>
       <BaseSelect.Root

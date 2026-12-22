@@ -36,9 +36,9 @@
     {
       "name": "size",
       "type": "enum",
-      "options": ["sm", "md"],
+      "options": ["sm", "md", "lg"],
       "default": "md",
-      "description": "A field 32 or 40 pixels tall."
+      "description": "A field 32, 40 or 48 pixels tall."
     },
     {
       "name": "disabled",

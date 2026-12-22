@@ -2,7 +2,7 @@
   "name": "select-brutal",
   "component": "select",
   "title": "Brutal",
-  "description": "An ink-framed field that presses flat as its hard-shadowed list drops open.",
+  "description": "An ink-framed field in bold capitals that opens a list with a hard shadow.",
   "tags": ["brutalist", "bold"],
   "modes": ["light", "dark"],
   "dependencies": ["@base-ui/react"],

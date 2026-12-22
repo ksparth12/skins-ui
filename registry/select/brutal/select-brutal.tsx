@@ -3,7 +3,7 @@
 import { Select as BaseSelect } from "@base-ui/react/select";
 import type { ComponentPropsWithRef } from "react";
 
-type Size = "sm" | "md";
+type Size = "sm" | "md" | "lg";
 
 export type SelectOption = string | { label: string; value: string };
 
@@ -20,7 +20,7 @@ export type SelectProps = Omit<ComponentPropsWithRef<"div">, "defaultValue" | "o
   defaultValue?: string;
   /** Called with the new choice whenever it changes. */
   onValueChange?: (value: string) => void;
-  /** A field 32 or 40 pixels tall. */
+  /** A field 32, 40 or 48 pixels tall. */
   size?: Size;
   /** Dims it and blocks interaction. */
   disabled?: boolean;
@@ -29,10 +29,10 @@ export type SelectProps = Omit<ComponentPropsWithRef<"div">, "defaultValue" | "o
 };
 
 /*
- * Brutal: a square field with a thick ink outline and a hard ink shadow, like the Brutal input, that presses
- * flat while the list is open. The list is an ink-framed sheet with its own hard shadow; the highlighted
- * row turns to solid ink. Text is bold capitals. The shadow offset grows with the size and is read from
- * --brutal-offset.
+ * Brutal: a square field with a thick ink outline and a hard ink shadow, like the Brutal input. It holds
+ * still while the list is open, so it stays in line with its label. The list is an ink-framed sheet with
+ * its own hard shadow; the highlighted row turns to solid ink. Text is bold capitals. The shadow offset
+ * grows with the size and is read from --brutal-offset.
  */
 const LABEL =
   "w-fit text-xs font-extrabold tracking-[0.08em] text-sk-ink uppercase";
@@ -42,11 +42,8 @@ const TRIGGER =
   "flex w-full cursor-pointer items-center justify-between gap-2 border-2 border-sk-ink bg-sk-surface text-left " +
   "text-xs font-bold tracking-wider uppercase text-sk-ink select-none " +
   "shadow-[var(--brutal-offset)_var(--brutal-offset)_0_0_var(--sk-ink)] " +
-  "transition-[translate,box-shadow,background-color] duration-(--sk-motion-fast) ease-sk-out " +
+  "transition-colors duration-(--sk-motion-fast) ease-sk-out " +
   "hover:not-data-disabled:bg-sk-hue-50 dark:hover:not-data-disabled:bg-sk-raised " +
-  "data-popup-open:translate-x-(--brutal-offset) data-popup-open:translate-y-(--brutal-offset) " +
-  "data-popup-open:shadow-[0_0_0_0_var(--sk-ink)] motion-reduce:data-popup-open:translate-0 " +
-  "motion-reduce:data-popup-open:shadow-[var(--brutal-offset)_var(--brutal-offset)_0_0_var(--sk-ink)] " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sk-ring " +
   "data-disabled:cursor-not-allowed";
 
@@ -78,6 +75,7 @@ const CHECK =
 const SIZES: Record<Size, string> = {
   sm: "[--brutal-offset:3px] h-8 px-2.5",
   md: "[--brutal-offset:4px] h-10 px-3",
+  lg: "[--brutal-offset:5px] h-12 px-3.5",
 };
 
 const join = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(" ");
@@ -99,7 +97,7 @@ export function Select({
   ...rest
 }: SelectProps) {
   const items = options.map(toItem);
-  const field = SIZES[size === "sm" ? "sm" : "md"];
+  const field = SIZES[size === "sm" || size === "lg" ? size : "md"];
   return (
     <div {...rest} className={join("grid w-72 max-w-full gap-2 has-data-disabled:opacity-45", className)}>
       <BaseSelect.Root
