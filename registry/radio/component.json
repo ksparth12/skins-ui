@@ -1,0 +1,62 @@
+{
+  "name": "radio",
+  "title": "Radio group",
+  "description": "A short list of options where exactly one is picked, all shown at once.",
+  "aliases": ["radio button"],
+  "export": "RadioGroup",
+  "children": {
+    "control": "none",
+    "label": "",
+    "default": ""
+  },
+  "props": [
+    {
+      "name": "options",
+      "type": "data",
+      "demo": ["Standard", "Express", "Overnight"],
+      "description": "The choices, in order. Two to six work best."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "demo": "Delivery",
+      "description": "The visible name of the group. Without one, pass aria-label."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "demo": "Express",
+      "description": "The choice picked when it first renders. None if you leave it out."
+    },
+    {
+      "name": "orientation",
+      "type": "enum",
+      "options": ["vertical", "horizontal"],
+      "default": "vertical",
+      "description": "A column of choices, or a row that wraps."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Dims every choice and blocks interaction."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "options": ["sm", "md"],
+      "default": "md",
+      "description": "Small or medium. The labels grow with it."
+    },
+    {
+      "name": "onValueChange",
+      "type": "function",
+      "hidden": true,
+      "description": "Called with the new choice whenever it changes."
+    }
+  ],
+  "states": ["rest", "picked", "focus", "disabled"],
+  "preview": {
+    "height": 300
+  }
+}
