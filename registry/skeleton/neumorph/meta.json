@@ -1,0 +1,16 @@
+{
+  "name": "skeleton-neumorph",
+  "component": "skeleton",
+  "title": "Neumorph",
+  "description": "Soft grooves pressed into the page that slowly sink deeper and rise again.",
+  "tags": [
+    "neumorphic",
+    "soft"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "author": "samanx10"
+}

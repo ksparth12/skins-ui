@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ComponentPropsWithRef } from "react";
 
 type Shape = "text" | "rect" | "circle";
@@ -21,7 +21,8 @@ export type SkeletonProps = Omit<ComponentPropsWithRef<"div">, "children"> & {
  * track of the Glass switch: milky, with a soft shade under the top edge. In the dark they are lit panes
  * like the chosen segment of the Glass segmented control, so they show on a deep backdrop and on a plain
  * dark page alike. A soft band of light passes across them now and then, the way light slides over glass.
- * Under reduced motion the band is never drawn and the panes stay still.
+ * Under reduced motion the band is hidden with CSS, so the server and the browser draw the same markup,
+ * and the panes stay still.
  * Put aria-busy on the region that is loading; the skeleton itself only says "Loading" once.
  */
 const PANE =
@@ -64,17 +65,15 @@ function Band({ lines }: { lines: boolean }) {
 export function Skeleton({ shape, lines = 1, animated = true, label = "Loading", className, ...rest }: SkeletonProps) {
   const kind = pick(shape, ["text", "rect", "circle"], "text");
   const count = kind === "text" ? countOf(lines) : 0;
-  const reduce = useReducedMotion();
-  const moving = animated && !reduce;
   return (
     <div {...rest} role={label ? "status" : undefined} aria-hidden={label ? undefined : true} className={join(SHAPES[kind], className)}>
       {kind === "text"
         ? Array.from({ length: count }, (_, i) => (
             <span key={i} aria-hidden="true" className={join(PANE, "h-3 rounded-full", count > 1 && i === count - 1 ? "w-3/5" : "w-full")}>
-              {moving && <Band lines />}
+              {animated && <Band lines />}
             </span>
           ))
-        : moving && <Band lines={false} />}
+        : animated && <Band lines={false} />}
       {label && <span className="sr-only">{label}</span>}
     </div>
   );
