@@ -1,0 +1,67 @@
+{
+  "name": "select",
+  "title": "Select",
+  "description": "Picks one choice from a list that opens from a field. Works with forms like a native select.",
+  "aliases": ["dropdown", "picker"],
+  "export": "Select",
+  "children": {
+    "control": "none",
+    "label": "",
+    "default": ""
+  },
+  "props": [
+    {
+      "name": "options",
+      "type": "data",
+      "demo": ["Apple", "Banana", "Cherry", "Mango", "Peach"],
+      "description": "The choices, in order. Each is a word, or a label with its own value."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "demo": "Fruit",
+      "description": "The visible name above the field. Without one, pass aria-label."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Choose one",
+      "description": "Shown in the field until something is picked."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": "The choice picked when it first renders. Nothing if you leave it out."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "options": ["sm", "md", "lg"],
+      "default": "md",
+      "description": "A field 32, 40 or 48 pixels tall."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Dims it and blocks interaction."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "hidden": true,
+      "description": "The name the choice is sent under when a form is submitted."
+    },
+    {
+      "name": "onValueChange",
+      "type": "function",
+      "hidden": true,
+      "description": "Called with the new choice whenever it changes."
+    }
+  ],
+  "states": ["rest", "hover", "open", "focus", "disabled"],
+  "preview": {
+    "height": 336,
+    "layout": "top"
+  }
+}
