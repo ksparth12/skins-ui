@@ -11,7 +11,7 @@ const prebundle = [
   "motion/react",
   "sugar-high",
   "@phosphor-icons/react/ssr",
-  ...["accordion", "button", "checkbox", "dialog", "field", "input", "popover", "progress", "radio", "radio-group", "select", "slider", "switch", "tabs", "toast", "toggle", "toggle-group", "tooltip"].map((name) => `@base-ui/react/${name}`),
+  ...["accordion", "avatar", "button", "checkbox", "dialog", "field", "input", "popover", "progress", "radio", "radio-group", "select", "slider", "switch", "tabs", "toast", "toggle", "toggle-group", "tooltip"].map((name) => `@base-ui/react/${name}`),
 ];
 
 /**
