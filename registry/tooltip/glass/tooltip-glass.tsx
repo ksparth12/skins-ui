@@ -42,7 +42,8 @@ const POPUP =
   "data-ending-style:scale-96 data-ending-style:opacity-0 data-instant:transition-none " +
   "data-[side=top]:data-starting-style:translate-y-1 data-[side=bottom]:data-starting-style:-translate-y-1 " +
   "data-[side=left]:data-starting-style:translate-x-1 data-[side=right]:data-starting-style:-translate-x-1 " +
-  "motion-reduce:transition-opacity";
+  "motion-reduce:transition-opacity motion-reduce:data-starting-style:scale-100 " +
+  "motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:translate-none";
 
 const TRIGGER = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sk-ring";
 

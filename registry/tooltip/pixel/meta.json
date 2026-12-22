@@ -1,0 +1,21 @@
+{
+  "name": "tooltip-pixel",
+  "component": "tooltip",
+  "title": "Pixel",
+  "description": "A notched message box with a stepped tail and a pixel font, like an old RPG.",
+  "tags": [
+    "pixel",
+    "retro"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "fonts": [
+    "Geist Pixel"
+  ]
+}
