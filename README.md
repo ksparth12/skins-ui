@@ -94,6 +94,7 @@ claude mcp add --transport http skins-ui https://skinsui.dev/mcp
 
 | Component | Skins |
 |---|---|
+| Accordion | Brutal, Flat, Glass |
 | Background | Liquid chrome, Dither, Dusk, Plasma, Silk |
 | Button | Brutal, Chrome, Clay, Depth, Edge, Flat, Glass, Neumorph, Outline, Pixel, Soft 3D, Sticker |
 | Card | Brutal, Clay, Depth, Double border, Edge, Flat, Glass, Neumorph, Pixel |

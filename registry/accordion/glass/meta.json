@@ -1,0 +1,13 @@
+{
+  "name": "accordion-glass",
+  "component": "accordion",
+  "title": "Glass",
+  "description": "A frosted pane of rows, each with a glossy bead that turns over as it opens.",
+  "tags": ["glass", "material"],
+  "modes": ["light", "dark"],
+  "dependencies": ["@base-ui/react"],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}

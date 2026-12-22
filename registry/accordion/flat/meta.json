@@ -1,0 +1,11 @@
+{
+  "name": "accordion-flat",
+  "component": "accordion",
+  "title": "Flat",
+  "description": "Plain rows on hairlines, with a muted chevron that turns over as a row opens.",
+  "tags": ["minimal", "solid"],
+  "modes": ["light", "dark"],
+  "dependencies": ["@base-ui/react"],
+  "author": "samanx10",
+  "featured": true
+}
