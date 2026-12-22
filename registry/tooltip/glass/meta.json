@@ -1,0 +1,21 @@
+{
+  "name": "tooltip-glass",
+  "component": "tooltip",
+  "title": "Glass",
+  "description": "A frosted pill that blurs what is behind it, lit by a bright rim on top.",
+  "tags": [
+    "glass",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}

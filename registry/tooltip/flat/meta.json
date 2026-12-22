@@ -1,0 +1,19 @@
+{
+  "name": "tooltip-flat",
+  "component": "tooltip",
+  "title": "Flat",
+  "description": "A small ink chip that fades in beside the control. Reads on any surface.",
+  "tags": [
+    "minimal",
+    "solid"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "featured": true
+}
