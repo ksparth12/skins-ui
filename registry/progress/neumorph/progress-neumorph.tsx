@@ -33,8 +33,10 @@ const TRACK =
   "[box-shadow:inset_2px_2px_5px_var(--nm-shade),inset_-2px_-2px_5px_var(--nm-lit)]";
 
 // The fill's width follows the value; it is the one place a width is allowed to move.
+// Base UI sets the fill's height inline, to the track's full height, so the fill takes the track's inner
+// height back with `h-full!` and stays inside the padding.
 const FILL =
-  "h-full rounded-full bg-sk-accent transition-[width] duration-(--sk-motion-slow) ease-sk-out " +
+  "h-full! rounded-full bg-sk-accent transition-[width] duration-(--sk-motion-slow) ease-sk-out " +
   "bg-[image:linear-gradient(145deg,color-mix(in_oklab,white_22%,transparent),color-mix(in_oklab,black_12%,transparent))] " +
   "[box-shadow:1px_1px_3px_var(--nm-shade),inset_1px_1px_0_color-mix(in_oklab,white_35%,transparent)]";
 
