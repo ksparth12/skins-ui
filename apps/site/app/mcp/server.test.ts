@@ -85,6 +85,13 @@ describe("search_skins", () => {
     expect(glass.text).toMatch(/exists for .*button/);
   });
 
+  test("ranks a component's own name above another component's alias", async () => {
+    // Input is also a "text field", but "text" names the text component.
+    expect((await call("search_skins", { query: "text" })).data.skins[0].component).toBe("text");
+    expect((await call("search_skins", { query: "loading placeholder" })).data.skins[0].component).toBe("skeleton");
+    expect((await call("search_skins", { query: "glass tab" })).data.skins[0].name).toBe("tabs-glass");
+  });
+
   test("returns an empty page, not an error, when words match nothing", async () => {
     const none = await call("search_skins", { query: "zebra stripes" });
     expect(none.error).toBe(false);
@@ -95,6 +102,8 @@ describe("search_skins", () => {
 describe("get_component", () => {
   test("finds a component by alias and keeps props the playground hides", async () => {
     expect((await call("get_component", { component: "toggle" })).data.name).toBe("switch");
+    expect((await call("get_component", { component: "hint" })).data.name).toBe("tooltip");
+    expect((await call("get_component", { component: "tab" })).data.name).toBe("tabs");
     const button = await call("get_component", { component: "Buttons" });
     expect(button.data.props.map((p: Data) => p.name)).toEqual(expect.arrayContaining(["icon", "iconRight", "href"]));
     expect(button.data.usage).toMatch(/^import \{ Button \} from "@\/components\/skins\/button-/);

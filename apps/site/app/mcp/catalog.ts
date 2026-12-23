@@ -17,14 +17,25 @@ export function normalise(input: string): string {
 const words = (input: string) => normalise(input).split(" ").filter(Boolean);
 const plain = (input: string) => normalise(input).replace(/ /g, "");
 
-/** A component by its name, title or one of its aliases, singular or plural. */
+const exactly = (name: string, wanted: string) => name === wanted;
+/** "buttons" for button, and "tab" for tabs. */
+const asPlural = (name: string, wanted: string) => [`${name}s`, `${name}es`].includes(wanted) || [`${wanted}s`, `${wanted}es`].includes(name);
+const ownNames = (e: Entry) => [e.spec.name, e.spec.title].map(plain);
+const aliasNames = (e: Entry) => (e.spec.aliases ?? []).map(plain);
+
+/**
+ * A component by its name, title or one of its aliases, singular or plural. A component's own name
+ * always wins over another component's alias, and an exact word over a plural.
+ */
 export function findComponent(entries: Entry[], input: string): Entry | undefined {
   const wanted = plain(input);
-  const names = (e: Entry) => [e.spec.name, e.spec.title, ...(e.spec.aliases ?? [])].map(plain);
-  return (
-    entries.find((e) => names(e).includes(wanted)) ??
-    entries.find((e) => names(e).some((n) => `${n}s` === wanted || `${n}es` === wanted))
-  );
+  for (const matches of [exactly, asPlural]) {
+    for (const names of [ownNames, aliasNames]) {
+      const found = entries.find((e) => names(e).some((n) => matches(n, wanted)));
+      if (found) return found;
+    }
+  }
+  return undefined;
 }
 
 /** A skin of one component by its style: the folder name, the title, or a tag only it carries. */
@@ -117,10 +128,13 @@ export function searchSkins(entries: Entry[], { query = "", component, style, mo
     entry.skins
       .filter((s) => (!style || findStyle(entry, style) === s) && (!mode || s.modes.includes(mode)))
       .map((skin) => {
-        const componentWords = [entry.spec.name, ...words(entry.spec.title), ...(entry.spec.aliases ?? []).flatMap(words)];
+        // Singular and plural both count: "tab" finds tabs, "buttons" finds button.
+        const forms = (list: string[]) => list.flatMap((w) => [w, `${w}s`, ...(w.endsWith("s") ? [w.slice(0, -1)] : [])]);
         const fields: Array<[string[], number]> = [
           [[skin.slug, ...words(skin.title)], 10],
-          [componentWords.flatMap((w) => [w, `${w}s`]), 8],
+          // A component's own name scores above another's alias, so "text" ranks text before input ("text field").
+          [forms([entry.spec.name, ...words(entry.spec.title)]), 8],
+          [forms((entry.spec.aliases ?? []).flatMap(words)), 7],
           [skin.tags.flatMap(words), 6],
           [words(skin.description), 2],
         ];
