@@ -1,0 +1,21 @@
+{
+  "name": "radio-pixel",
+  "component": "radio",
+  "title": "Pixel",
+  "description": "Round buttons drawn in whole pixels, with a pixel font and a square-cut dot.",
+  "tags": [
+    "pixel",
+    "retro"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "fonts": [
+    "Geist Pixel"
+  ]
+}
