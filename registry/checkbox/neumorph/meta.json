@@ -1,0 +1,18 @@
+{
+  "name": "checkbox-neumorph",
+  "component": "checkbox",
+  "title": "Neumorph",
+  "description": "A small well pressed into the page that fills with your colour when checked.",
+  "tags": [
+    "neumorphic",
+    "soft"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10"
+}
