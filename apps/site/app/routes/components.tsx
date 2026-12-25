@@ -55,7 +55,7 @@ function StylePicker({ current }: { current: string }) {
           return (
             <li key={s.slug}>
               <Link
-                to={s.slug ? `?style=${s.slug}` : COMPONENTS_PATH}
+                to={s.slug ? `${COMPONENTS_PATH}?style=${s.slug}` : COMPONENTS_PATH}
                 replace
                 preventScrollReset
                 aria-current={on ? "true" : undefined}
