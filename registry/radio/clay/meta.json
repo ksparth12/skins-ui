@@ -1,0 +1,18 @@
+{
+  "name": "radio-clay",
+  "component": "radio",
+  "title": "Clay",
+  "description": "Soft hollows in a tint of your colour; the picked one puffs up around a bead.",
+  "tags": [
+    "clay",
+    "playful"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10"
+}
