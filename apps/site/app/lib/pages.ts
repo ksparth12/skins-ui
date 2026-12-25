@@ -13,13 +13,26 @@ export function alsoCalled(entry: Entry) {
   return `Also called ${names.length > 1 ? `${names.slice(0, -1).join(", ")} or ${names.at(-1)}` : names[0]}.`;
 }
 
+/** A style belongs to the whole library, not to one component, once this many components come in it. */
+const SHARED_BY = 8;
+
+/** The styles many components come in, the most common first. */
+export function sharedStyles() {
+  const found = new Map<string, { slug: string; title: string; count: number }>();
+  for (const { slug, title } of registry.flatMap((e) => e.skins)) {
+    const style = found.get(title) ?? { slug, title, count: 0 };
+    found.set(title, { ...style, count: style.count + 1 });
+  }
+  return [...found.values()].filter((s) => s.count >= SHARED_BY).sort((a, b) => b.count - a.count || a.title.localeCompare(b.title));
+}
+
 /** The page that lists every component. */
 export function componentsPage() {
   const skins = registry.reduce((n, e) => n + e.skins.length, 0);
   return {
     name: "Components",
     kinds: ["for React and Tailwind CSS", "for React"],
-    lead: "Each component is drawn in several skins that share the same props. Pick one to see every look it comes in.",
+    lead: `${registry.length} components, each in several looks. Pick a style to see them all wear it.`,
     description: `${registry.length} React components, each drawn in several skins that share the same props. ${skins} skins in all, built with Tailwind CSS.`,
   };
 }

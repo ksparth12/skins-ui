@@ -1,7 +1,7 @@
 import { StrictMode, startTransition } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { HydratedRouter } from "react-router/dom";
-import { loadComponentPage, loadSkinPage } from "~/demos";
+import { loadComponentPage, loadFirstShelves, loadSkinPage } from "~/demos";
 import { findEntry, loadAllSkins } from "~/lib/registry";
 
 /**
@@ -15,6 +15,7 @@ async function prepare(pathname: string) {
   const skin = entry?.skins.find((s) => s.slug === slug);
   if (entry && skin) await loadSkinPage(entry.spec, skin);
   else if (entry && !slug) await loadComponentPage(entry);
+  else if (section === "components" && !component) await loadFirstShelves();
 }
 
 // A fetch that fails is left to the page, which shows its own error.

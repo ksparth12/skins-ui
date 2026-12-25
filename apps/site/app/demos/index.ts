@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
-import { findEntry, loadSkin, type ComponentSpec, type Entry, type LoadedSkin, type PropSpec, type Skin } from "~/lib/registry";
+import { findEntry, loadSkin, registry, type ComponentSpec, type Entry, type LoadedSkin, type PropSpec, type Skin } from "~/lib/registry";
 import { card } from "~/demos/card";
 import { toast } from "~/demos/toast";
 
@@ -35,3 +35,17 @@ export async function loadSkinPage(spec: ComponentSpec, skin: Skin) {
 
 /** Fetches every skin of a component, for the page that shows them side by side. */
 export const loadComponentPage = (entry: Entry) => Promise.all(entry.skins.map((skin) => loadSkinPage(entry.spec, skin)));
+
+/** How many skins of each component its shelf on the components page shows. */
+export const SHELF = 3;
+/** How many shelves are drawn with that page: enough to fill a tall screen. */
+export const SHELVES_READY = 4;
+
+/** Fetches the skins on the first shelves of the components page. */
+export const loadFirstShelves = () =>
+  Promise.all(
+    registry
+      .filter((e) => e.skins.length > 0)
+      .slice(0, SHELVES_READY)
+      .flatMap((e) => e.skins.slice(0, SHELF).map((skin) => loadSkinPage(e.spec, skin))),
+  );

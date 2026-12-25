@@ -7,8 +7,9 @@
     "build": "react-router build",
     "preview": "pnpm build && vite preview",
     "og": "node scripts/og.ts",
+    "layers": "node scripts/layers.ts",
     "seo": "node scripts/seo.ts",
-    "deploy": "node scripts/og.ts && react-router build && node scripts/seo.ts && wrangler deploy",
+    "deploy": "node scripts/og.ts && node scripts/layers.ts && react-router build && node scripts/seo.ts && wrangler deploy",
     "typecheck": "wrangler types && react-router typegen && tsc -b",
     "postinstall": "wrangler types"
   },
