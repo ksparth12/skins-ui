@@ -31,8 +31,10 @@ const TRACK =
   "dark:inset-shadow-black/50";
 
 // The fill's width follows the value; it is the one place a width is allowed to move.
+// Base UI sets the fill's height inline, to the track's full height, so the fill takes the track's inner
+// height back with `h-full!` and stays inside the padding.
 const FILL =
-  "relative h-full overflow-hidden rounded-full bg-linear-to-b from-sk-hue-400 to-sk-accent " +
+  "relative h-full! overflow-hidden rounded-full bg-linear-to-b from-sk-hue-400 to-sk-accent " +
   "transition-[width] duration-(--sk-motion-slow) ease-sk-out before:absolute before:inset-x-1 " +
   "before:top-px before:h-1/2 before:rounded-full before:bg-linear-to-b before:from-white/55 " +
   "before:to-white/0";
