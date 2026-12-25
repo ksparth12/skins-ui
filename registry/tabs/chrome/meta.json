@@ -1,0 +1,19 @@
+{
+  "name": "tabs-chrome",
+  "component": "tabs",
+  "title": "Chrome",
+  "description": "A machined groove with a steel plate under the open tab, over a metal panel.",
+  "tags": [
+    "metal",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "author": "samanx10"
+}

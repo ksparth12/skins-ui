@@ -1,0 +1,19 @@
+{
+  "name": "tabs-neumorph",
+  "component": "tabs",
+  "title": "Neumorph",
+  "description": "A groove pressed into the page with a raised piece, over a soft raised panel.",
+  "tags": [
+    "neumorphic",
+    "soft"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "author": "samanx10"
+}
