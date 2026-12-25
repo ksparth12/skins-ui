@@ -1,0 +1,18 @@
+{
+  "name": "slider-neumorph",
+  "component": "slider",
+  "title": "Neumorph",
+  "description": "A groove pressed into the page, filled up to a soft raised thumb.",
+  "tags": [
+    "neumorphic",
+    "soft"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10"
+}
