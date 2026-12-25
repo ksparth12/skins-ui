@@ -2,7 +2,7 @@
   "name": "skeleton",
   "title": "Skeleton",
   "description": "Holds the place of content while it loads, in the rough shape of what is coming.",
-  "aliases": ["placeholder", "shimmer"],
+  "aliases": ["placeholder", "shimmer", "loading placeholder"],
   "export": "Skeleton",
   "children": {
     "control": "none",
