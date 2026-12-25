@@ -1,0 +1,19 @@
+{
+  "name": "popover-flat",
+  "component": "popover",
+  "title": "Flat",
+  "description": "A soft-shadowed panel with a small tail that opens from a quiet button.",
+  "tags": [
+    "minimal",
+    "solid"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "featured": true
+}

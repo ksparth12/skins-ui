@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Writes app/lib/layers.json: the open markup of every modal, toast and tooltip skin.
+ * Writes app/lib/layers.json: the open markup of every modal, toast, tooltip, menu and popover skin.
  * They only exist while open, in a layer over the whole page, so the components page can't draw them in
  * a small tile. Here each one is opened on its own page and its markup kept. It holds classes and tokens
  * only, so a tile still follows the Hue and the theme.
@@ -17,6 +17,7 @@ const WORKERS = 4;
 /** Where each component's open layer is found. */
 const LAYERS: Record<string, string> = {
   modal: "[role=dialog], [role=alertdialog]",
+  popover: "[data-base-ui-portal] [role=dialog]",
   toast: "[data-base-ui-portal] [style*='--toast-index']",
   tooltip: "[data-base-ui-portal] [data-side] > *",
 };

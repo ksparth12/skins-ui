@@ -1,0 +1,21 @@
+{
+  "name": "popover-pixel",
+  "component": "popover",
+  "title": "Pixel",
+  "description": "A notched game message box with a stepped tail and a pixel font.",
+  "tags": [
+    "pixel",
+    "retro"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "fonts": [
+    "Geist Pixel"
+  ]
+}

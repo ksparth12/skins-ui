@@ -1,0 +1,82 @@
+{
+  "name": "popover",
+  "title": "Popover",
+  "description": "A small panel that opens from a button, with a title, a few lines and an action.",
+  "aliases": ["flyout"],
+  "export": "Popover",
+  "children": {
+    "control": "none",
+    "label": "",
+    "default": ""
+  },
+  "props": [
+    {
+      "name": "triggerLabel",
+      "type": "string",
+      "default": "Open",
+      "demo": "Share",
+      "description": "The label of the button that opens it."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "demo": "Share this board",
+      "description": "The heading of the panel, read out when it opens."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "demo": "Anyone with the link can view it. Only people you invite can edit.",
+      "description": "The lines under the title."
+    },
+    {
+      "name": "actionLabel",
+      "type": "string",
+      "demo": "Copy link",
+      "description": "A button at the foot of the panel that runs onAction and closes it. Leave it empty for none."
+    },
+    {
+      "name": "side",
+      "type": "enum",
+      "options": ["top", "right", "bottom", "left"],
+      "default": "bottom",
+      "description": "Where it opens. It moves to the other side when there is no room."
+    },
+    {
+      "name": "align",
+      "type": "enum",
+      "options": ["start", "center", "end"],
+      "default": "center",
+      "description": "Which part of the button it lines up with."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "options": ["sm", "md", "lg"],
+      "default": "md",
+      "description": "A button 32, 40 or 48 pixels tall."
+    },
+    {
+      "name": "children",
+      "type": "node",
+      "hidden": true,
+      "description": "Anything else to show under the lines, such as a small form."
+    },
+    {
+      "name": "onAction",
+      "type": "function",
+      "hidden": true,
+      "description": "Called when the action button is pressed, just before it closes."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "function",
+      "hidden": true,
+      "description": "Called with true when it opens and false when it closes."
+    }
+  ],
+  "states": ["closed", "open"],
+  "preview": {
+    "height": 440
+  }
+}
