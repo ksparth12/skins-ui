@@ -90,7 +90,7 @@ claude mcp add --transport http skins-ui https://skinsui.dev/mcp
 
 ## Components
 
-24 components, 123 skins, and growing.
+24 components, 129 skins, and growing.
 
 | Component | Skins |
 |---|---|
@@ -100,7 +100,7 @@ claude mcp add --transport http skins-ui https://skinsui.dev/mcp
 | Badge | Brutal, Flat, Glass, Pixel, Sticker |
 | Button | Brutal, Chrome, Clay, Depth, Edge, Flat, Glass, Neumorph, Outline, Pixel, Soft 3D, Sticker |
 | Card | Brutal, Chrome, Clay, Depth, Double border, Edge, Flat, Glass, Neumorph, Pixel |
-| Checkbox | Brutal, Flat, Glass |
+| Checkbox | Brutal, Clay, Flat, Glass, Neumorph, Pixel |
 | Counter | Chrome, Flip, Odometer, Pixel, Roll |
 | Image frame | Brutal, Gallery mat, Glass, Neumorph, Polaroid |
 | Input | Brutal, Flat, Glass |
@@ -108,7 +108,7 @@ claude mcp add --transport http skins-ui https://skinsui.dev/mcp
 | Modal | Brutal, Clay, Flat, Glass, Pixel |
 | Navbar | Brutal, Edge, Flat, Glass |
 | Progress | Chrome, Depth, Flat, Glass, Liquid, Neumorph, Pixel |
-| Radio group | Brutal, Flat, Glass |
+| Radio group | Brutal, Clay, Flat, Glass, Neumorph, Pixel |
 | Segmented control | Brutal, Chrome, Flat, Glass, Neumorph, Pixel |
 | Select | Brutal, Flat, Glass |
 | Skeleton | Brutal, Flat, Glass, Neumorph, Pixel |
