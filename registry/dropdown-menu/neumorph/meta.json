@@ -1,0 +1,19 @@
+{
+  "name": "dropdown-menu-neumorph",
+  "component": "dropdown-menu",
+  "title": "Neumorph",
+  "description": "A soft sheet that rises out of the page, with rows that press in as you move.",
+  "tags": [
+    "neumorphic",
+    "soft"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "author": "samanx10"
+}

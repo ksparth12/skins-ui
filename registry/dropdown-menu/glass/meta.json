@@ -1,0 +1,22 @@
+{
+  "name": "dropdown-menu-glass",
+  "component": "dropdown-menu",
+  "title": "Glass",
+  "description": "A frosted pill that opens a frosted list over whatever is behind it.",
+  "tags": [
+    "glass",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}

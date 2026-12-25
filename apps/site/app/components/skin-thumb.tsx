@@ -8,7 +8,7 @@ import { DemoTrigger } from "~/components/playground";
 import { SkinPreview } from "~/components/skin-preview";
 import { loadSkinPage } from "~/demos";
 import layers from "~/lib/layers.json";
-import type { ComponentSpec, Entry, Skin } from "~/lib/registry";
+import { findEntry, type ComponentSpec, type Entry, type Skin } from "~/lib/registry";
 
 interface Size {
   /** The width and height a component is laid out at before it is scaled to the tile. */
@@ -28,6 +28,7 @@ const SIZES: Record<string, Size> = {
   card: { width: 352, height: 384, wide: true },
   checkbox: { width: 193, height: 24, grow: 1.2 },
   counter: { width: 250, height: 67, grow: 1.15 },
+  "dropdown-menu": { width: 188, height: 340 },
   frame: { width: 320, height: 277 },
   input: { width: 288, height: 92, wide: true },
   loader: { width: 40, height: 40, grow: 1.7 },
@@ -51,9 +52,17 @@ const BAR = { width: 760, scale: 0.72 };
 
 const openLayers = layers as Record<string, { html: string; width: number; height: number } | undefined>;
 
-/** A modal, toast or tooltip as it looks when open, from the markup `pnpm layers` keeps. */
+/** A modal, toast, tooltip, menu or popover as it looks when open, from the markup `pnpm layers` keeps. */
 function OpenLayer({ spec, skin }: { spec: ComponentSpec; skin: Skin }) {
   const { html, width, height } = openLayers[skin.name]!;
+  // A menu opens from its own button, so the button is drawn closed above the open list.
+  if (spec.name === "dropdown-menu")
+    return (
+      <div className="grid justify-items-start gap-1.5">
+        <SkinPreview entry={findEntry(spec.name)!} skin={skin} />
+        <div style={{ width, height }} dangerouslySetInnerHTML={{ __html: html }} />
+      </div>
+    );
   if (spec.name === "tooltip")
     return (
       <div className="grid justify-items-center gap-2">

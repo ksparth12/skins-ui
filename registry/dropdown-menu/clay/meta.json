@@ -1,0 +1,19 @@
+{
+  "name": "dropdown-menu-clay",
+  "component": "dropdown-menu",
+  "title": "Clay",
+  "description": "A puffy button that opens a soft sheet in a tint of your colour.",
+  "tags": [
+    "clay",
+    "playful"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "author": "samanx10"
+}

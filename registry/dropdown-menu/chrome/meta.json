@@ -1,0 +1,19 @@
+{
+  "name": "dropdown-menu-chrome",
+  "component": "dropdown-menu",
+  "title": "Chrome",
+  "description": "A silver button that opens a metal plate with a recessed highlight.",
+  "tags": [
+    "metal",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "author": "samanx10"
+}
