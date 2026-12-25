@@ -4,41 +4,19 @@
  * Each image is drawn by the dev server's /dev/og route and photographed in the installed Chrome.
  * Uses a dev server already running on port 7000, or starts one for the run.
  */
-import { spawn, type ChildProcess } from "node:child_process";
 import { mkdirSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium, type Browser } from "playwright-core";
 import config from "../react-router.config.ts";
 import { ogImageFile } from "../app/lib/site.ts";
+import { ORIGIN, startServer, stop } from "./dev-server.ts";
 
-const ORIGIN = "http://127.0.0.1:7000";
-const site = fileURLToPath(new URL("..", import.meta.url));
 const out = fileURLToPath(new URL("../public/og/", import.meta.url));
 const WORKERS = 4;
 
 const prerender = config.prerender as () => string[];
 // Pages only: files such as the sitemap have no share image.
 const paths = prerender().filter((p) => !p.includes("."));
-
-const up = () =>
-  fetch(`${ORIGIN}/dev/og?page=/`)
-    .then((r) => r.ok)
-    .catch(() => false);
-
-async function startServer(): Promise<ChildProcess | null> {
-  if (await up()) return null;
-  const server = spawn("pnpm", ["exec", "react-router", "dev"], { cwd: site, stdio: "ignore", detached: true });
-  for (let i = 0; i < 120; i++) {
-    await new Promise((r) => setTimeout(r, 500));
-    if (await up()) return server;
-  }
-  stop(server);
-  throw new Error("The dev server did not start on port 7000.");
-}
-
-function stop(server: ChildProcess | null) {
-  if (server?.pid) process.kill(-server.pid);
-}
 
 /** Skins that draw with WebGL or settle in over time get longer before the photo. */
 const settle = (path: string) => (path.startsWith("/components/background/") ? 2500 : /^\/components\/(modal|toast)\//.test(path) ? 1800 : path.startsWith("/components/") ? 1200 : 600);

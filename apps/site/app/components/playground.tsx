@@ -264,6 +264,7 @@ export function Playground({ spec, skin }: { spec: ComponentSpec; skin: Skin }) 
               <ResizableFrame width={width} onWidth={(w) => { setWidth(w); setPreset(w === null ? "full" : w === 768 ? "tablet" : w === 390 ? "phone" : preset); }}>
                 <div
                   ref={stage}
+                  data-stage
                   className={`relative grid overflow-hidden rounded-[18px] ${modeClass} ${fill ? "" : `${top ? "items-start justify-items-center" : "place-items-center"} px-6 py-14 sm:px-12`} ${folds ? "" : "bg-site-stage"}`}
                   style={{ minHeight: stageHeight }}
                 >
