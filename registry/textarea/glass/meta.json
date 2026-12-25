@@ -1,0 +1,21 @@
+{
+  "name": "textarea-glass",
+  "component": "textarea",
+  "title": "Glass",
+  "description": "A frosted panel with soft corners that blurs what is behind it as you write.",
+  "tags": [
+    "glass",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "textarea-neumorph",
+  "component": "textarea",
+  "title": "Neumorph",
+  "description": "A soft well for a few lines, pressed into the page and lit from the upper left.",
+  "tags": [
+    "neumorphic",
+    "soft"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10"
+}

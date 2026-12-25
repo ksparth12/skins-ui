@@ -1,0 +1,19 @@
+{
+  "name": "textarea-flat",
+  "component": "textarea",
+  "title": "Flat",
+  "description": "A quiet sunken well a few lines tall that lifts with a soft ring as you type.",
+  "tags": [
+    "minimal",
+    "solid"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "featured": true
+}
