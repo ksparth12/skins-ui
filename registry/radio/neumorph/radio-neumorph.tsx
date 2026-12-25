@@ -51,10 +51,10 @@ const CIRCLE =
   "relative grid shrink-0 cursor-pointer place-items-center rounded-full data-disabled:cursor-not-allowed " +
   "after:absolute after:-inset-2.5 after:rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 " +
   "focus-visible:outline-sk-ring transition-[background-color,box-shadow] duration-(--sk-motion-base) ease-sk-out " +
-  "bg-sk-surface dark:bg-sk-raised dark:inset-ring dark:inset-ring-white/8 " +
-  "[box-shadow:inset_2px_2px_4px_var(--nm-shade),inset_-2px_-2px_4px_var(--nm-lit)] " +
-  "hover:not-data-disabled:[box-shadow:inset_3px_3px_5px_var(--nm-shade),inset_-2px_-2px_4px_var(--nm-lit)] " +
-  "data-checked:bg-sk-indicator data-checked:inset-ring-transparent";
+  "bg-sk-surface dark:bg-sk-raised [--nm-rim:transparent] dark:[--nm-rim:color-mix(in_oklab,white_8%,transparent)] " +
+  "[box-shadow:inset_0_0_0_1px_var(--nm-rim),inset_2px_2px_4px_var(--nm-shade),inset_-2px_-2px_4px_var(--nm-lit)] " +
+  "hover:not-data-disabled:[box-shadow:inset_0_0_0_1px_var(--nm-rim),inset_3px_3px_5px_var(--nm-shade),inset_-2px_-2px_4px_var(--nm-lit)] " +
+  "data-checked:bg-sk-indicator dark:data-checked:[--nm-rim:transparent]";
 
 // The raised bead in the picked well. Kept mounted, so the well never changes its content.
 const DOT =
