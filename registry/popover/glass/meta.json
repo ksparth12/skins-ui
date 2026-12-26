@@ -1,0 +1,21 @@
+{
+  "name": "popover-glass",
+  "component": "popover",
+  "title": "Glass",
+  "description": "A frosted pane with soft corners that opens over whatever is behind it.",
+  "tags": [
+    "glass",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "preview": {
+    "backdrop": "folds"
+  }
+}

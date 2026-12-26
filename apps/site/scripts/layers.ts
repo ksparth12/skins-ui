@@ -18,6 +18,7 @@ const WORKERS = 4;
 const LAYERS: Record<string, string> = {
   "dropdown-menu": "[data-base-ui-portal] [role=menu]",
   modal: "[role=dialog], [role=alertdialog]",
+  popover: "[data-base-ui-portal] [role=dialog]",
   toast: "[data-base-ui-portal] [style*='--toast-index']",
   tooltip: "[data-base-ui-portal] [data-side] > *",
 };

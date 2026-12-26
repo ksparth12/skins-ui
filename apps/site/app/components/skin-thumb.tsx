@@ -33,6 +33,7 @@ const SIZES: Record<string, Size> = {
   input: { width: 288, height: 92, wide: true },
   loader: { width: 40, height: 40, grow: 1.7 },
   modal: { width: 448, height: 202, wide: true },
+  popover: { width: 288, height: 216 },
   progress: { width: 288, height: 56, wide: true },
   radio: { width: 105, height: 132 },
   segmented: { width: 288, height: 40 },
@@ -50,6 +51,8 @@ const OTHER: Size = { width: 320, height: 160 };
 
 /** A bar as wide as a page would be tiny in a tile, so it keeps a readable size and runs off the edge. */
 const BAR = { width: 760, scale: 0.72 };
+
+const POPOVER_GAPS: Record<string, number> = { clay: 13, neumorph: 14, pixel: 15 };
 
 const openLayers = layers as Record<string, { html: string; width: number; height: number } | undefined>;
 
@@ -69,6 +72,15 @@ function OpenLayer({ spec, skin }: { spec: ComponentSpec; skin: Skin }) {
       <div className="grid justify-items-center gap-2">
         <div className="*:max-w-none *:whitespace-nowrap" dangerouslySetInnerHTML={{ __html: html }} />
         <DemoTrigger>{spec.children?.default}</DemoTrigger>
+      </div>
+    );
+  // A popover opens from its own button, so the button is drawn closed above the open panel and its tail,
+  // as far from it as the skin places it: its sideOffset, less the 3px margin around the Pixel button.
+  if (spec.name === "popover")
+    return (
+      <div className="grid justify-items-center" style={{ gap: POPOVER_GAPS[skin.slug] ?? 10 }}>
+        <SkinPreview entry={findEntry(spec.name)!} skin={skin} />
+        <div style={{ width, height }} dangerouslySetInnerHTML={{ __html: html }} />
       </div>
     );
   // The transform makes this box the frame its fixed layer is placed in.
