@@ -1,0 +1,18 @@
+{
+  "name": "slider-clay",
+  "component": "slider",
+  "title": "Clay",
+  "description": "A soft hollow in a tint of your colour, filled up to a puffy round thumb.",
+  "tags": [
+    "clay",
+    "playful"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10"
+}
