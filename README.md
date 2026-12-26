@@ -90,7 +90,7 @@ claude mcp add --transport http skins-ui https://skinsui.dev/mcp
 
 ## Components
 
-24 components, 129 skins, and growing.
+27 components, 162 skins, and growing.
 
 | Component | Skins |
 |---|---|
@@ -102,20 +102,23 @@ claude mcp add --transport http skins-ui https://skinsui.dev/mcp
 | Card | Brutal, Chrome, Clay, Depth, Double border, Edge, Flat, Glass, Neumorph, Pixel |
 | Checkbox | Brutal, Clay, Flat, Glass, Neumorph, Pixel |
 | Counter | Chrome, Flip, Odometer, Pixel, Roll |
+| Dropdown menu | Brutal, Chrome, Clay, Flat, Glass, Neumorph, Pixel |
 | Image frame | Brutal, Gallery mat, Glass, Neumorph, Polaroid |
-| Input | Brutal, Flat, Glass |
+| Input | Brutal, Chrome, Clay, Flat, Glass, Neumorph, Pixel |
 | Loader | Clay, Liquid, Orbit, Pixel, Ring |
 | Modal | Brutal, Clay, Flat, Glass, Pixel |
 | Navbar | Brutal, Edge, Flat, Glass |
+| Popover | Brutal, Chrome, Clay, Flat, Glass, Neumorph, Pixel |
 | Progress | Chrome, Depth, Flat, Glass, Liquid, Neumorph, Pixel |
 | Radio group | Brutal, Clay, Flat, Glass, Neumorph, Pixel |
 | Segmented control | Brutal, Chrome, Flat, Glass, Neumorph, Pixel |
 | Select | Brutal, Flat, Glass |
 | Skeleton | Brutal, Flat, Glass, Neumorph, Pixel |
-| Slider | Brutal, Flat, Glass |
+| Slider | Brutal, Chrome, Clay, Flat, Glass, Neumorph, Pixel |
 | Switch | Brutal, Chrome, Clay, Edge, Flat, Glass, Neumorph, Pixel |
-| Tabs | Brutal, Flat, Glass |
+| Tabs | Brutal, Chrome, Clay, Flat, Glass, Neumorph, Pixel |
 | Text | Chrome, Depth, Letterpress, Pixel, Sheen |
+| Textarea | Brutal, Chrome, Clay, Flat, Glass, Neumorph, Pixel |
 | Toast | Brutal, Clay, Flat, Glass, Pixel |
 | Tooltip | Brutal, Clay, Flat, Glass, Pixel |
 
