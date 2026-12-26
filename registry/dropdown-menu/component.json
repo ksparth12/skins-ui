@@ -1,0 +1,66 @@
+{
+  "name": "dropdown-menu",
+  "title": "Dropdown menu",
+  "description": "A list of actions that opens from a button, such as rename, duplicate or delete.",
+  "aliases": ["menu", "action menu"],
+  "export": "DropdownMenu",
+  "children": {
+    "control": "none",
+    "label": "",
+    "default": ""
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": "data",
+      "demo": [
+        { "label": "Rename", "shortcut": "R" },
+        { "label": "Duplicate", "shortcut": "D" },
+        { "label": "Move to folder" },
+        { "separator": true },
+        { "group": "Share", "items": [{ "label": "Copy link", "shortcut": "L" }, { "label": "Invite people" }, { "label": "Publish to web", "disabled": true }] },
+        { "separator": true },
+        { "label": "Delete", "tone": "danger" }
+      ],
+      "description": "The rows, in order. Each is a word, or { label, shortcut, disabled, tone, onSelect }. { separator: true } draws a line, and { group, items } puts rows under a small heading."
+    },
+    {
+      "name": "triggerLabel",
+      "type": "string",
+      "default": "Options",
+      "demo": "Project",
+      "description": "The label of the button that opens it."
+    },
+    {
+      "name": "align",
+      "type": "enum",
+      "options": ["start", "center", "end"],
+      "default": "start",
+      "description": "Which edge of the button the menu lines up with. It opens above when there is no room below."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "options": ["sm", "md", "lg"],
+      "default": "md",
+      "description": "A button 32, 40 or 48 pixels tall. The rows stay 32."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Dims the button and keeps the menu closed."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "function",
+      "hidden": true,
+      "description": "Called with true when it opens and false when it closes."
+    }
+  ],
+  "states": ["closed", "open", "highlighted", "disabled"],
+  "preview": {
+    "height": 400,
+    "layout": "top"
+  }
+}

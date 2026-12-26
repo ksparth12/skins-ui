@@ -1,0 +1,18 @@
+{
+  "name": "dropdown-menu-brutal",
+  "component": "dropdown-menu",
+  "title": "Brutal",
+  "description": "An ink-framed button that snaps open a hard-shadowed list of bold capitals.",
+  "tags": [
+    "brutalist",
+    "bold"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10"
+}

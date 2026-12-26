@@ -1,0 +1,21 @@
+{
+  "name": "dropdown-menu-pixel",
+  "component": "dropdown-menu",
+  "title": "Pixel",
+  "description": "A notched pixel box with a stepped pointer that hops between rows.",
+  "tags": [
+    "pixel",
+    "retro"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10",
+  "fonts": [
+    "Geist Pixel"
+  ]
+}

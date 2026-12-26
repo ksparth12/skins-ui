@@ -1,0 +1,20 @@
+{
+  "name": "dropdown-menu-flat",
+  "component": "dropdown-menu",
+  "title": "Flat",
+  "description": "A quiet button that opens a soft-shadowed list with a neutral highlight.",
+  "tags": [
+    "minimal",
+    "solid"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "author": "samanx10",
+  "featured": true
+}
