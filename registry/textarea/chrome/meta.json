@@ -1,0 +1,18 @@
+{
+  "name": "textarea-chrome",
+  "component": "textarea",
+  "title": "Chrome",
+  "description": "A brushed silver well for a few lines, held by a thin steel rim.",
+  "tags": [
+    "metal",
+    "material"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "author": "samanx10"
+}

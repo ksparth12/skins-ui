@@ -1,0 +1,79 @@
+{
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "Takes a few lines of text, such as a message or a note, with a label above it.",
+  "aliases": ["multiline input", "multiline text field"],
+  "export": "Textarea",
+  "children": {
+    "control": "none",
+    "label": "",
+    "default": ""
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "demo": "Message",
+      "description": "The visible name of the field. Without one, pass aria-label."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "demo": "A few lines on what you need. We reply within a day.",
+      "description": "A hint under the field. Leave it empty for none."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "demo": "Tell us about your project",
+      "description": "Faint text shown while the field is empty. Never a stand in for the label."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Marks the field invalid and shows this message under it. Leave it empty when the value is fine."
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": 3,
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "description": "How many lines tall it is when empty."
+    },
+    {
+      "name": "autoGrow",
+      "type": "boolean",
+      "default": false,
+      "description": "Grows a line at a time as you type, up to maxRows, then scrolls."
+    },
+    {
+      "name": "maxRows",
+      "type": "number",
+      "default": 8,
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "description": "With autoGrow, the most lines it grows to before it scrolls."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "options": ["sm", "md", "lg"],
+      "default": "md",
+      "description": "The text size and padding, matching the 32, 40 and 48 pixel input."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Dims it and blocks typing."
+    }
+  ],
+  "states": ["rest", "hover", "focus", "invalid", "disabled"],
+  "preview": {
+    "height": 336,
+    "layout": "top"
+  }
+}

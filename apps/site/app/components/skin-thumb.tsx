@@ -41,6 +41,7 @@ const SIZES: Record<string, Size> = {
   switch: { width: 159, height: 30, grow: 1.25 },
   tabs: { width: 356, height: 140, wide: true },
   text: { width: 356, height: 106, wide: true },
+  textarea: { width: 288, height: 152, wide: true },
   toast: { width: 360, height: 98, wide: true },
   tooltip: { width: 192, height: 84, grow: 1.25 },
 };
