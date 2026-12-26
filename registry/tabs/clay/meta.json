@@ -1,0 +1,19 @@
+{
+  "name": "tabs-clay",
+  "component": "tabs",
+  "title": "Clay",
+  "description": "A soft hollow in a tint of your colour with a puffy bead, over a clay sheet.",
+  "tags": [
+    "clay",
+    "playful"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "author": "samanx10"
+}
