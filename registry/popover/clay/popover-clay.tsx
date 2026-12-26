@@ -45,7 +45,7 @@ export type PopoverProps = Omit<ComponentPropsWithRef<typeof BasePopover.Trigger
 const TRIGGER =
   "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap bg-sk-surface " +
   "font-bold text-sk-ink outline-none select-none inset-shadow-[0_-5px_10px_0] inset-shadow-black/10 " +
-  "shadow-[0_10px_20px_-8px] shadow-black/35 before:pointer-events-none before:absolute before:inset-0 " +
+  "shadow-[0_10px_20px_-8px] shadow-black/35 before:pointer-events-none before:absolute before:inset-0 before:-z-10 " +
   "before:rounded-[inherit] before:bg-radial-[ellipse_at_30%_0%] before:from-white before:to-transparent before:to-60% " +
   "transition-[background-color,box-shadow,scale] duration-(--sk-motion-fast) ease-sk-out " +
   "hover:not-data-disabled:bg-sk-well data-popup-open:bg-sk-well motion-safe:active:not-data-disabled:scale-[0.96] " +
@@ -93,7 +93,7 @@ const BODY = "mt-3";
 const ACTION =
   "relative isolate inline-flex h-8 cursor-pointer items-center rounded-xl bg-sk-accent-hover px-3.5 text-[13px]/5 " +
   "font-bold text-sk-accent-fg outline-none select-none inset-shadow-[0_-5px_10px_0] inset-shadow-black/18 " +
-  "shadow-[0_10px_20px_-8px] shadow-black/35 before:pointer-events-none before:absolute before:inset-0 " +
+  "shadow-[0_10px_20px_-8px] shadow-black/35 before:pointer-events-none before:absolute before:inset-0 before:-z-10 " +
   "before:rounded-[inherit] before:bg-radial-[ellipse_at_30%_0%] before:from-white/30 before:to-transparent " +
   "before:to-60% transition-[background-color,box-shadow,scale] duration-(--sk-motion-fast) ease-sk-out " +
   "hover:bg-sk-accent-active motion-safe:active:scale-[0.96] active:inset-shadow-[0_4px_10px_0] " +
